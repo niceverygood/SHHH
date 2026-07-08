@@ -4,8 +4,11 @@ import type { WebSocket } from 'ws';
 import { customAlphabet } from 'nanoid';
 import { cloneConfig, defaultConfig, type GameConfig } from '../../shared/config';
 import type { ClientMsg, ServerMsg, PlayerInfo, Snapshot, PlayerSnap, NoiseKind } from '../../shared/protocol';
-import { entrance, patrolWaypoints } from '../../shared/map';
+import { entrance, patrolWaypoints, bookSpawns, globeSpawn, exitZone, pointInRect } from '../../shared/map';
 import { createLibrarian, librarianStep, type LibrarianState, type HeardSound } from '../../shared/logic/librarian';
+import { liftersInZone, stepLiftCharge, stepCarryDrop, carryCentroid } from '../../shared/logic/lift';
+import { propulsionSpeed } from '../../shared/logic/propulsion';
+import type { EndSummary, BookSnap, GlobeSnap } from '../../shared/protocol';
 
 const genCode = customAlphabet('ABCDEFGHJKLMNPQRSTUVWXYZ', 4);
 const genId = customAlphabet('abcdefghijklmnopqrstuvwxyz0123456789', 8);
@@ -27,6 +30,16 @@ export interface PlayerConn {
   carrying: 'book' | 'globe' | null;
   arrested: boolean;
   graceUntil: number; // ms clock — arrest immunity (respawn grace)
+  heldBookId: number | null;
+  brain?: BotBrain; // present only for bots
+}
+
+// Wandering bot with a random volume pattern (self-verification harness; ghosts through shelves on purpose).
+interface BotBrain {
+  targetX: number;
+  targetY: number;
+  mode: 'quiet' | 'talk' | 'shout';
+  remain: number; // sec left in current mode
 }
 
 export class Room {
@@ -36,6 +49,16 @@ export class Room {
   hostId: string | null = null;
   phase: 'lobby' | 'running' | 'ended' = 'lobby';
   lib: LibrarianState | null = null;
+  books: Array<{ id: number; x: number; y: number; state: 'floor' | 'held' | 'banked'; holder: string | null }> = [];
+  globe = {
+    x: globeSpawn.x,
+    y: globeSpawn.y,
+    state: 'idle' as 'idle' | 'held' | 'banked',
+    charge: 0,
+    carriers: [] as string[],
+    belowTalk: new Map<string, number>(),
+  };
+  score = 0;
   private recentSounds: Array<HeardSound & { at: number }> = [];
   private tickTimer: NodeJS.Timeout | null = null;
   private snapAcc = 0;
@@ -62,7 +85,9 @@ export class Room {
       carrying: null,
       arrested: false,
       graceUntil: 0,
+      heldBookId: null,
     };
+    if (bot) p.brain = { targetX: entrance.x, targetY: entrance.y, mode: 'quiet', remain: 1 };
     this.players.set(p.id, p);
     if (!bot && this.hostId === null) this.hostId = p.id;
     this.broadcastLobby();
@@ -70,6 +95,8 @@ export class Room {
   }
 
   removePlayer(id: string): void {
+    const leaving = this.players.get(id);
+    if (leaving?.carrying) this.dropCarried(leaving, Date.now());
     this.players.delete(id);
     if (this.hostId === id) {
       const nextHuman = [...this.players.values()].find((p) => !p.bot);
@@ -137,10 +164,20 @@ export class Room {
     this.startedAt = Date.now();
     this.lib = createLibrarian(patrolWaypoints);
     this.recentSounds = [];
+    this.books = bookSpawns.map((b, i) => ({ id: i, x: b.x, y: b.y, state: 'floor', holder: null }));
+    this.globe = { x: globeSpawn.x, y: globeSpawn.y, state: 'idle', charge: 0, carriers: [], belowTalk: new Map() };
+    this.score = 0;
+    this.arrests = 0;
     for (const p of this.players.values()) {
       p.arrested = false;
       p.carrying = null;
+      p.heldBookId = null;
       p.graceUntil = 0;
+      if (p.brain) {
+        p.x = entrance.x;
+        p.y = entrance.y;
+        p.v = 0;
+      }
     }
     this.broadcast({ t: 'started', at: this.startedAt });
     if (!this.tickTimer) {
@@ -156,6 +193,8 @@ export class Room {
 
   private tick(dtSec: number, nowMs: number): void {
     if (this.phase !== 'running') return;
+
+    this.updateBots(dtSec);
 
     // continuous voice noise: every player's V at their position feeds the librarian
     for (const p of this.players.values()) {
@@ -177,11 +216,191 @@ export class Room {
       }
     }
 
+    this.updateLoot(dtSec, nowMs);
+
+    // run end conditions: timer or heavy loot banked
+    if ((nowMs - this.startedAt) / 1000 >= this.config.run.timerSec) this.endRun('timer', nowMs);
+
     this.snapAcc += dtSec * 1000;
     if (this.snapAcc >= SNAP_MS) {
       this.snapAcc = 0;
       this.broadcast(this.makeSnapshot(nowMs));
     }
+  }
+
+  private updateBots(dtSec: number): void {
+    for (const p of this.players.values()) {
+      const b = p.brain;
+      if (!b || p.arrested) continue;
+      // volume pattern state machine (or forced full shout for lift testing)
+      b.remain -= dtSec;
+      if (this.botsShouting) {
+        p.v = 0.9;
+      } else {
+        if (b.remain <= 0) {
+          const r = Math.random();
+          if (r < 0.55) (b.mode = 'quiet'), (b.remain = 2 + Math.random() * 3);
+          else if (r < 0.92) (b.mode = 'talk'), (b.remain = 1 + Math.random() * 2);
+          else (b.mode = 'shout'), (b.remain = 0.5 + Math.random() * 0.5);
+        }
+        p.v = b.mode === 'quiet' ? 0.05 : b.mode === 'talk' ? 0.5 : 0.85;
+      }
+      // steering: shout-mode bots converge on the globe (usable as lift crew), else wander
+      if (this.botsShouting) {
+        const dest = this.globe.state === 'held' && p.carrying === 'globe'
+          ? { x: exitZone.x + exitZone.w / 2, y: exitZone.y + exitZone.h / 2 }
+          : { x: this.globe.x, y: this.globe.y };
+        b.targetX = dest.x;
+        b.targetY = dest.y;
+      } else if (Math.hypot(b.targetX - p.x, b.targetY - p.y) < 30) {
+        b.targetX = 150 + Math.random() * 2100;
+        b.targetY = 150 + Math.random() * 1300;
+      }
+      let speed = propulsionSpeed(p.v, this.config.move);
+      if (p.carrying === 'globe') speed *= this.config.lift.carrySpeedFactor;
+      const dx = b.targetX - p.x;
+      const dy = b.targetY - p.y;
+      const d = Math.hypot(dx, dy);
+      if (d > 20 && speed > 0) {
+        // bots ghost through shelves — greybox tradeoff, they only exist for harness testing
+        p.x += (dx / d) * speed * dtSec;
+        p.y += (dy / d) * speed * dtSec;
+        p.vx = (dx / d) * speed;
+        p.vy = (dy / d) * speed;
+      } else {
+        p.vx = 0;
+        p.vy = 0;
+      }
+    }
+  }
+
+  private updateLoot(dtSec: number, nowMs: number): void {
+    const inExit = (x: number, y: number) => pointInRect({ x, y }, exitZone);
+
+    // light books: walk-over pickup (one per player), auto-bank in the exit zone
+    for (const p of this.players.values()) {
+      if (p.arrested) continue;
+      if (!p.carrying) {
+        for (const b of this.books) {
+          if (b.state !== 'floor') continue;
+          if (Math.hypot(b.x - p.x, b.y - p.y) <= this.config.world.pickupRadius) {
+            b.state = 'held';
+            b.holder = p.id;
+            p.carrying = 'book';
+            p.heldBookId = b.id;
+            break;
+          }
+        }
+      } else if (p.carrying === 'book' && inExit(p.x, p.y)) {
+        const b = this.books.find((bk) => bk.id === p.heldBookId);
+        if (b) {
+          b.state = 'banked';
+          b.holder = null;
+        }
+        p.carrying = null;
+        p.heldBookId = null;
+        this.score += this.config.run.lightBookScore;
+      }
+    }
+    // held books track their holder (so an arrest drop lands at the right spot)
+    for (const b of this.books) {
+      if (b.state === 'held' && b.holder) {
+        const holder = this.players.get(b.holder);
+        if (holder) {
+          b.x = holder.x;
+          b.y = holder.y;
+        }
+      }
+    }
+
+    // golden globe: co-op lift
+    const g = this.globe;
+    if (g.state === 'idle') {
+      const cands = [...this.players.values()].map((p) => ({
+        id: p.id,
+        x: p.x,
+        y: p.y,
+        v: p.v,
+        arrested: p.arrested,
+        carrying: p.carrying !== null,
+      }));
+      const lifters = liftersInZone(cands, g, this.config);
+      const r = stepLiftCharge(g.charge, lifters.length, dtSec, this.config);
+      g.charge = r.charge;
+      if (r.lifted) {
+        g.state = 'held';
+        g.carriers = lifters.map((l) => l.id);
+        g.belowTalk = new Map();
+        for (const l of lifters) {
+          const p = this.players.get(l.id)!;
+          p.carrying = 'globe';
+        }
+      }
+    } else if (g.state === 'held') {
+      const carriers = g.carriers
+        .map((id) => this.players.get(id))
+        .filter((p): p is PlayerConn => !!p);
+      if (carriers.length < this.config.lift.players) {
+        this.dropGlobe(carriers, nowMs);
+        return;
+      }
+      const c = carryCentroid(carriers);
+      g.x = c.x;
+      g.y = c.y;
+      const dropCheck = stepCarryDrop(
+        g.belowTalk,
+        carriers.map((p) => ({ id: p.id, v: p.v, arrested: p.arrested })),
+        dtSec,
+        this.config,
+      );
+      if (dropCheck.drop) {
+        this.dropGlobe(carriers, nowMs);
+        return;
+      }
+      if (inExit(g.x, g.y)) {
+        g.state = 'banked';
+        for (const p of carriers) p.carrying = null;
+        g.carriers = [];
+        this.score += this.config.run.globeScore;
+        this.endRun('globe-banked', nowMs);
+      }
+    }
+  }
+
+  // The designed catastrophe: dropping the globe is a loudness-1.0 discrete noise event.
+  private dropGlobe(carriers: PlayerConn[], nowMs: number): void {
+    const g = this.globe;
+    g.state = 'idle';
+    g.charge = 0;
+    for (const p of carriers) if (p.carrying === 'globe') p.carrying = null;
+    g.carriers = [];
+    g.belowTalk = new Map();
+    this.onNoise(g.x, g.y, this.config.lift.dropCrashLoudness, 'drop', 'server');
+  }
+
+  endedAt = 0;
+
+  endRun(reason: 'timer' | 'globe-banked', nowMs: number): void {
+    if (this.phase !== 'running') return;
+    this.phase = 'ended';
+    this.endedAt = nowMs;
+    this.broadcast(this.makeSnapshot(nowMs));
+    this.broadcast({ t: 'ended', summary: this.makeSummary(reason, nowMs) });
+  }
+
+  // Phase 6 fills spike/telemetry fields.
+  protected makeSummary(reason: 'timer' | 'globe-banked', nowMs: number): EndSummary {
+    return {
+      sessionId: this.code + '-' + this.startedAt,
+      score: this.score,
+      arrests: this.arrests,
+      spikeTimesSec: [],
+      spikesPer10Min: 0,
+      durationSec: (nowMs - this.startedAt) / 1000,
+      reason,
+      vSeries: [],
+      vSeriesHz: 10,
+    };
   }
 
   arrests = 0;
@@ -207,9 +426,25 @@ export class Room {
     }
   }
 
-  // Phase 4 replaces this with real loot handling.
+  // Arrested player drops whatever they held, right where they stood (loud discrete noise).
   protected dropCarried(p: PlayerConn, nowMs: number): void {
+    if (p.carrying === 'book' && p.heldBookId !== null) {
+      const b = this.books.find((bk) => bk.id === p.heldBookId);
+      if (b) {
+        b.state = 'floor';
+        b.holder = null;
+        b.x = p.x;
+        b.y = p.y;
+      }
+      this.onNoise(p.x, p.y, 0.6, 'drop', p.id);
+    } else if (p.carrying === 'globe') {
+      const carriers = this.globe.carriers
+        .map((id) => this.players.get(id))
+        .filter((c): c is PlayerConn => !!c);
+      this.dropGlobe(carriers, nowMs);
+    }
     p.carrying = null;
+    p.heldBookId = null;
   }
 
   makeSnapshot(nowMs: number): Snapshot {
@@ -228,10 +463,30 @@ export class Room {
       at: nowMs,
       players,
       lib: this.lib ? { x: this.lib.x, y: this.lib.y, mode: this.lib.mode } : null,
-      books: [],
-      globe: null,
+      books: this.books.map((b): BookSnap => ({ id: b.id, x: b.x, y: b.y, state: b.state, holder: b.holder })),
+      globe: {
+        x: this.globe.x,
+        y: this.globe.y,
+        state: this.globe.state,
+        holdProgress: Math.min(1, this.globe.charge / this.config.lift.holdSec),
+        inZone: this.globe.state === 'idle'
+          ? liftersInZone(
+              [...this.players.values()].map((p) => ({
+                id: p.id,
+                x: p.x,
+                y: p.y,
+                v: p.v,
+                arrested: p.arrested,
+                carrying: p.carrying !== null,
+              })),
+              this.globe,
+              this.config,
+            ).length
+          : 0,
+        carriers: this.globe.carriers,
+      } satisfies GlobeSnap,
       remainSec: Math.max(0, this.config.run.timerSec - (nowMs - this.startedAt) / 1000),
-      score: 0,
+      score: this.score,
       phase: this.phase,
     };
   }

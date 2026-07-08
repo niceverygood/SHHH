@@ -9,6 +9,7 @@ import { LocalPlayer } from './player';
 import { Renderer, type RenderState, type PlayerView, type PulseView } from './render';
 import { Input } from './input';
 import { Hud } from '../ui/hud';
+import { EndScreen } from '../ui/endscreen';
 import { LatencyMeter } from '../debug/latency';
 
 export class GameScene {
@@ -28,6 +29,7 @@ export class GameScene {
     fromY: number;
   } | null = null;
   onArrestSfx: (() => void) | null = null; // juice hook (Phase 5)
+  endScreen = new EndScreen();
   onFrameHooks: Array<(dtSec: number, nowMs: number) => void> = [];
 
   constructor(
@@ -54,6 +56,17 @@ export class GameScene {
     };
     this.net.handlers.onConfig = (config) => {
       this.cfg = config;
+    };
+    this.net.handlers.onEnded = (summary) => {
+      this.endScreen.show(this.root, summary, this.net.isHost, () => this.net.start());
+    };
+    this.net.handlers.onStarted = () => {
+      // restart: fresh run
+      this.endScreen.hide();
+      this.pulses = [];
+      this.arrestAnim = null;
+      this.player.frozen = false;
+      this.player.teleport(this.spawnPos().x, this.spawnPos().y);
     };
     this.net.handlers.onArrest = (playerId) => {
       if (playerId !== this.net.selfId) return;
