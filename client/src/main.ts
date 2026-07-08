@@ -189,6 +189,9 @@ async function boot(): Promise<void> {
   canvas.style.cssText = 'position:absolute;inset:0;';
   app.appendChild(canvas);
   const scene = new GameScene(app, mic, net, canvas);
+  if (mic instanceof RealMic) {
+    scene.panel.onRecalibrate = () => void calibrationScreen(mic);
+  }
   scene.start();
 }
 

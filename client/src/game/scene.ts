@@ -11,6 +11,8 @@ import { Input } from './input';
 import { Hud } from '../ui/hud';
 import { EndScreen } from '../ui/endscreen';
 import { LatencyMeter } from '../debug/latency';
+import { DebugPanel } from '../debug/panel';
+import { Sfx } from '../audio/sfx';
 
 export class GameScene {
   world: World;
@@ -28,8 +30,11 @@ export class GameScene {
     fromX: number;
     fromY: number;
   } | null = null;
-  onArrestSfx: (() => void) | null = null; // juice hook (Phase 5)
+  onArrestSfx: (() => void) | null = null;
   endScreen = new EndScreen();
+  panel: DebugPanel;
+  sfx: Sfx;
+  private prevLibMode: 'PATROL' | 'INVESTIGATE' | null = null;
   onFrameHooks: Array<(dtSec: number, nowMs: number) => void> = [];
 
   constructor(
@@ -54,8 +59,18 @@ export class GameScene {
     this.net.handlers.onNoise = (x, y, loudness, kind) => {
       this.pulses.push({ x, y, loudness, kind, age: 0, life: 1.2 });
     };
+    this.sfx = new Sfx(mic.getStreamNode()?.ctx);
+    this.onArrestSfx = () => this.sfx.thump();
+    this.panel = new DebugPanel(root, () => this.cfg, () => this.net.isHost, mic.kind === 'real');
+    this.panel.onChange = (cfg) => {
+      if (this.net.isHost) this.net.sendConfig(cfg); // server applies + rebroadcasts to everyone
+    };
+    this.panel.onBotsShout = (on) => this.net.botsShout(on);
+    this.panel.onAddBot = () => this.net.addBot();
+
     this.net.handlers.onConfig = (config) => {
       this.cfg = config;
+      this.panel.refresh();
     };
     this.net.handlers.onEnded = (summary) => {
       this.endScreen.show(this.root, summary, this.net.isHost, () => this.net.start());
@@ -126,6 +141,13 @@ export class GameScene {
 
     const interp = this.net.sample(this.cfg.net.interpBufferMs);
     const snap = interp.snap;
+
+    // juice: librarian's synthesized "쉿—!" the moment she starts investigating
+    if (interp.lib && this.prevLibMode === 'PATROL' && interp.lib.mode === 'INVESTIGATE') {
+      this.sfx.shush();
+    }
+    this.prevLibMode = interp.lib?.mode ?? null;
+    this.panel.setLatencyText(this.latency.text);
 
     const selfSnap = snap?.players.find((p) => p.id === this.net.selfId);
     this.player.carrying = selfSnap?.carrying ?? null;
