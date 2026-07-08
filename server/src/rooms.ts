@@ -4,7 +4,8 @@ import type { WebSocket } from 'ws';
 import { customAlphabet } from 'nanoid';
 import { cloneConfig, defaultConfig, type GameConfig } from '../../shared/config';
 import type { ClientMsg, ServerMsg, PlayerInfo, Snapshot, PlayerSnap, NoiseKind } from '../../shared/protocol';
-import { entrance } from '../../shared/map';
+import { entrance, patrolWaypoints } from '../../shared/map';
+import { createLibrarian, librarianStep, type LibrarianState, type HeardSound } from '../../shared/logic/librarian';
 
 const genCode = customAlphabet('ABCDEFGHJKLMNPQRSTUVWXYZ', 4);
 const genId = customAlphabet('abcdefghijklmnopqrstuvwxyz0123456789', 8);
@@ -25,6 +26,7 @@ export interface PlayerConn {
   v: number;
   carrying: 'book' | 'globe' | null;
   arrested: boolean;
+  graceUntil: number; // ms clock — arrest immunity (respawn grace)
 }
 
 export class Room {
@@ -33,6 +35,8 @@ export class Room {
   players = new Map<string, PlayerConn>();
   hostId: string | null = null;
   phase: 'lobby' | 'running' | 'ended' = 'lobby';
+  lib: LibrarianState | null = null;
+  private recentSounds: Array<HeardSound & { at: number }> = [];
   private tickTimer: NodeJS.Timeout | null = null;
   private snapAcc = 0;
   private startedAt = 0;
@@ -57,6 +61,7 @@ export class Room {
       v: 0,
       carrying: null,
       arrested: false,
+      graceUntil: 0,
     };
     this.players.set(p.id, p);
     if (!bot && this.hostId === null) this.hostId = p.id;
@@ -113,23 +118,29 @@ export class Room {
         break;
       case 'respawned':
         p.arrested = false;
+        p.graceUntil = Date.now() + this.config.arrest.graceSec * 1000; // post-respawn immunity
         break;
     }
   }
 
   botsShouting = false;
 
-  // Discrete noise event: relay to everyone; the librarian AI consumes it (Phase 3).
+  // Discrete noise event: relay to everyone AND feed the librarian's ears.
   onNoise(x: number, y: number, loudness: number, kind: NoiseKind, by: string): void {
-    this.broadcast({ t: 'noise', x, y, loudness: Math.min(1, Math.max(0, loudness)), kind, by });
+    const L = Math.min(1, Math.max(0, loudness));
+    this.recentSounds.push({ x, y, loudness: L, at: Date.now() });
+    this.broadcast({ t: 'noise', x, y, loudness: L, kind, by });
   }
 
   startRun(): void {
     this.phase = 'running';
     this.startedAt = Date.now();
+    this.lib = createLibrarian(patrolWaypoints);
+    this.recentSounds = [];
     for (const p of this.players.values()) {
       p.arrested = false;
       p.carrying = null;
+      p.graceUntil = 0;
     }
     this.broadcast({ t: 'started', at: this.startedAt });
     if (!this.tickTimer) {
@@ -145,12 +156,60 @@ export class Room {
 
   private tick(dtSec: number, nowMs: number): void {
     if (this.phase !== 'running') return;
-    // (Phase 3+: librarian AI, arrests, loot, lift, spike detection hook in here)
+
+    // continuous voice noise: every player's V at their position feeds the librarian
+    for (const p of this.players.values()) {
+      if (!p.arrested && p.v > 0.02) {
+        this.recentSounds.push({ x: p.x, y: p.y, loudness: p.v, at: nowMs });
+      }
+    }
+    const memMs = this.config.librarian.soundMemorySec * 1000;
+    this.recentSounds = this.recentSounds.filter((s) => nowMs - s.at <= memMs);
+
+    if (this.lib) {
+      this.lib = librarianStep(this.lib, this.recentSounds, dtSec, this.config, patrolWaypoints);
+      // arrest on contact (server authority)
+      for (const p of this.players.values()) {
+        if (p.arrested || nowMs < p.graceUntil) continue;
+        if (Math.hypot(p.x - this.lib.x, p.y - this.lib.y) <= this.config.librarian.arrestRadius + this.config.world.playerRadius) {
+          this.arrest(p, nowMs);
+        }
+      }
+    }
+
     this.snapAcc += dtSec * 1000;
     if (this.snapAcc >= SNAP_MS) {
       this.snapAcc = 0;
       this.broadcast(this.makeSnapshot(nowMs));
     }
+  }
+
+  arrests = 0;
+
+  private arrest(p: PlayerConn, nowMs: number): void {
+    p.arrested = true;
+    this.arrests++;
+    // immunity covers the client-driven arrest sequence; 'respawned' re-arms proper grace
+    p.graceUntil = nowMs + (this.config.arrest.sequenceSec + this.config.arrest.graceSec) * 1000;
+    // dropped loot crashes loudly where they stood (Phase 4 fills loot state changes)
+    if (p.carrying) {
+      this.dropCarried(p, nowMs);
+    }
+    this.broadcast({ t: 'arrest', playerId: p.id, x: p.x, y: p.y });
+    if (p.bot) {
+      // bots have no client to run the sequence: teleport home after a delay
+      setTimeout(() => {
+        p.x = entrance.x;
+        p.y = entrance.y;
+        p.arrested = false;
+        p.graceUntil = Date.now() + this.config.arrest.graceSec * 1000;
+      }, this.config.arrest.sequenceSec * 1000);
+    }
+  }
+
+  // Phase 4 replaces this with real loot handling.
+  protected dropCarried(p: PlayerConn, nowMs: number): void {
+    p.carrying = null;
   }
 
   makeSnapshot(nowMs: number): Snapshot {
@@ -168,7 +227,7 @@ export class Room {
       t: 'snap',
       at: nowMs,
       players,
-      lib: null,
+      lib: this.lib ? { x: this.lib.x, y: this.lib.y, mode: this.lib.mode } : null,
       books: [],
       globe: null,
       remainSec: Math.max(0, this.config.run.timerSec - (nowMs - this.startedAt) / 1000),

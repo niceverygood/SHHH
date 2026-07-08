@@ -21,7 +21,13 @@ export class GameScene {
   pulses: Array<PulseView & { life: number }> = [];
   cfg: GameConfig;
   running = true;
-  arrestAnim: { t: number; phase: 'freeze' | 'fly' | 'walkback' } | null = null;
+  arrestAnim: {
+    t: number;
+    phase: 'freeze' | 'fly' | 'walkback';
+    fromX: number;
+    fromY: number;
+  } | null = null;
+  onArrestSfx: (() => void) | null = null; // juice hook (Phase 5)
   onFrameHooks: Array<(dtSec: number, nowMs: number) => void> = [];
 
   constructor(
@@ -49,6 +55,13 @@ export class GameScene {
     this.net.handlers.onConfig = (config) => {
       this.cfg = config;
     };
+    this.net.handlers.onArrest = (playerId) => {
+      if (playerId !== this.net.selfId) return;
+      // arrest sequence: 0.5s freeze + stamp -> thrown out the window -> respawn at entrance
+      this.arrestAnim = { t: 0, phase: 'freeze', fromX: this.player.pos.x, fromY: this.player.pos.y };
+      this.player.frozen = true;
+      this.onArrestSfx?.();
+    };
   }
 
   private spawnPos() {
@@ -73,6 +86,8 @@ export class GameScene {
   private update(dtMs: number, nowMs: number): void {
     const dtSec = dtMs / 1000;
     const v = this.mic.update(dtMs, this.cfg);
+
+    if (this.arrestAnim) this.stepArrest(dtSec);
 
     this.world.step(dtMs, () => {
       this.player.update(1 / 60, { ...this.input.dir, anchor: this.input.anchor }, v, this.cfg);
@@ -149,12 +164,46 @@ export class GameScene {
         : null,
       pulses: this.pulses,
       dominoes: [],
-      stampT: this.arrestAnim?.phase === 'freeze' || this.arrestAnim?.phase === 'fly' ? Math.min(1, this.arrestAnim.t) : null,
+      stampT:
+        this.arrestAnim?.phase === 'freeze'
+          ? Math.min(0.5, (this.arrestAnim.t / 0.5) * 0.5)
+          : this.arrestAnim?.phase === 'fly'
+            ? 0.5 + Math.min(0.5, (this.arrestAnim.t / 0.9) * 0.5)
+            : null,
       parrotArmedRemainSec: null,
     };
     this.renderer.draw(state, this.cfg, dtSec);
     this.hud.update(v, bandOf(v, this.cfg.band), this.cfg);
     this.hud.setTimer(snap?.remainSec ?? null, snap?.score ?? 0);
+  }
+
+  private stepArrest(dtSec: number): void {
+    const a = this.arrestAnim!;
+    a.t += dtSec;
+    if (a.phase === 'freeze') {
+      if (a.t >= 0.5) {
+        a.phase = 'fly';
+        a.t = 0;
+      }
+    } else if (a.phase === 'fly') {
+      // scripted arc out the "window" (nearest vertical map edge) — ignores walls on purpose
+      const dur = 0.9;
+      const k = Math.min(1, a.t / dur);
+      const dirX = a.fromX < 1200 ? -1 : 1;
+      const targetX = a.fromX + dirX * 900;
+      const arcY = a.fromY - 350 * Math.sin(k * Math.PI); // up-and-over arc
+      this.player.teleport(a.fromX + (targetX - a.fromX) * k, arcY);
+      if (k >= 1) {
+        a.phase = 'walkback';
+        a.t = 0;
+        this.player.teleport(entrance.x, entrance.y);
+        this.player.frozen = false;
+        this.net.sendRespawned();
+        this.hud.setStatus('반납 처리되었습니다… 입구에서 굴욕의 허밍 복귀 중 (5초 체포 면제)');
+      }
+    } else if (a.phase === 'walkback' && a.t > 4) {
+      this.arrestAnim = null;
+    }
   }
 
   stop(): void {
