@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "shhh-prod",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["server/dist/server/src/index.js"],
+      "port": 8787
+    }
+  ]
+}
