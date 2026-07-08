@@ -3,10 +3,12 @@ import express from 'express';
 import http from 'http';
 import path from 'path';
 import { WebSocketServer } from 'ws';
+import { RoomManager } from './rooms';
 
 export interface GameServer {
   httpServer: http.Server;
   wss: WebSocketServer;
+  rooms: RoomManager;
   close(): Promise<void>;
 }
 
@@ -20,19 +22,17 @@ export function createGameServer(): GameServer {
 
   const httpServer = http.createServer(app);
   const wss = new WebSocketServer({ server: httpServer, path: '/ws' });
-
-  // Phase 0: pure echo. Later phases replace this with room/game handling.
-  wss.on('connection', (ws) => {
-    ws.on('message', (data) => {
-      ws.send(data.toString());
-    });
-  });
+  const rooms = new RoomManager();
+  wss.on('connection', (ws) => rooms.handleConnection(ws));
 
   return {
     httpServer,
     wss,
+    rooms,
     close: () =>
       new Promise<void>((resolve) => {
+        for (const room of rooms.rooms.values()) room.stop();
+        for (const client of wss.clients) client.terminate();
         wss.close();
         httpServer.close(() => resolve());
       }),

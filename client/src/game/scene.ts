@@ -1,0 +1,163 @@
+// Networked game scene: local voice-propelled player + interpolated remotes + noise ring rendering.
+import { bandOf } from '../../../shared/logic/volume';
+import type { GameConfig } from '../../../shared/config';
+import { entrance } from '../../../shared/map';
+import type { MicSource } from '../audio/mic';
+import type { NetClient } from '../net/client';
+import { World } from './world';
+import { LocalPlayer } from './player';
+import { Renderer, type RenderState, type PlayerView, type PulseView } from './render';
+import { Input } from './input';
+import { Hud } from '../ui/hud';
+import { LatencyMeter } from '../debug/latency';
+
+export class GameScene {
+  world: World;
+  player: LocalPlayer;
+  renderer: Renderer;
+  input: Input;
+  hud: Hud;
+  latency = new LatencyMeter();
+  pulses: Array<PulseView & { life: number }> = [];
+  cfg: GameConfig;
+  running = true;
+  arrestAnim: { t: number; phase: 'freeze' | 'fly' | 'walkback' } | null = null;
+  onFrameHooks: Array<(dtSec: number, nowMs: number) => void> = [];
+
+  constructor(
+    private root: HTMLElement,
+    public mic: MicSource,
+    public net: NetClient,
+    private canvas: HTMLCanvasElement,
+  ) {
+    this.cfg = net.config!;
+    this.world = new World();
+    this.player = new LocalPlayer(this.cfg, this.spawnPos());
+    this.world.add(this.player.body);
+    this.renderer = new Renderer(canvas);
+    this.input = new Input();
+    this.hud = new Hud(root);
+    this.hud.setStatus(
+      mic.kind === 'fake'
+        ? 'FAKEMIC: J=말 K=고함 · WASD 이동 · Space 앵커 · ` 튜닝패널'
+        : 'WASD 방향 + 목소리 = 이동 · Space 앵커 · ` 튜닝패널',
+    );
+
+    this.net.handlers.onNoise = (x, y, loudness, kind) => {
+      this.pulses.push({ x, y, loudness, kind, age: 0, life: 1.2 });
+    };
+    this.net.handlers.onConfig = (config) => {
+      this.cfg = config;
+    };
+  }
+
+  private spawnPos() {
+    // stagger spawns near the entrance so players don't overlap
+    const idx = Math.max(0, this.net.players.findIndex((p) => p.id === this.net.selfId));
+    return { x: entrance.x + (idx % 4) * 44, y: entrance.y };
+  }
+
+  start(): void {
+    let last = performance.now();
+    const frame = () => {
+      if (!this.running) return;
+      const now = performance.now();
+      const dtMs = Math.min(100, now - last);
+      last = now;
+      this.update(dtMs, now);
+      requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+  }
+
+  private update(dtMs: number, nowMs: number): void {
+    const dtSec = dtMs / 1000;
+    const v = this.mic.update(dtMs, this.cfg);
+
+    this.world.step(dtMs, () => {
+      this.player.update(1 / 60, { ...this.input.dir, anchor: this.input.anchor }, v, this.cfg);
+    });
+    this.latency.onFrame(this.mic.lastSpikeAtMs, this.player.speedPxs);
+
+    // V + position sync at sendHz — the ONLY voice data that leaves this machine is the scalar v.
+    this.net.maybeSendState(
+      nowMs,
+      this.player.pos.x,
+      this.player.pos.y,
+      this.player.body.velocity.x * 60,
+      this.player.body.velocity.y * 60,
+      v,
+      this.cfg.net.sendHz,
+    );
+
+    for (const hook of this.onFrameHooks) hook(dtSec, nowMs);
+
+    // age discrete pulses (renderer spawns a ring when it sees age===0)
+    for (const p of this.pulses) p.age += dtSec;
+    this.pulses = this.pulses.filter((p) => p.age < p.life);
+
+    const interp = this.net.sample(this.cfg.net.interpBufferMs);
+    const snap = interp.snap;
+
+    const selfSnap = snap?.players.find((p) => p.id === this.net.selfId);
+    this.player.carrying = selfSnap?.carrying ?? null;
+
+    const players: PlayerView[] = [];
+    players.push({
+      id: this.net.selfId,
+      name: this.net.players.find((p) => p.id === this.net.selfId)?.name ?? '나',
+      x: this.player.pos.x,
+      y: this.player.pos.y,
+      vx: this.player.body.velocity.x * 60,
+      vy: this.player.body.velocity.y * 60,
+      v,
+      band: this.player.band,
+      carrying: this.player.carrying,
+      self: true,
+    });
+    for (const [id, ps] of interp.players) {
+      if (id === this.net.selfId) continue;
+      const info = this.net.players.find((p) => p.id === id);
+      players.push({
+        id,
+        name: info?.name ?? '???',
+        x: ps.x,
+        y: ps.y,
+        vx: ps.vx,
+        vy: ps.vy,
+        v: ps.v,
+        band: bandOf(ps.v, this.cfg.band),
+        carrying: ps.carrying,
+        self: false,
+        bot: info?.bot,
+      });
+    }
+
+    const state: RenderState = {
+      players,
+      librarian: interp.lib,
+      books: snap?.books.map((b) => ({ x: b.x, y: b.y, state: b.state })) ?? [],
+      globe: snap?.globe
+        ? {
+            x: snap.globe.x,
+            y: snap.globe.y,
+            held: snap.globe.state === 'held',
+            banked: snap.globe.state === 'banked',
+            holdProgress: snap.globe.holdProgress,
+            inLiftZoneCount: snap.globe.inZone,
+          }
+        : null,
+      pulses: this.pulses,
+      dominoes: [],
+      stampT: this.arrestAnim?.phase === 'freeze' || this.arrestAnim?.phase === 'fly' ? Math.min(1, this.arrestAnim.t) : null,
+      parrotArmedRemainSec: null,
+    };
+    this.renderer.draw(state, this.cfg, dtSec);
+    this.hud.update(v, bandOf(v, this.cfg.band), this.cfg);
+    this.hud.setTimer(snap?.remainSec ?? null, snap?.score ?? 0);
+  }
+
+  stop(): void {
+    this.running = false;
+  }
+}
