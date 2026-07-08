@@ -13,6 +13,9 @@ import { EndScreen } from '../ui/endscreen';
 import { LatencyMeter } from '../debug/latency';
 import { DebugPanel } from '../debug/panel';
 import { Sfx } from '../audio/sfx';
+import { Parrot } from '../audio/parrot';
+import { Dominoes } from './dominoes';
+import { parrotPerch } from '../../../shared/map';
 
 export class GameScene {
   world: World;
@@ -34,6 +37,9 @@ export class GameScene {
   endScreen = new EndScreen();
   panel: DebugPanel;
   sfx: Sfx;
+  dominoes: Dominoes;
+  parrot: Parrot;
+  private parrotRemain: number | null = null;
   private prevLibMode: 'PATROL' | 'INVESTIGATE' | null = null;
   onFrameHooks: Array<(dtSec: number, nowMs: number) => void> = [];
 
@@ -56,10 +62,22 @@ export class GameScene {
         : 'WASD 방향 + 목소리 = 이동 · Space 앵커 · ` 튜닝패널',
     );
 
-    this.net.handlers.onNoise = (x, y, loudness, kind) => {
-      this.pulses.push({ x, y, loudness, kind, age: 0, life: 1.2 });
-    };
     this.sfx = new Sfx(mic.getStreamNode()?.ctx);
+    this.dominoes = new Dominoes(
+      this.world,
+      this.player.body,
+      (rowId, index, dir) => this.net.sendDomino(rowId, index, dir),
+      (x, y, loudness) => this.net.sendNoise(x, y, loudness, 'domino'),
+    );
+    this.net.handlers.onDomino = (rowId, index, dir, by) => {
+      if (by !== this.net.selfId) this.dominoes.applyRemoteTrigger(rowId, index, dir);
+    };
+    this.parrot = new Parrot(mic.getStreamNode(), this.sfx, this.cfg.parrot.bufferSec);
+
+    this.net.handlers.onNoise = (x, y, loudness, kind, by) => {
+      this.pulses.push({ x, y, loudness, kind, age: 0, life: 1.2 });
+      if (kind === 'squawk' && by !== this.net.selfId) this.sfx.squawk(); // visual SQUAWK + sound for others
+    };
     this.onArrestSfx = () => this.sfx.thump();
     this.panel = new DebugPanel(root, () => this.cfg, () => this.net.isHost, mic.kind === 'real');
     this.panel.onChange = (cfg) => {
@@ -73,6 +91,13 @@ export class GameScene {
       this.panel.refresh();
     };
     this.net.handlers.onEnded = (summary) => {
+      this.endScreen.onSurveySubmit = (clipMoment, fun) => {
+        void fetch('/api/survey', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ sessionId: summary.sessionId, playerId: this.net.selfId, clipMoment, fun }),
+        });
+      };
       this.endScreen.show(this.root, summary, this.net.isHost, () => this.net.start());
     };
     this.net.handlers.onStarted = () => {
@@ -149,6 +174,16 @@ export class GameScene {
     this.prevLibMode = interp.lib?.mode ?? null;
     this.panel.setLatencyText(this.latency.text);
 
+    // parrot: local-only mic buffer; squawk noise event syncs to everyone at fire time
+    this.parrotRemain = this.parrot.update(
+      nowMs,
+      this.player.pos,
+      this.player.band,
+      this.cfg,
+      () => this.net.sendNoise(parrotPerch.x, parrotPerch.y, 1, 'squawk'),
+      () => this.hud.setStatus('🦜 앵무새가 당신의 말을 기억했다…'),
+    );
+
     const selfSnap = snap?.players.find((p) => p.id === this.net.selfId);
     this.player.carrying = selfSnap?.carrying ?? null;
 
@@ -198,14 +233,14 @@ export class GameScene {
           }
         : null,
       pulses: this.pulses,
-      dominoes: [],
+      dominoes: this.dominoes.views(),
       stampT:
         this.arrestAnim?.phase === 'freeze'
           ? Math.min(0.5, (this.arrestAnim.t / 0.5) * 0.5)
           : this.arrestAnim?.phase === 'fly'
             ? 0.5 + Math.min(0.5, (this.arrestAnim.t / 0.9) * 0.5)
             : null,
-      parrotArmedRemainSec: null,
+      parrotArmedRemainSec: this.parrotRemain,
     };
     this.renderer.draw(state, this.cfg, dtSec);
     this.hud.update(v, bandOf(v, this.cfg.band), this.cfg);

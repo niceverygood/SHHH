@@ -8,6 +8,8 @@ import { entrance, patrolWaypoints, bookSpawns, globeSpawn, exitZone, pointInRec
 import { createLibrarian, librarianStep, type LibrarianState, type HeardSound } from '../../shared/logic/librarian';
 import { liftersInZone, stepLiftCharge, stepCarryDrop, carryCentroid } from '../../shared/logic/lift';
 import { propulsionSpeed } from '../../shared/logic/propulsion';
+import { SpikeDetector, spikeMinPlayers } from '../../shared/logic/spike';
+import { SessionLog } from './telemetry';
 import type { EndSummary, BookSnap, GlobeSnap } from '../../shared/protocol';
 
 const genCode = customAlphabet('ABCDEFGHJKLMNPQRSTUVWXYZ', 4);
@@ -59,6 +61,11 @@ export class Room {
     belowTalk: new Map<string, number>(),
   };
   score = 0;
+  private spikes = new SpikeDetector();
+  private log: SessionLog | null = null;
+  private vLogAcc = 0; // 10Hz downsampled V time series
+  private vSeriesAcc = 0; // 2Hz group-max V for the end-screen sparkline
+  private vSeries: number[] = [];
   private recentSounds: Array<HeardSound & { at: number }> = [];
   private tickTimer: NodeJS.Timeout | null = null;
   private snapAcc = 0;
@@ -156,7 +163,14 @@ export class Room {
   onNoise(x: number, y: number, loudness: number, kind: NoiseKind, by: string): void {
     const L = Math.min(1, Math.max(0, loudness));
     this.recentSounds.push({ x, y, loudness: L, at: Date.now() });
+    if (this.phase === 'running') {
+      this.log?.write({ type: 'noise', t: this.tSec(), x, y, loudness: L, kind, by });
+    }
     this.broadcast({ t: 'noise', x, y, loudness: L, kind, by });
+  }
+
+  private tSec(): number {
+    return Math.round(((Date.now() - this.startedAt) / 1000) * 100) / 100;
   }
 
   startRun(): void {
@@ -168,6 +182,17 @@ export class Room {
     this.globe = { x: globeSpawn.x, y: globeSpawn.y, state: 'idle', charge: 0, carriers: [], belowTalk: new Map() };
     this.score = 0;
     this.arrests = 0;
+    this.spikes = new SpikeDetector();
+    this.vSeries = [];
+    this.log?.close();
+    this.log = new SessionLog(`${this.code}-${this.startedAt}`);
+    this.log.write({
+      type: 'meta',
+      code: this.code,
+      startedAt: this.startedAt,
+      players: this.infos,
+      config: this.config,
+    });
     for (const p of this.players.values()) {
       p.arrested = false;
       p.carrying = null;
@@ -217,6 +242,7 @@ export class Room {
     }
 
     this.updateLoot(dtSec, nowMs);
+    this.updateTelemetry(dtSec, nowMs);
 
     // run end conditions: timer or heavy loot banked
     if ((nowMs - this.startedAt) / 1000 >= this.config.run.timerSec) this.endRun('timer', nowMs);
@@ -367,6 +393,31 @@ export class Room {
     }
   }
 
+  private updateTelemetry(dtSec: number, nowMs: number): void {
+    const tSec = (nowMs - this.startedAt) / 1000;
+    // spikes count humans only — bot volume patterns must not pollute the laughter proxy.
+    const humans = [...this.players.values()].filter((p) => !p.bot);
+    const vols = humans.map((p) => ({ id: p.id, v: p.v }));
+    const fired = this.spikes.update(tSec, vols, spikeMinPlayers(humans.length, this.config), this.config);
+    if (fired) {
+      // deliberately NO in-game indication (would contaminate behavior) — end screen only
+      this.log?.write({ type: 'spike', t: this.tSec() });
+    }
+
+    this.vLogAcc += dtSec;
+    if (this.vLogAcc >= 0.1) {
+      this.vLogAcc = 0;
+      const volsAll: Record<string, number> = {};
+      for (const p of this.players.values()) volsAll[p.id] = Math.round(p.v * 1000) / 1000;
+      this.log?.write({ type: 'v', t: this.tSec(), vols: volsAll });
+    }
+    this.vSeriesAcc += dtSec;
+    if (this.vSeriesAcc >= 0.5) {
+      this.vSeriesAcc = 0;
+      this.vSeries.push(Math.round(Math.max(0, ...vols.map((x) => x.v)) * 1000) / 1000);
+    }
+  }
+
   // The designed catastrophe: dropping the globe is a loudness-1.0 discrete noise event.
   private dropGlobe(carriers: PlayerConn[], nowMs: number): void {
     const g = this.globe;
@@ -384,22 +435,26 @@ export class Room {
     if (this.phase !== 'running') return;
     this.phase = 'ended';
     this.endedAt = nowMs;
+    const summary = this.makeSummary(reason, nowMs);
+    this.log?.write({ type: 'end', t: this.tSec(), summary });
+    this.log?.close();
+    this.log = null;
     this.broadcast(this.makeSnapshot(nowMs));
-    this.broadcast({ t: 'ended', summary: this.makeSummary(reason, nowMs) });
+    this.broadcast({ t: 'ended', summary });
   }
 
-  // Phase 6 fills spike/telemetry fields.
   protected makeSummary(reason: 'timer' | 'globe-banked', nowMs: number): EndSummary {
+    const durationSec = (nowMs - this.startedAt) / 1000;
     return {
       sessionId: this.code + '-' + this.startedAt,
       score: this.score,
       arrests: this.arrests,
-      spikeTimesSec: [],
-      spikesPer10Min: 0,
-      durationSec: (nowMs - this.startedAt) / 1000,
+      spikeTimesSec: this.spikes.spikeTimesSec.map((t) => Math.round(t * 10) / 10),
+      spikesPer10Min: durationSec > 0 ? (this.spikes.spikeTimesSec.length / durationSec) * 600 : 0,
+      durationSec,
       reason,
-      vSeries: [],
-      vSeriesHz: 10,
+      vSeries: this.vSeries,
+      vSeriesHz: 2,
     };
   }
 
@@ -414,6 +469,7 @@ export class Room {
     if (p.carrying) {
       this.dropCarried(p, nowMs);
     }
+    this.log?.write({ type: 'arrest', t: this.tSec(), playerId: p.id, x: p.x, y: p.y });
     this.broadcast({ t: 'arrest', playerId: p.id, x: p.x, y: p.y });
     if (p.bot) {
       // bots have no client to run the sequence: teleport home after a delay
@@ -505,6 +561,8 @@ export class Room {
   stop(): void {
     if (this.tickTimer) clearInterval(this.tickTimer);
     this.tickTimer = null;
+    this.log?.close();
+    this.log = null;
   }
 }
 

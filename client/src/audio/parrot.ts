@@ -1,0 +1,98 @@
+// Parrot: keeps a LOCAL-ONLY 4s rolling buffer of the raw mic (this buffer NEVER leaves the client).
+// Talking near the perch snapshots it; 10s later it plays back loudly on THIS client's speakers and a
+// loudness-1.0 squawk noise event is synced to everyone (visual + librarian aggro).
+import type { GameConfig } from '../../../shared/config';
+import { parrotPerch } from '../../../shared/map';
+import type { Band } from '../../../shared/logic/volume';
+import type { Sfx } from './sfx';
+
+export class Parrot {
+  private ring: Float32Array | null = null;
+  private writeIdx = 0;
+  private proc: ScriptProcessorNode | null = null;
+  private armed: { playAtMs: number; snapshot: Float32Array | null } | null = null;
+  private cooldownUntil = 0;
+
+  constructor(
+    private micNode: { ctx: AudioContext; source: MediaStreamAudioSourceNode } | null,
+    private sfx: Sfx,
+    bufferSec: number,
+  ) {
+    if (micNode) {
+      const { ctx, source } = micNode;
+      this.ring = new Float32Array(Math.floor(ctx.sampleRate * bufferSec));
+      // ScriptProcessor is deprecated but universally supported and by far the simplest ring recorder.
+      this.proc = ctx.createScriptProcessor(4096, 1, 1);
+      this.proc.onaudioprocess = (e) => {
+        const input = e.inputBuffer.getChannelData(0);
+        const ring = this.ring!;
+        for (let i = 0; i < input.length; i++) {
+          ring[this.writeIdx] = input[i];
+          this.writeIdx = (this.writeIdx + 1) % ring.length;
+        }
+      };
+      source.connect(this.proc);
+      // ScriptProcessor needs a destination connection to run; route through a zero-gain sink
+      const mute = ctx.createGain();
+      mute.gain.value = 0;
+      this.proc.connect(mute).connect(ctx.destination);
+    }
+  }
+
+  // Returns seconds until playback if armed, else null. Emits squawk via callbacks at fire time.
+  update(
+    nowMs: number,
+    myPos: { x: number; y: number },
+    myBand: Band,
+    cfg: GameConfig,
+    sendSquawkNoise: () => void,
+    showMemorized: () => void,
+  ): number | null {
+    if (this.armed) {
+      const remain = (this.armed.playAtMs - nowMs) / 1000;
+      if (remain <= 0) {
+        this.playback();
+        sendSquawkNoise();
+        this.armed = null;
+        this.cooldownUntil = nowMs + 4000;
+        return null;
+      }
+      return remain;
+    }
+    if (nowMs < this.cooldownUntil) return null;
+    const near = Math.hypot(myPos.x - parrotPerch.x, myPos.y - parrotPerch.y) <= cfg.parrot.triggerRadius;
+    if (near && (myBand === 'talk' || myBand === 'shout')) {
+      this.armed = { playAtMs: nowMs + cfg.parrot.delaySec * 1000, snapshot: this.snapshotRing() };
+      showMemorized();
+    }
+    return this.armed ? cfg.parrot.delaySec : null;
+  }
+
+  private snapshotRing(): Float32Array | null {
+    if (!this.ring) return null;
+    const out = new Float32Array(this.ring.length);
+    // unroll ring so playback starts at the oldest sample
+    out.set(this.ring.subarray(this.writeIdx));
+    out.set(this.ring.subarray(0, this.writeIdx), this.ring.length - this.writeIdx);
+    return out;
+  }
+
+  // Loud local playback of the snapshot (fakemic has no audio -> synth squawk instead).
+  private playback(): void {
+    if (!this.micNode || !this.armed?.snapshot) {
+      this.sfx.squawk();
+      return;
+    }
+    const { ctx } = this.micNode;
+    const buf = ctx.createBuffer(1, this.armed.snapshot.length, ctx.sampleRate);
+    buf.getChannelData(0).set(this.armed.snapshot);
+    const src = ctx.createBufferSource();
+    src.buffer = buf;
+    src.playbackRate.value = 1.18; // slightly pitched up = more parrot-like
+    const g = ctx.createGain();
+    g.gain.value = 2.2; // LOUD — the point is that your own words betray you
+    src.connect(g).connect(ctx.destination);
+    src.start();
+    this.sfx.squawk();
+  }
+}
