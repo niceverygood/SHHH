@@ -8,6 +8,8 @@
 
 원본 음성은 절대 기기를 떠나지 않는다. 네트워크로 전송되는 것은 **볼륨 스칼라 V(0~1)뿐**이다.
 
+**라이브 배포**: https://shhh-greybox-production.up.railway.app (Railway, HTTPS — 마이크 권한 동작)
+
 ## 로컬 실행
 
 ```bash
