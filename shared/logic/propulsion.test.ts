@@ -31,8 +31,8 @@ describe('propulsionSpeed', () => {
   });
 
   it('maps calibrated normal speech to a useful cruising speed', () => {
-    expect(propulsionSpeed(0.6, move)).toBeGreaterThanOrEqual(130);
-    expect(propulsionSpeed(0.6, move)).toBeLessThanOrEqual(150);
+    expect(propulsionSpeed(0.6, move)).toBeGreaterThanOrEqual(155);
+    expect(propulsionSpeed(0.6, move)).toBeLessThanOrEqual(165);
   });
 });
 

@@ -47,7 +47,14 @@ export class LocalPlayer {
   }
 
   // Called once per fixed physics step. Returns whether a dash fired this step.
-  update(dtSec: number, input: MoveInput, v: number, cfg: GameConfig, speedFactor = 1): boolean {
+  update(
+    dtSec: number,
+    input: MoveInput,
+    v: number,
+    cfg: GameConfig,
+    speedFactor = 1,
+    carrySpeedFactor = cfg.lift.carrySpeedFactor,
+  ): boolean {
     this.v = v;
     const prevBand = this.band;
     this.band = bandOf(v, cfg.band);
@@ -55,6 +62,9 @@ export class LocalPlayer {
     const hasDirection = input.dx !== 0 || input.dy !== 0;
     if (hasDirection) this.lastDir = { dx: input.dx, dy: input.dy };
     const safeSpeedFactor = Number.isFinite(speedFactor) ? Math.max(0, speedFactor) : 1;
+    const safeCarrySpeedFactor = Number.isFinite(carrySpeedFactor) ? Math.max(0, carrySpeedFactor) : 1;
+    const carryFactor = this.carrying === 'globe' ? safeCarrySpeedFactor : 1;
+    const effectiveSpeedFactor = safeSpeedFactor * carryFactor;
 
     if (this.frozen) {
       Matter.Body.setVelocity(this.body, { x: 0, y: 0 });
@@ -63,13 +73,13 @@ export class LocalPlayer {
 
     let dashed = false;
     if (hasDirection && enteredShout(prevBand, this.band) && this.dashCooldown <= 0) {
-      this.dashVx = this.lastDir.dx * cfg.move.dashImpulse * safeSpeedFactor;
-      this.dashVy = this.lastDir.dy * cfg.move.dashImpulse * safeSpeedFactor;
+      this.dashVx = this.lastDir.dx * cfg.move.dashImpulse * effectiveSpeedFactor;
+      this.dashVy = this.lastDir.dy * cfg.move.dashImpulse * effectiveSpeedFactor;
       this.dashCooldown = cfg.move.dashCooldownSec;
       dashed = true;
     }
     // Linear dash decay over dashDecaySec.
-    const decay = ((cfg.move.dashImpulse * safeSpeedFactor) / cfg.move.dashDecaySec) * dtSec;
+    const decay = ((cfg.move.dashImpulse * effectiveSpeedFactor) / cfg.move.dashDecaySec) * dtSec;
     const dashLen = Math.hypot(this.dashVx, this.dashVy);
     if (dashLen > 0) {
       const nl = Math.max(0, dashLen - decay);
@@ -78,11 +88,10 @@ export class LocalPlayer {
     }
 
     const anchored = input.anchor && cfg.flag.anchorEnabled;
-    let speed = propulsionSpeed(v, cfg.move) * safeSpeedFactor;
+    let speed = propulsionSpeed(v, cfg.move) * effectiveSpeedFactor;
     if (speed === 0 && cfg.flag.silentWalkEnabled && (input.dx !== 0 || input.dy !== 0)) {
-      speed = cfg.move.silentWalkSpeed * safeSpeedFactor;
+      speed = cfg.move.silentWalkSpeed * effectiveSpeedFactor;
     }
-    if (this.carrying === 'globe') speed *= cfg.lift.carrySpeedFactor;
 
     if (anchored) {
       this.dashVx = 0;

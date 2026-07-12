@@ -18,6 +18,7 @@ import { Dominoes } from './dominoes';
 import { parrotPerch } from '../../../shared/map';
 import { readGameSettings, subscribeGameSettings } from '../ui/settings';
 import { SeekerHearing } from '../audio/seeker-hearing';
+import { carrySpeedFactorForMode } from '../../../shared/logic/lift';
 
 export class GameScene {
   world: World;
@@ -311,6 +312,7 @@ export class GameScene {
           v,
           this.cfg,
           selfIsSeeker ? this.cfg.shift.seekerSpeedFactor : 1,
+          carrySpeedFactorForMode(this.cfg, mode, this.net.players.length),
         ) || dashed;
       });
       if (dashed) {

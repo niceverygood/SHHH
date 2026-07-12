@@ -85,7 +85,8 @@ describe('core loop', () => {
         (m) => m.t === 'snap' && m.globe?.state === 'held',
         10000,
       )) as Snapshot;
-      expect(held.globe!.carriers.length).toBeGreaterThanOrEqual(defaultConfig.lift.players);
+      expect(held.globe!.requiredPlayers).toBe(2);
+      expect(held.globe!.carriers.length).toBeGreaterThanOrEqual(held.globe!.requiredPlayers);
 
       const ended = await a.waitFor((m) => m.t === 'ended', 12000);
       if (ended.t !== 'ended') throw new Error('unreachable');

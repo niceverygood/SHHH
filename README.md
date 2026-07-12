@@ -49,7 +49,7 @@ cd /Users/seungsoohan/Games/SHHH
 npm test
 ```
 
-vitest 100개: `/shared` 순수 함수 전부(볼륨/캘리브레이션/추진/가청/술래 청각/사서/경로 탐색/설정 검증/스파이크/들기) + 헤드리스 WS 통합
+vitest 112개: `/shared` 순수 함수 전부(볼륨/캘리브레이션/추진/가청/밸런스 계약/술래 청각/사서/경로 탐색/설정 검증/스파이크/들기) + 헤드리스 WS 통합
 (룸 동기화, 잘못된 WS 입력 방어, 진행 중 참가 거부, 사서 유인·체포, 반복 런 초기화,
 봇 협동 들기, 술래 태그·역할 교대·면역·연결 해제 이양, 라이브 튜닝,
 heartbeat·자동 재접속, 텔레메트리/설문 API).
@@ -93,7 +93,8 @@ npm run build
   이전 술래는 입구로 이동한 뒤 5초간 재태그 면역을 받는다. 점수와 반출 목표는 네 명이 공유한다.
 - 술래는 헤드폰으로 가장 크게 들리는 러너의 절차적 종이 바스락 방향음을 듣는다. 화면에는 이름·거리·정확 좌표 대신
   8방향 청각 부채꼴만 표시된다. 원격 플레이어의 실제 음성은 재생·전송되지 않는다.
-- 2인 교대 근무에서는 한 자리가 항상 술래이므로 황금 지구본 필요 인원이 1명으로 자동 조정된다. 3~4인은 설정값을 그대로 쓴다.
+- 교대 근무의 황금 지구본은 2/3/4인 방에서 1/1/2명이 필요하다. 3인은 남은 러너가 미끼가 되고,
+  미끼가 없는 2인 방은 운반 속도 배율이 0.65로 완화된다.
 - 교대 근무 중 재접속 유예가 끝나 실제 참가자가 2명 미만이 되면 런을 즉시 정산해 1인 술래 고착을 막는다.
 - 결과 화면에서 호스트가 다음 판 모드를 즉시 바꿀 수 있다. 진행 중에는 모드를 변경할 수 없다.
 
@@ -103,21 +104,23 @@ npm run build
 |---|---|---|
 | mic.attackTauMs / releaseTauMs | 50 / 250 | 볼륨 스무딩(비대칭 EMA): 공격 빠르게, 릴리즈 느리게 |
 | band.whisper / talk / shout | 0.12 / 0.35 / 0.70 | 정규화 V의 볼륨 밴드 경계 |
-| move.deadzone / gamma / maxSpeed | 0.04 / 1.15 / 260 | 작은 허밍도 보이는 속도를 내는 추진 커브 |
-| move.dashImpulse / dashCooldownSec | 420 / 1.2 | 고함 진입 대시 |
+| move.deadzone / gamma / maxSpeed | 0.03 / 1.00 / 270 | 작은 허밍은 즉시 움직이고 평상시 말은 효율적인 추진 커브 |
+| move.dashImpulse / dashCooldownSec | 300 / 3.0 | 순간 탈출용 고함 진입 대시(반복 카이팅 방지) |
 | flag.anchorEnabled / silentWalkEnabled | true / false | 설계 질문 플래그 — 라이브 토글로만 답이 나옴 |
-| noise.rangeWhisper/Talk/Shout | 140 / 380 / 950 | 가청 범위 보간 앵커(px). 유효 소리 = `L*(1-dist/range)` |
-| librarian.patrolSpeed / investigateSpeed | 90 / 175 | 사서 속도(px/s) |
-| librarian.lingerSec / forgetSec / arrestRadius | 3 / 6 / 26 | 조사 대기 / 망각 / 체포 반경 |
+| noise.rangeWhisper/Talk/Shout | 250 / 400 / 1000 | 가청 범위 보간 앵커(px). 유효 소리 = `L*(1-dist/range)` |
+| librarian.patrolSpeed / investigateSpeed | 105 / 235 | 사서 속도(px/s): 지속 고함은 추격하고 순간 대시는 탈출 가능 |
+| librarian.lingerSec / forgetSec / arrestRadius / soundMemorySec | 3 / 6 / 26 / 1.5 | 조사 대기 / 망각 / 체포 반경 / 소리 기억 |
 | arrest.graceSec | 5 | 리스폰 후 체포 면제 |
-| shift.hearingMinEffective | 0.01 | 술래가 감지하는 거리 감쇠 후 최소 음량 |
-| shift.hearingCueMinSec / hearingCueMaxSec | 0.22 / 0.80 | 크고 가까운 소리 / 작고 먼 소리의 방향음 반복 간격 |
-| shift.hearingGain / hearingVisualSec | 0.12 / 0.75 | 방향성 절차음 기본 레벨 / 청각 부채꼴 표시 시간 |
-| lift.players / radius / holdSec | 2 / 140 / 0.5 | 협동 들기(4인 테스트 시 players=3 권장) |
+| shift.tagRadius / transferFreezeSec / formerGraceSec / seekerSpeedFactor | 52 / 0.65 / 5 / 1.15 | 교대 접촉 판정 / 연출 정지 / 재태그 면역 / 술래 속도 우위 |
+| shift.hearingMinEffective | 0.02 | 술래가 감지하는 거리 감쇠 후 최소 음량 |
+| shift.hearingCueMinSec / hearingCueMaxSec | 0.30 / 0.80 | 크고 가까운 소리 / 작고 먼 소리의 방향음 반복 간격 |
+| shift.hearingGain / hearingVisualSec | 0.12 / 0.50 | 방향성 절차음 기본 레벨 / 청각 부채꼴 표시 시간 |
+| shift.duoCarrySpeedFactor | 0.65 | 미끼가 없는 2인 교대 방의 지구본 운반 속도 배율 |
+| lift.players / radius / holdSec | 3 / 140 / 0.5 | 4인 협동 기준. 협동 1/2/2/3명, 교대 1/1/2명으로 자동 보정 |
 | lift.carrySpeedFactor / dropBelowTalkSec | 0.5 / 1 | 운반 감속 / 낙하 조건(말 밴드 미만 유지 시간) |
 | parrot.bufferSec / delaySec / triggerRadius | 4 / 10 / 120 | 앵무새(버퍼는 로컬 전용) |
 | spike.windowSec / threshold / refractorySec | 1.5 / 0.70 / 5 | 집단 스파이크 감지(minPlayers=min(3,인원), 사람만 집계) |
-| run.timerSec / lightBookScore / globeScore | 300 / 100 / 500 | 런 구조 |
+| run.timerSec / lightBookScore / globeScore | 240 / 100 / 500 | 밀도 높은 4분 런 구조 |
 | net.sendHz / interpBufferMs | 15 / 100 | 상태 전송 주기 / 원격 보간 버퍼 |
 
 ## 배포 (Railway / Render / Fly — 단일 Node 프로세스)

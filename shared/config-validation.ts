@@ -42,6 +42,7 @@ export const CONFIG_BOUNDS: Record<string, NumericBounds> = {
   'shift.hearingTargetHoldSec': { min: 0, max: 2, step: 0.05 },
   'shift.hearingGain': { min: 0, max: 1, step: 0.05 },
   'shift.hearingVisualSec': { min: 0.1, max: 3, step: 0.05 },
+  'shift.duoCarrySpeedFactor': { min: 0, max: 1, step: 0.05 },
   'lift.players': { min: 1, max: 4, step: 1 },
   'lift.radius': { min: 10, max: 500, step: 5 },
   'lift.holdSec': { min: 0.1, max: 5, step: 0.05 },

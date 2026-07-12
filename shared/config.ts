@@ -55,9 +55,10 @@ export interface GameConfig {
     hearingTargetHoldSec: number; // target lock prevents stereo cues flickering between runners
     hearingGain: number; // procedural directional whisper level before local SFX settings
     hearingVisualSec: number; // lifetime of the matching direction-only visual cue
+    duoCarrySpeedFactor: number; // 2p shift has no spare runner to bait, so the carrier gets relief
   };
   lift: {
-    players: number; // min simultaneous shouters
+    players: number; // 4-player co-op target; scales to active crew size and shift mode
     radius: number; // px around the globe
     holdSec: number; // sustained shout required
     carrySpeedFactor: number;
@@ -96,42 +97,43 @@ export const defaultConfig: GameConfig = {
   mic: { attackTauMs: 50, releaseTauMs: 250 },
   band: { whisper: 0.12, talk: 0.35, shout: 0.7 },
   move: {
-    // A whisper must create visible motion. The previous 0.08/1.6 curve produced only 1.7px/s
-    // at the whisper threshold, which felt stationary even though the microphone was working.
-    deadzone: 0.04,
-    gamma: 1.15,
-    maxSpeed: 260,
-    dashImpulse: 420,
+    // Balanced baseline: quiet humming is visibly useful, while ordinary speech remains the
+    // most time-efficient way to cross the map once its larger noise footprint is considered.
+    deadzone: 0.03,
+    gamma: 1,
+    maxSpeed: 270,
+    dashImpulse: 300,
     dashDecaySec: 0.4,
-    dashCooldownSec: 1.2,
+    dashCooldownSec: 3,
     silentWalkSpeed: 40,
   },
   flag: { anchorEnabled: true, silentWalkEnabled: false },
-  noise: { rangeWhisper: 140, rangeTalk: 380, rangeShout: 950 },
+  noise: { rangeWhisper: 250, rangeTalk: 400, rangeShout: 1000 },
   librarian: {
-    patrolSpeed: 90,
-    investigateSpeed: 175,
+    patrolSpeed: 105,
+    investigateSpeed: 235,
     lingerSec: 3,
     forgetSec: 6,
     arrestRadius: 26,
-    soundMemorySec: 2,
+    soundMemorySec: 1.5,
   },
   arrest: { graceSec: 5, sequenceSec: 2 },
   shift: {
-    tagRadius: 46,
+    tagRadius: 52,
     transferFreezeSec: 0.65,
     formerGraceSec: 5,
     seekerSpeedFactor: 1.15,
     disconnectTransferSec: 3,
-    hearingMinEffective: 0.01,
-    hearingCueMinSec: 0.22,
+    hearingMinEffective: 0.02,
+    hearingCueMinSec: 0.3,
     hearingCueMaxSec: 0.8,
-    hearingTargetHoldSec: 0.25,
+    hearingTargetHoldSec: 0.35,
     hearingGain: 0.12,
-    hearingVisualSec: 0.75,
+    hearingVisualSec: 0.5,
+    duoCarrySpeedFactor: 0.65,
   },
   lift: {
-    players: 2, // raise to 3 for 4p tests
+    players: 3, // 4p co-op target; helper scales to 1/2/2/3 and shift 1/1/2
     radius: 140,
     holdSec: 0.5,
     carrySpeedFactor: 0.5,
@@ -140,7 +142,7 @@ export const defaultConfig: GameConfig = {
   },
   parrot: { bufferSec: 4, delaySec: 10, triggerRadius: 120 },
   spike: { windowSec: 1.5, threshold: 0.7, refractorySec: 5, minPlayersCap: 3 },
-  run: { timerSec: 300, lightBookScore: 100, globeScore: 500 },
+  run: { timerSec: 240, lightBookScore: 100, globeScore: 500 },
   net: { sendHz: 15, interpBufferMs: 100 },
   world: { playerRadius: 18, mapW: 2400, mapH: 1600, pickupRadius: 30 },
 };

@@ -17,7 +17,14 @@ import {
   MAP_H,
 } from '../../shared/map';
 import { createLibrarian, librarianStep, type LibrarianState, type HeardSound } from '../../shared/logic/librarian';
-import { liftersInZone, stepLiftCharge, stepCarryDrop, carryCentroid, liftPlayersForMode } from '../../shared/logic/lift';
+import {
+  liftersInZone,
+  stepLiftCharge,
+  stepCarryDrop,
+  carryCentroid,
+  liftPlayersForMode,
+  carrySpeedFactorForMode,
+} from '../../shared/logic/lift';
 import { propulsionSpeed } from '../../shared/logic/propulsion';
 import { SpikeDetector, spikeMinPlayers } from '../../shared/logic/spike';
 import { SessionLog } from './telemetry';
@@ -585,7 +592,9 @@ export class Room {
       }
       let speed = propulsionSpeed(p.v, this.config.move);
       if (isSeeker) speed *= this.config.shift.seekerSpeedFactor;
-      if (p.carrying === 'globe') speed *= this.config.lift.carrySpeedFactor;
+      if (p.carrying === 'globe') {
+        speed *= carrySpeedFactorForMode(this.config, this.mode, this.players.size);
+      }
       const dx = b.targetX - p.x;
       const dy = b.targetY - p.y;
       const d = Math.hypot(dx, dy);

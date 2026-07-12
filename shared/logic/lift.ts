@@ -41,11 +41,25 @@ export function stepLiftCharge(
   return { charge: Math.max(0, charge - dtSec * 3), lifted: false };
 }
 
-// In rotating-seeker mode one seat is always unable to carry loot. Keep the heavy objective
-// achievable in a valid two-player match without weakening the configured crew size at 3–4 players.
+// Scale the configured four-player target to the number of usable carriers. In shift mode one
+// seat is always the seeker, and the full-lobby target is one lower so a spare runner can bait.
 export function liftPlayersForMode(configured: number, mode: 'coop' | 'shift', totalPlayers: number): number {
-  if (mode === 'coop') return configured;
-  return Math.max(1, Math.min(configured, totalPlayers - 1));
+  const activeCarriers = Math.max(1, totalPlayers - (mode === 'shift' ? 1 : 0));
+  const fullCrewSize = mode === 'shift' ? 3 : 4;
+  const fullCrewTarget = mode === 'shift' ? Math.max(1, configured - 1) : configured;
+  const scaled = Math.round((fullCrewTarget * activeCarriers) / fullCrewSize);
+  return Math.max(1, Math.min(activeCarriers, scaled));
+}
+
+export function carrySpeedFactorForMode(
+  cfg: GameConfig,
+  mode: 'coop' | 'shift',
+  totalPlayers: number,
+): number {
+  if (mode === 'shift' && totalPlayers === 2) {
+    return Math.max(cfg.lift.carrySpeedFactor, cfg.shift.duoCarrySpeedFactor);
+  }
+  return cfg.lift.carrySpeedFactor;
 }
 
 // Tracks per-carrier below-talk time; returns which carrier (if any) caused a drop.
