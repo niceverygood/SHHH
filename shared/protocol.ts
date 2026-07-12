@@ -13,6 +13,7 @@ export type NoiseKind = 'domino' | 'drop' | 'squawk' | 'crash';
 export type ClientMsg =
   | { t: 'create'; name: string }
   | { t: 'join'; code: string; name: string }
+  | { t: 'reconnect'; code: string; token: string }
   | { t: 'addBot' }
   | { t: 'botsShout'; on: boolean }
   | { t: 'start' }
@@ -53,6 +54,7 @@ export interface GlobeSnap {
 export interface Snapshot {
   t: 'snap';
   at: number; // server clock ms
+  runStartedAt: number | null; // stable run generation for reconnecting clients
   players: PlayerSnap[];
   lib: { x: number; y: number; mode: 'PATROL' | 'INVESTIGATE' } | null;
   books: BookSnap[];
@@ -76,7 +78,18 @@ export interface EndSummary {
 }
 
 export type ServerMsg =
-  | { t: 'joined'; code: string; selfId: string; players: PlayerInfo[]; hostId: string; config: GameConfig }
+  | {
+      t: 'joined';
+      code: string;
+      selfId: string;
+      players: PlayerInfo[];
+      hostId: string;
+      config: GameConfig;
+      // Opaque credential only. It restores a player slot after a transient socket loss;
+      // microphone audio is never part of the protocol.
+      reconnectToken: string;
+      resumed: boolean;
+    }
   | { t: 'lobby'; players: PlayerInfo[]; hostId: string }
   | { t: 'started'; at: number }
   | Snapshot

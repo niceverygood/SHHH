@@ -3,6 +3,7 @@
 import type { RawData, WebSocket } from 'ws';
 import { customAlphabet } from 'nanoid';
 import { cloneConfig, defaultConfig, type GameConfig } from '../../shared/config';
+import { isGameConfigWithinBounds } from '../../shared/config-validation';
 import type { ClientMsg, ServerMsg, PlayerInfo, Snapshot, PlayerSnap, NoiseKind } from '../../shared/protocol';
 import {
   entrance,
@@ -24,13 +25,15 @@ import type { EndSummary, BookSnap, GlobeSnap } from '../../shared/protocol';
 
 const genCode = customAlphabet('ABCDEFGHJKLMNPQRSTUVWXYZ', 4);
 const genId = customAlphabet('abcdefghijklmnopqrstuvwxyz0123456789', 8);
+const genReconnectToken = customAlphabet('ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789', 32);
 
 const TICK_MS = 1000 / 30;
 const SNAP_MS = 1000 / 15;
+export const RECONNECT_GRACE_MS = 15_000;
+export const HEARTBEAT_INTERVAL_MS = 5_000;
 const MAX_PLAYERS = 4;
 const MAX_MESSAGE_BYTES = 64 * 1024;
 const MAX_STATE_SPEED = 100_000;
-const MAX_CONFIG_NUMBER = 1_000_000;
 const NOISE_KINDS = new Set<NoiseKind>(['domino', 'drop', 'squawk', 'crash']);
 
 export interface PlayerConn {
@@ -48,6 +51,9 @@ export interface PlayerConn {
   graceUntil: number; // ms clock — arrest immunity (respawn grace)
   heldBookId: number | null;
   brain?: BotBrain; // present only for bots
+  reconnectToken: string | null; // humans only; never contains microphone/audio data
+  reconnectUntil: number;
+  reconnectTimer: NodeJS.Timeout | null;
 }
 
 // Wandering bot with a random volume pattern (self-verification harness; ghosts through shelves on purpose).
@@ -75,6 +81,7 @@ export class Room {
     belowTalk: new Map<string, number>(),
   };
   score = 0;
+  lastSummary: EndSummary | null = null;
   private spikes = new SpikeDetector();
   private log: SessionLog | null = null;
   private vLogAcc = 0; // 10Hz downsampled V time series
@@ -107,6 +114,9 @@ export class Room {
       arrested: false,
       graceUntil: 0,
       heldBookId: null,
+      reconnectToken: bot ? null : genReconnectToken(),
+      reconnectUntil: 0,
+      reconnectTimer: null,
     };
     if (bot) p.brain = { targetX: entrance.x, targetY: entrance.y, mode: 'quiet', remain: 1 };
     this.players.set(p.id, p);
@@ -117,6 +127,7 @@ export class Room {
 
   removePlayer(id: string): void {
     const leaving = this.players.get(id);
+    if (leaving?.reconnectTimer) clearTimeout(leaving.reconnectTimer);
     if (leaving?.carrying) this.dropCarried(leaving, Date.now());
     this.players.delete(id);
     if (this.hostId === id) {
@@ -130,6 +141,47 @@ export class Room {
       return;
     }
     this.broadcastLobby();
+  }
+
+  // Keep the full authoritative player record reserved while a browser reconnects. In particular,
+  // hostId, loot ownership, position and the in-progress run survive a transient network loss.
+  disconnectPlayer(id: string, socket: WebSocket): void {
+    const p = this.players.get(id);
+    if (!p || p.bot || p.ws !== socket) return; // stale close from a replaced duplicate socket
+    p.ws = null;
+    p.v = 0; // a disconnected microphone must never remain an infinite noise source
+    p.vx = 0;
+    p.vy = 0;
+    p.reconnectUntil = Date.now() + RECONNECT_GRACE_MS;
+    if (p.reconnectTimer) clearTimeout(p.reconnectTimer);
+    p.reconnectTimer = setTimeout(() => {
+      const current = this.players.get(id);
+      if (current && current.ws === null && Date.now() >= current.reconnectUntil) this.removePlayer(id);
+    }, RECONNECT_GRACE_MS + 10);
+    p.reconnectTimer.unref();
+  }
+
+  // A valid token may also replace an already-active duplicate connection (for example after a
+  // browser network handoff). Rotating the token makes the superseded socket unable to take back
+  // the slot, and assigning the new socket before terminating the old one makes its close harmless.
+  reconnectPlayer(ws: WebSocket, token: string): PlayerConn | null {
+    const now = Date.now();
+    const p = [...this.players.values()].find(
+      (candidate) =>
+        !candidate.bot &&
+        candidate.reconnectToken === token &&
+        (candidate.ws !== null || candidate.reconnectUntil >= now),
+    );
+    if (!p) return null;
+
+    const replaced = p.ws;
+    if (p.reconnectTimer) clearTimeout(p.reconnectTimer);
+    p.reconnectTimer = null;
+    p.reconnectUntil = 0;
+    p.reconnectToken = genReconnectToken();
+    p.ws = ws;
+    if (replaced && replaced !== ws) replaced.terminate();
+    return p;
   }
 
   handleMsg(p: PlayerConn, msg: ClientMsg): void {
@@ -146,7 +198,9 @@ export class Room {
         break;
       case 'domino':
         // relay trigger only — each client replays the cascade with local physics
-        this.broadcast({ t: 'domino', rowId: msg.rowId, index: msg.index, dir: msg.dir, by: p.id });
+        if (this.phase === 'running') {
+          this.broadcast({ t: 'domino', rowId: msg.rowId, index: msg.index, dir: msg.dir, by: p.id });
+        }
         break;
       case 'start':
         if (p.id === this.hostId && this.phase !== 'running') this.startRun();
@@ -162,7 +216,7 @@ export class Room {
         break;
       case 'botsShout':
         // Phase 4: force all bots to shout (co-op lift testing)
-        this.botsShouting = msg.on;
+        if (p.id === this.hostId) this.botsShouting = msg.on;
         break;
       case 'respawned':
         p.arrested = false;
@@ -175,6 +229,7 @@ export class Room {
 
   // Discrete noise event: relay to everyone AND feed the librarian's ears.
   onNoise(x: number, y: number, loudness: number, kind: NoiseKind, by: string): void {
+    if (this.phase === 'ended') return;
     const L = Math.min(1, Math.max(0, loudness));
     this.recentSounds.push({ x, y, loudness: L, at: Date.now() });
     if (this.phase === 'running') {
@@ -195,6 +250,7 @@ export class Room {
     this.books = bookSpawns.map((b, i) => ({ id: i, x: b.x, y: b.y, state: 'floor', holder: null }));
     this.globe = { x: globeSpawn.x, y: globeSpawn.y, state: 'idle', charge: 0, carriers: [], belowTalk: new Map() };
     this.score = 0;
+    this.lastSummary = null;
     this.arrests = 0;
     this.spikes = new SpikeDetector();
     this.vSeries = [];
@@ -212,11 +268,12 @@ export class Room {
       p.carrying = null;
       p.heldBookId = null;
       p.graceUntil = 0;
-      if (p.brain) {
-        p.x = entrance.x;
-        p.y = entrance.y;
-        p.v = 0;
-      }
+      // Reset humans too, so a disconnected client cannot leak its old-run position into a new run.
+      p.x = entrance.x;
+      p.y = entrance.y;
+      p.vx = 0;
+      p.vy = 0;
+      p.v = 0;
     }
     this.broadcast({ t: 'started', at: this.startedAt });
     if (!this.tickTimer) {
@@ -410,7 +467,7 @@ export class Room {
   private updateTelemetry(dtSec: number, nowMs: number): void {
     const tSec = (nowMs - this.startedAt) / 1000;
     // spikes count humans only — bot volume patterns must not pollute the laughter proxy.
-    const humans = [...this.players.values()].filter((p) => !p.bot);
+    const humans = [...this.players.values()].filter((p) => !p.bot && p.ws !== null);
     const vols = humans.map((p) => ({ id: p.id, v: p.v }));
     const fired = this.spikes.update(tSec, vols, spikeMinPlayers(humans.length, this.config), this.config);
     if (fired) {
@@ -450,6 +507,7 @@ export class Room {
     this.phase = 'ended';
     this.endedAt = nowMs;
     const summary = this.makeSummary(reason, nowMs);
+    this.lastSummary = summary;
     this.log?.write({ type: 'end', t: this.tSec(), summary });
     this.log?.close();
     this.log = null;
@@ -531,6 +589,7 @@ export class Room {
     return {
       t: 'snap',
       at: nowMs,
+      runStartedAt: this.startedAt > 0 ? this.startedAt : null,
       players,
       lib: this.lib ? { x: this.lib.x, y: this.lib.y, mode: this.lib.mode } : null,
       books: this.books.map((b): BookSnap => ({ id: b.id, x: b.x, y: b.y, state: b.state, holder: b.holder })),
@@ -575,6 +634,10 @@ export class Room {
   stop(): void {
     if (this.tickTimer) clearInterval(this.tickTimer);
     this.tickTimer = null;
+    for (const p of this.players.values()) {
+      if (p.reconnectTimer) clearTimeout(p.reconnectTimer);
+      p.reconnectTimer = null;
+    }
     this.log?.close();
     this.log = null;
   }
@@ -586,8 +649,30 @@ export class RoomManager {
   handleConnection(ws: WebSocket): void {
     let room: Room | null = null;
     let player: PlayerConn | null = null;
+    let heartbeatAlive = true;
+
+    // Browser WebSockets answer ping frames automatically. Terminating a half-open socket makes
+    // its player enter the same bounded reconnect grace path as any other abnormal disconnect.
+    ws.on('pong', () => {
+      heartbeatAlive = true;
+    });
+    ws.on('error', () => {
+      // close/heartbeat owns cleanup; consuming the EventEmitter error avoids a process crash.
+    });
+    const heartbeat = setInterval(() => {
+      if (ws.readyState !== ws.OPEN) return;
+      if (!heartbeatAlive) {
+        ws.terminate();
+        return;
+      }
+      heartbeatAlive = false;
+      ws.ping();
+    }, HEARTBEAT_INTERVAL_MS);
+    heartbeat.unref();
 
     ws.on('message', (data, isBinary) => {
+      // Once a reconnect token replaces this socket, it cannot mutate the shared player record.
+      if (room && player && player.ws !== ws) return;
       const withinLimit = rawDataByteLength(data) <= MAX_MESSAGE_BYTES;
       const msg = !isBinary && withinLimit ? normalizeClientMsg(rawDataToString(data)) : null;
       if (!msg) {
@@ -600,7 +685,7 @@ export class RoomManager {
         this.rooms.set(r.code, r);
         room = r;
         player = r.addPlayer(ws, sanitizeName(msg.name))!;
-        send(ws, { t: 'joined', code: r.code, selfId: player.id, players: r.infos, hostId: r.hostId!, config: r.config });
+        sendJoined(ws, r, player, false);
         r.broadcastLobby();
         return;
       }
@@ -614,7 +699,25 @@ export class RoomManager {
         if (!p) return send(ws, { t: 'error', msg: '방이 가득 찼습니다 (최대 4인)' });
         room = r;
         player = p;
-        send(ws, { t: 'joined', code: r.code, selfId: p.id, players: r.infos, hostId: r.hostId!, config: r.config });
+        sendJoined(ws, r, p, false);
+        r.broadcastLobby();
+        return;
+      }
+      if (msg.t === 'reconnect' && !room) {
+        const r = this.rooms.get(msg.code);
+        const p = r?.reconnectPlayer(ws, msg.token) ?? null;
+        if (!r || !p) {
+          send(ws, { t: 'error', msg: '재접속 시간이 만료되었거나 인증 정보가 올바르지 않습니다.' });
+          return;
+        }
+        room = r;
+        player = p;
+        sendJoined(ws, r, p, true);
+        // Do not emit `started`: an in-place reconnect must not reset the client's current run.
+        // A fresh snapshot is enough to close the interpolation gap and works in every phase.
+        send(ws, r.makeSnapshot(Date.now()));
+        if (p.arrested) send(ws, { t: 'arrest', playerId: p.id, x: p.x, y: p.y });
+        if (r.phase === 'ended' && r.lastSummary) send(ws, { t: 'ended', summary: r.lastSummary });
         r.broadcastLobby();
         return;
       }
@@ -622,7 +725,8 @@ export class RoomManager {
     });
 
     ws.on('close', () => {
-      if (room && player) room.removePlayer(player.id);
+      clearInterval(heartbeat);
+      if (room && player) room.disconnectPlayer(player.id, ws);
     });
   }
 }
@@ -650,6 +754,12 @@ function normalizeClientMsg(raw: string): ClientMsg | null {
       if (typeof value.code !== 'string' || typeof value.name !== 'string') return null;
       const code = value.code.trim().toUpperCase();
       return /^[A-HJ-NP-Z]{4}$/.test(code) ? { t: 'join', code, name: value.name } : null;
+    }
+    case 'reconnect': {
+      if (typeof value.code !== 'string' || typeof value.token !== 'string') return null;
+      const code = value.code.trim().toUpperCase();
+      if (!/^[A-HJ-NP-Z]{4}$/.test(code) || !/^[A-Za-z0-9]{32}$/.test(value.token)) return null;
+      return { t: 'reconnect', code, token: value.token };
     }
     case 'addBot':
       return { t: 'addBot' };
@@ -705,25 +815,7 @@ function normalizeConfig(value: unknown): GameConfig | null {
   const copied = copyConfigShape(value, defaultConfig);
   if (copied === INVALID) return null;
   const cfg = copied as GameConfig;
-  const numbers = collectNumbers(cfg);
-  if (numbers.some((n) => n < 0 || n > MAX_CONFIG_NUMBER)) return null;
-
-  if (cfg.mic.attackTauMs <= 0 || cfg.mic.releaseTauMs <= 0) return null;
-  if (!(cfg.band.whisper >= 0 && cfg.band.whisper < cfg.band.talk && cfg.band.talk < cfg.band.shout && cfg.band.shout <= 1)) {
-    return null;
-  }
-  if (cfg.move.deadzone >= 1 || cfg.move.gamma <= 0 || cfg.move.dashDecaySec <= 0) return null;
-  if (!(cfg.noise.rangeWhisper <= cfg.noise.rangeTalk && cfg.noise.rangeTalk <= cfg.noise.rangeShout)) return null;
-  if (!Number.isInteger(cfg.lift.players) || cfg.lift.players < 1 || cfg.lift.players > MAX_PLAYERS) return null;
-  if (cfg.lift.holdSec <= 0 || cfg.lift.dropCrashLoudness > 1) return null;
-  if (cfg.parrot.bufferSec <= 0) return null;
-  if (cfg.spike.windowSec <= 0 || cfg.spike.threshold > 1) return null;
-  if (!Number.isInteger(cfg.spike.minPlayersCap) || cfg.spike.minPlayersCap < 1 || cfg.spike.minPlayersCap > MAX_PLAYERS) {
-    return null;
-  }
-  if (cfg.run.timerSec <= 0 || cfg.net.sendHz <= 0 || cfg.net.sendHz > 60) return null;
-  if (cfg.world.playerRadius <= 0 || cfg.world.mapW <= 0 || cfg.world.mapH <= 0) return null;
-  return cfg;
+  return isGameConfigWithinBounds(cfg) ? cfg : null;
 }
 
 const INVALID = Symbol('invalid-config');
@@ -740,12 +832,6 @@ function copyConfigShape(value: unknown, template: unknown): unknown | typeof IN
     out[key] = copied;
   }
   return out;
-}
-
-function collectNumbers(value: unknown): number[] {
-  if (typeof value === 'number') return [value];
-  if (!isRecord(value)) return [];
-  return Object.values(value).flatMap(collectNumbers);
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -776,4 +862,19 @@ function rawDataToString(data: RawData): string {
 
 function send(ws: WebSocket, msg: ServerMsg): void {
   if (ws.readyState === ws.OPEN) ws.send(JSON.stringify(msg));
+}
+
+function sendJoined(ws: WebSocket, room: Room, player: PlayerConn, resumed: boolean): void {
+  // Bots never own sockets, so a human reaching this helper always has a reconnect token.
+  if (!player.reconnectToken) return;
+  send(ws, {
+    t: 'joined',
+    code: room.code,
+    selfId: player.id,
+    players: room.infos,
+    hostId: room.hostId ?? '',
+    config: room.config,
+    reconnectToken: player.reconnectToken,
+    resumed,
+  });
 }

@@ -1,7 +1,7 @@
 // Pure librarian AI: exactly two states (PATROL / INVESTIGATE), server-authoritative, no physics.
-// She glides between waypoints and toward sounds (no pathfinding — greybox tradeoff).
 import type { GameConfig } from '../config';
 import type { Vec2 } from '../map';
+import { findNavigationPath } from './navigation';
 import { effectiveLoudness } from './noise';
 
 export interface LibrarianState {
@@ -13,6 +13,9 @@ export interface LibrarianState {
   lingerRemain: number; // wait at investigated spot after arrival
   forgetRemain: number; // time since last heard sound until she gives up
   arrived: boolean;
+  path: Vec2[];
+  pathIndex: number;
+  navTarget: Vec2 | null;
 }
 
 export interface HeardSound {
@@ -31,6 +34,9 @@ export function createLibrarian(waypoints: Vec2[]): LibrarianState {
     lingerRemain: 0,
     forgetRemain: 0,
     arrived: false,
+    path: [],
+    pathIndex: 0,
+    navTarget: null,
   };
 }
 
@@ -62,7 +68,7 @@ export function librarianStep(
   waypoints: Vec2[],
   rng: () => number = Math.random,
 ): LibrarianState {
-  const n: LibrarianState = { ...s };
+  const n: LibrarianState = { ...s, path: [...s.path] };
   const heard = loudestHeard(s, sounds, cfg);
 
   if (heard) {
@@ -74,13 +80,18 @@ export function librarianStep(
       n.arrived = false;
       n.lingerRemain = cfg.librarian.lingerSec;
     }
+    // Stay tighter than the 44px player+librarian contact distance so a slowly moving shouter
+    // cannot park just beyond arrest range while keeping an old investigation target alive.
+    if (!n.navTarget || Math.hypot(heard.x - n.navTarget.x, heard.y - n.navTarget.y) >= 28) {
+      setNavigationTarget(n, heard);
+    }
   }
 
   if (n.mode === 'INVESTIGATE' && n.investigatePos) {
     n.forgetRemain -= dtSec;
     if (!n.arrived) {
-      const moved = moveToward(n, n.investigatePos, cfg.librarian.investigateSpeed * dtSec);
-      if (moved <= ARRIVE_DIST) {
+      const remaining = moveAlongPath(n, n.investigatePos, cfg.librarian.investigateSpeed * dtSec);
+      if (remaining <= ARRIVE_DIST) {
         n.arrived = true;
         n.lingerRemain = cfg.librarian.lingerSec;
       }
@@ -93,19 +104,46 @@ export function librarianStep(
       n.investigatePos = null;
       n.arrived = false;
       n.targetWp = nearestWaypoint(n, waypoints);
+      setNavigationTarget(n, waypoints[n.targetWp]);
     }
     return n;
   }
 
   // PATROL: random walk over the waypoint graph (outer ring + center cross)
   const wp = waypoints[n.targetWp];
-  const remain = moveToward(n, wp, cfg.librarian.patrolSpeed * dtSec);
+  if (!n.navTarget || n.navTarget.x !== wp.x || n.navTarget.y !== wp.y) setNavigationTarget(n, wp);
+  const remain = moveAlongPath(n, wp, cfg.librarian.patrolSpeed * dtSec);
   if (remain <= ARRIVE_DIST) {
     let next = Math.floor(rng() * waypoints.length);
     if (next === n.targetWp) next = (next + 1) % waypoints.length;
     n.targetWp = next;
+    setNavigationTarget(n, waypoints[next]);
   }
   return n;
+}
+
+function setNavigationTarget(s: LibrarianState, target: Vec2): void {
+  s.path = findNavigationPath(s, target);
+  s.pathIndex = 0;
+  s.navTarget = { x: target.x, y: target.y };
+}
+
+function moveAlongPath(s: LibrarianState, fallbackTarget: Vec2, maxDist: number): number {
+  let budget = maxDist;
+  while (budget > 0 && s.pathIndex < s.path.length) {
+    const target = s.path[s.pathIndex];
+    const before = Math.hypot(target.x - s.x, target.y - s.y);
+    const remain = moveToward(s, target, budget);
+    budget -= Math.min(before, budget);
+    if (remain > 0) break;
+    s.pathIndex += 1;
+  }
+  if (s.pathIndex < s.path.length) {
+    const final = s.path.at(-1) ?? fallbackTarget;
+    return Math.hypot(final.x - s.x, final.y - s.y);
+  }
+  // The final node may be the closest reachable cell when a sound sits inside geometry.
+  return 0;
 }
 
 // Moves state toward target by maxDist; returns remaining distance after the move.

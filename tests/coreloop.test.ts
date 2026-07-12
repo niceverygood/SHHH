@@ -71,7 +71,7 @@ describe('core loop', () => {
 
     // fast bots so the test finishes quickly; librarian parked
     const cfg = tameLibrarianConfig();
-    cfg.move.maxSpeed = 2200;
+    cfg.move.maxSpeed = 800;
     a.send({ t: 'config', config: cfg });
     a.send({ t: 'start' });
     await a.waitFor((m) => m.t === 'started');

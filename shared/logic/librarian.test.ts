@@ -65,4 +65,16 @@ describe('librarian AI', () => {
     expect(s.investigatePos).toEqual({ x: newSound.x, y: newSound.y });
     expect(s.forgetRemain).toBeCloseTo(cfg.librarian.forgetSec, 1);
   });
+
+  it('keeps tracking a moving loud source inside the arrest-distance scale', () => {
+    let s = createLibrarian(patrolWaypoints);
+    const first = { x: 600, y: 560, loudness: 0.9 };
+    s = stepN(s, 90, [first]);
+    expect(Math.hypot(first.x - s.x, first.y - s.y)).toBeLessThan(12);
+
+    const moved = { x: 650, y: 560, loudness: 0.9 };
+    s = stepN(s, 60, [moved]);
+    expect(Math.hypot(moved.x - s.x, moved.y - s.y)).toBeLessThan(12);
+    expect(s.navTarget).toEqual({ x: moved.x, y: moved.y });
+  });
 });

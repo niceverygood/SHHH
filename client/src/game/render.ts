@@ -96,23 +96,77 @@ interface Ring {
   discrete: boolean;
 }
 
+interface Particle {
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  age: number;
+  life: number;
+  size: number;
+  color: string;
+  spin: number;
+  rotation: number;
+}
+
+interface Afterimage {
+  x: number;
+  y: number;
+  angle: number;
+  radius: number;
+  color: string;
+  age: number;
+  life: number;
+}
+
+interface Announcement {
+  title: string;
+  subtitle: string;
+  color: string;
+  age: number;
+  life: number;
+}
+
+export interface MotionSettings {
+  reducedMotion: boolean;
+  screenShake: boolean;
+}
+
 export class Renderer {
   private ctx: CanvasRenderingContext2D;
   private staticLayer: HTMLCanvasElement;
+  private staticLayerDpr = 1;
   private rings: Ring[] = [];
   private ringTimers = new Map<string, number>();
   private eyeWobble = 0;
+  private timeSec = 0;
   private viewW = 1;
   private viewH = 1;
   private dpr = 1;
+  private cameraX: number | null = null;
+  private cameraY: number | null = null;
+  private shakeTime = 0;
+  private shakeDuration = 0;
+  private shakeStrength = 0;
+  private particles: Particle[] = [];
+  private afterimages: Afterimage[] = [];
+  private trailTimers = new Map<string, number>();
+  private announcements: Announcement[] = [];
+  private motion: MotionSettings = { reducedMotion: false, screenShake: true };
 
   constructor(private canvas: HTMLCanvasElement) {
     this.ctx = canvas.getContext('2d')!;
+    this.staticLayerDpr = Math.min(2, Math.max(1, window.devicePixelRatio || 1));
     this.staticLayer = this.buildStaticLayer();
     const resize = () => {
       this.viewW = window.innerWidth;
       this.viewH = window.innerHeight;
-      this.dpr = Math.min(2, Math.max(1, window.devicePixelRatio || 1));
+      const nextDpr = Math.min(2, Math.max(1, window.devicePixelRatio || 1));
+      if (nextDpr !== this.staticLayerDpr) {
+        this.staticLayerDpr = nextDpr;
+        this.staticLayer = this.buildStaticLayer();
+      }
+      this.dpr = nextDpr;
       canvas.width = Math.round(this.viewW * this.dpr);
       canvas.height = Math.round(this.viewH * this.dpr);
       canvas.style.width = `${this.viewW}px`;
@@ -125,23 +179,110 @@ export class Renderer {
   reset(): void {
     this.rings = [];
     this.ringTimers.clear();
+    this.particles = [];
+    this.afterimages = [];
+    this.trailTimers.clear();
+    this.announcements = [];
+    this.shakeTime = 0;
+    this.shakeDuration = 0;
+    this.shakeStrength = 0;
+    this.cameraX = null;
+    this.cameraY = null;
+  }
+
+  setMotionSettings(settings: Partial<MotionSettings>): void {
+    this.motion = { ...this.motion, ...settings };
+    if (this.motion.reducedMotion || !this.motion.screenShake) {
+      this.shakeTime = 0;
+      this.shakeDuration = 0;
+      this.shakeStrength = 0;
+    }
+  }
+
+  shake(strength = 10, durationSec = 0.28): void {
+    if (!this.motion.screenShake || this.motion.reducedMotion) return;
+    if (this.shakeTime <= 0) {
+      this.shakeStrength = strength;
+      this.shakeDuration = durationSec;
+      this.shakeTime = durationSec;
+      return;
+    }
+    this.shakeStrength = Math.max(this.shakeStrength, strength);
+    this.shakeDuration = Math.max(this.shakeDuration, durationSec);
+    this.shakeTime = Math.max(this.shakeTime, durationSec);
+  }
+
+  announce(title: string, subtitle = '', color = '#ffe073', life = 1.8): void {
+    this.announcements.push({ title, subtitle, color, age: 0, life });
+    if (this.announcements.length > 3) this.announcements.splice(1, 1);
+  }
+
+  burst(x: number, y: number, color: string, count = 12, force = 120): void {
+    const amount = this.motion.reducedMotion ? Math.min(4, count) : count;
+    for (let i = 0; i < amount; i++) {
+      const angle = (i / Math.max(1, amount)) * Math.PI * 2 + Math.random() * 0.45;
+      const speed = force * (0.45 + Math.random() * 0.65);
+      this.particles.push({
+        x,
+        y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - force * 0.18,
+        age: 0,
+        life: 0.55 + Math.random() * 0.55,
+        size: 3 + Math.random() * 5,
+        color,
+        spin: (Math.random() - 0.5) * 8,
+        rotation: Math.random() * Math.PI,
+      });
+    }
   }
 
   draw(state: RenderState, cfg: GameConfig, dtSec: number): void {
     const { ctx } = this;
     const self = state.players.find((p) => p.self);
     this.eyeWobble += dtSec * 7;
+    this.timeSec += dtSec;
+    this.updateEffects(state, dtSec, cfg.world.playerRadius);
 
-    const camX = Math.max(0, Math.min(Math.max(0, MAP_W - this.viewW), (self?.x ?? MAP_W / 2) - this.viewW / 2));
-    const camY = Math.max(0, Math.min(Math.max(0, MAP_H - this.viewH), (self?.y ?? MAP_H / 2) - this.viewH / 2));
+    const lookAheadX = self ? self.vx * 0.16 : 0;
+    const lookAheadY = self ? self.vy * 0.16 : 0;
+    const maxCameraX = MAP_W - this.viewW;
+    const maxCameraY = MAP_H - this.viewH;
+    const targetCamX = maxCameraX < 0
+      ? maxCameraX / 2
+      : Math.max(0, Math.min(maxCameraX, (self?.x ?? MAP_W / 2) + lookAheadX - this.viewW / 2));
+    const targetCamY = maxCameraY < 0
+      ? maxCameraY / 2
+      : Math.max(0, Math.min(maxCameraY, (self?.y ?? MAP_H / 2) + lookAheadY - this.viewH / 2));
+    const follow = this.motion.reducedMotion ? 1 : 1 - Math.exp(-dtSec * 8.5);
+    this.cameraX = this.cameraX === null ? targetCamX : this.cameraX + (targetCamX - this.cameraX) * follow;
+    this.cameraY = this.cameraY === null ? targetCamY : this.cameraY + (targetCamY - this.cameraY) * follow;
+    const shakeK = this.shakeDuration > 0 ? this.shakeTime / this.shakeDuration : 0;
+    const shakeX = Math.sin(this.timeSec * 93) * this.shakeStrength * shakeK;
+    const shakeY = Math.cos(this.timeSec * 117) * this.shakeStrength * shakeK;
+    const camX = this.cameraX ?? targetCamX;
+    const camY = this.cameraY ?? targetCamY;
 
     ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
     ctx.clearRect(0, 0, this.viewW, this.viewH);
     ctx.fillStyle = '#071014';
     ctx.fillRect(0, 0, this.viewW, this.viewH);
     ctx.save();
-    ctx.translate(-camX, -camY);
-    ctx.drawImage(this.staticLayer, 0, 0);
+    ctx.translate(-camX + shakeX, -camY + shakeY);
+    ctx.drawImage(
+      this.staticLayer,
+      0,
+      0,
+      this.staticLayer.width,
+      this.staticLayer.height,
+      0,
+      0,
+      MAP_W,
+      MAP_H,
+    );
+
+    this.drawWorldLighting(ctx);
+    this.drawAfterimages(ctx);
 
     this.drawParrot(ctx);
     for (let i = 0; i < state.dominoes.length; i++) this.drawDomino(ctx, state.dominoes[i], i);
@@ -150,6 +291,7 @@ export class Renderer {
 
     this.queueNoiseRings(state, cfg, dtSec);
     this.drawNoiseRings(ctx, dtSec);
+    this.drawParticles(ctx);
 
     for (const p of state.players) this.drawPlayer(ctx, p, cfg.world.playerRadius);
     if (state.librarian) this.drawLibrarian(ctx, state.librarian);
@@ -157,16 +299,20 @@ export class Renderer {
     ctx.restore();
 
     this.drawObjectivePointers(ctx, state, camX, camY);
+    this.drawAmbientDust(ctx);
+    this.drawDangerFrame(ctx, state, self);
     this.drawVignette(ctx);
+    this.drawAnnouncements(ctx);
     if (state.parrotArmedRemainSec !== null) this.drawParrotCountdown(ctx, state.parrotArmedRemainSec);
     if (state.stampT !== null) this.drawArrestStamp(ctx, state.stampT);
   }
 
   private buildStaticLayer(): HTMLCanvasElement {
     const layer = document.createElement('canvas');
-    layer.width = MAP_W;
-    layer.height = MAP_H;
+    layer.width = Math.round(MAP_W * this.staticLayerDpr);
+    layer.height = Math.round(MAP_H * this.staticLayerDpr);
     const ctx = layer.getContext('2d')!;
+    ctx.setTransform(this.staticLayerDpr, 0, 0, this.staticLayerDpr, 0, 0);
 
     ctx.fillStyle = '#172326';
     ctx.fillRect(0, 0, MAP_W, MAP_H);
@@ -211,14 +357,136 @@ export class Renderer {
 
     this.drawExitZone(ctx);
     this.drawEntrance(ctx);
+    this.drawWindows(ctx);
     for (const wall of walls) this.drawWall(ctx, wall.x, wall.y, wall.w, wall.h);
-    for (let i = 0; i < shelves.length; i++) this.drawShelf(ctx, shelves[i].x, shelves[i].y, shelves[i].w, shelves[i].h, i);
+    for (let i = 0; i < shelves.length; i++) {
+      const shelf = shelves[i];
+      if (i === 4 || i === 5) this.drawReadingTable(ctx, shelf.x, shelf.y, shelf.w, shelf.h, i);
+      else this.drawShelf(ctx, shelf.x, shelf.y, shelf.w, shelf.h, i);
+    }
+
+    this.drawFloorDetails(ctx);
 
     this.zoneLabel(ctx, '희귀 서고', '황금 지구본 보관실', 285, 96, '#ffd46b');
     this.zoneLabel(ctx, '중앙 열람실', '사서 순찰 교차점', 1230, 695, '#8ed7e8');
     this.zoneLabel(ctx, '창가 서가', '앵무새 주의', 2005, 105, '#73d9c5');
     this.labelOn(ctx, '입구 · 리스폰', entrance.x, entrance.y - 58, '#8ed7e8', 16, 700);
     return layer;
+  }
+
+  private drawWindows(ctx: CanvasRenderingContext2D): void {
+    ctx.save();
+    for (let x = 1760; x <= 2195; x += 145) {
+      this.roundRect(ctx, x, 42, 100, 20, 5, '#79c9da', '#bcecf3', 2);
+      ctx.fillStyle = '#18333d';
+      ctx.fillRect(x + 47, 44, 5, 16);
+    }
+    ctx.restore();
+  }
+
+  private drawReadingTable(
+    ctx: CanvasRenderingContext2D,
+    x: number,
+    y: number,
+    w: number,
+    h: number,
+    seed: number,
+  ): void {
+    ctx.save();
+    ctx.shadowColor = 'rgba(0,0,0,0.38)';
+    ctx.shadowBlur = 11;
+    ctx.shadowOffsetY = 7;
+    this.roundRect(ctx, x, y, w, h, 12, '#72543c', '#ad8155', 3);
+    ctx.shadowColor = 'transparent';
+    this.roundRect(ctx, x + 8, y + 8, w - 16, h - 16, 8, '#4d382c', '#8c6748', 2);
+
+    // Open books and brass reading lamps sell the library silhouette from a distance.
+    for (const offset of [0.27, 0.7]) {
+      const bx = x + w * offset;
+      const by = y + h / 2;
+      ctx.fillStyle = '#efe0b8';
+      ctx.beginPath();
+      ctx.moveTo(bx, by);
+      ctx.quadraticCurveTo(bx - 17, by - 9, bx - 30, by - 2);
+      ctx.lineTo(bx - 28, by + 13);
+      ctx.quadraticCurveTo(bx - 14, by + 7, bx, by + 13);
+      ctx.quadraticCurveTo(bx + 14, by + 7, bx + 28, by + 13);
+      ctx.lineTo(bx + 30, by - 2);
+      ctx.quadraticCurveTo(bx + 17, by - 9, bx, by);
+      ctx.fill();
+      ctx.strokeStyle = '#aa8153';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(bx, by);
+      ctx.lineTo(bx, by + 12);
+      ctx.stroke();
+    }
+
+    const lampX = x + w / 2;
+    const lampY = y + h / 2;
+    ctx.strokeStyle = '#d4a94f';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(lampX, lampY + 13);
+    ctx.lineTo(lampX, lampY - 7);
+    ctx.stroke();
+    ctx.fillStyle = '#f2cb63';
+    ctx.beginPath();
+    ctx.arc(lampX, lampY - 10, 9, Math.PI, 0);
+    ctx.fill();
+
+    ctx.fillStyle = '#354249';
+    for (const cy of [y - 18, y + h + 18]) {
+      for (const cx of [x + 24, x + w - 24]) {
+        this.roundRect(ctx, cx - 13, cy - 10, 26, 20, 7, seed % 2 ? '#3d5360' : '#46535b', '#71818a', 2);
+      }
+    }
+    ctx.restore();
+  }
+
+  private drawFloorDetails(ctx: CanvasRenderingContext2D): void {
+    ctx.save();
+    ctx.globalAlpha = 0.6;
+    // Brass wayfinding lines are decorative, passable, and reinforce the three objectives.
+    ctx.strokeStyle = '#b48b45';
+    ctx.lineWidth = 3;
+    ctx.setLineDash([4, 14]);
+    ctx.beginPath();
+    ctx.moveTo(270, 1370);
+    ctx.quadraticCurveTo(820, 1280, 1160, 830);
+    ctx.quadraticCurveTo(710, 520, 310, 300);
+    ctx.stroke();
+    ctx.strokeStyle = '#4da77a';
+    ctx.beginPath();
+    ctx.moveTo(320, 1420);
+    ctx.quadraticCurveTo(1260, 1500, 1980, 1430);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    ctx.fillStyle = '#d8c18a';
+    const papers = [
+      [870, 610, -0.3],
+      [1460, 760, 0.18],
+      [1840, 1260, -0.12],
+      [760, 1390, 0.25],
+    ] as const;
+    for (const [x, y, rotation] of papers) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(rotation);
+      ctx.fillRect(-11, -8, 22, 16);
+      ctx.strokeStyle = 'rgba(85,63,45,0.55)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(-7, -3);
+      ctx.lineTo(6, -3);
+      ctx.moveTo(-7, 2);
+      ctx.lineTo(4, 2);
+      ctx.stroke();
+      ctx.restore();
+    }
+    ctx.restore();
   }
 
   private drawExitZone(ctx: CanvasRenderingContext2D): void {
@@ -330,6 +598,8 @@ export class Renderer {
   private drawParrot(ctx: CanvasRenderingContext2D): void {
     const { x, y } = parrotPerch;
     ctx.save();
+    const bob = this.motion.reducedMotion ? 0 : Math.sin(this.timeSec * 4.2) * 2;
+    ctx.translate(0, bob);
     ctx.strokeStyle = '#886847';
     ctx.lineWidth = 8;
     ctx.lineCap = 'round';
@@ -392,8 +662,9 @@ export class Renderer {
 
   private drawBook(ctx: CanvasRenderingContext2D, x: number, y: number): void {
     ctx.save();
-    ctx.translate(x, y);
-    ctx.rotate(-0.14);
+    const hover = this.motion.reducedMotion ? 0 : Math.sin(this.timeSec * 3.4 + x * 0.01) * 2.5;
+    ctx.translate(x, y + hover);
+    ctx.rotate(-0.14 + (this.motion.reducedMotion ? 0 : Math.sin(this.timeSec * 2 + x) * 0.025));
     ctx.shadowColor = 'rgba(0,0,0,0.42)';
     ctx.shadowBlur = 8;
     ctx.shadowOffsetY = 5;
@@ -427,7 +698,7 @@ export class Renderer {
     ctx.strokeStyle = '#fff0a1';
     ctx.lineWidth = 2;
     ctx.beginPath();
-    ctx.ellipse(0, -4, 13, 28, 0, 0, Math.PI * 2);
+    ctx.ellipse(0, -4, 13, 28, this.motion.reducedMotion ? 0 : Math.sin(this.timeSec * 0.9) * 0.16, 0, Math.PI * 2);
     ctx.stroke();
     ctx.beginPath();
     ctx.ellipse(0, -4, 28, 11, 0, 0, Math.PI * 2);
@@ -485,6 +756,7 @@ export class Renderer {
     for (const pulse of state.pulses) {
       if (pulse.spawned) continue;
       pulse.spawned = true;
+      const pulseColor = pulse.kind === 'squawk' ? '#ffe36e' : pulse.loudness >= 0.9 ? '#ff5863' : '#f3b84b';
       this.rings.push({
         x: pulse.x,
         y: pulse.y,
@@ -492,9 +764,11 @@ export class Renderer {
         r1: noiseRange(pulse.loudness, cfg),
         age: 0,
         life: 1.25,
-        color: pulse.loudness >= 0.9 ? '#ff5863' : '#f3b84b',
+        color: pulseColor,
         discrete: true,
       });
+      this.burst(pulse.x, pulse.y, pulseColor, pulse.kind === 'drop' ? 22 : 12, 100 + pulse.loudness * 110);
+      if (pulse.loudness >= 0.9) this.shake(pulse.kind === 'drop' ? 13 : 7, 0.3);
     }
   }
 
@@ -522,6 +796,167 @@ export class Renderer {
     }
   }
 
+  private updateEffects(state: RenderState, dtSec: number, radius: number): void {
+    this.shakeTime = Math.max(0, this.shakeTime - dtSec);
+    if (this.shakeTime <= 0) {
+      this.shakeStrength = 0;
+      this.shakeDuration = 0;
+    }
+
+    for (const particle of this.particles) {
+      particle.age += dtSec;
+      particle.x += particle.vx * dtSec;
+      particle.y += particle.vy * dtSec;
+      particle.vx *= Math.exp(-dtSec * 2.5);
+      particle.vy = particle.vy * Math.exp(-dtSec * 2.1) + 58 * dtSec;
+      particle.rotation += particle.spin * dtSec;
+    }
+    this.particles = this.particles.filter((particle) => particle.age < particle.life).slice(-180);
+
+    for (const image of this.afterimages) image.age += dtSec;
+    this.afterimages = this.afterimages.filter((image) => image.age < image.life).slice(-50);
+    const activeAnnouncement = this.announcements[0];
+    if (activeAnnouncement) {
+      activeAnnouncement.age += dtSec;
+      if (activeAnnouncement.age >= activeAnnouncement.life) this.announcements.shift();
+    }
+
+    if (this.motion.reducedMotion) return;
+    for (const player of state.players) {
+      const speed = Math.hypot(player.vx, player.vy);
+      const remaining = (this.trailTimers.get(player.id) ?? 0) - dtSec;
+      if (remaining <= 0 && (speed > 300 || player.band === 'shout')) {
+        const angle = speed > 8 ? Math.atan2(player.vy, player.vx) + Math.PI / 2 : 0;
+        const color = player.bot ? '#7e95aa' : PLAYER_COLORS[this.hash(player.id) % PLAYER_COLORS.length];
+        this.afterimages.push({
+          x: player.x,
+          y: player.y,
+          angle,
+          radius,
+          color,
+          age: 0,
+          life: 0.28,
+        });
+        this.trailTimers.set(player.id, 0.055);
+      } else {
+        this.trailTimers.set(player.id, remaining);
+      }
+    }
+  }
+
+  private drawAfterimages(ctx: CanvasRenderingContext2D): void {
+    for (const image of this.afterimages) {
+      const k = image.age / image.life;
+      ctx.save();
+      ctx.globalAlpha = (1 - k) * 0.28;
+      ctx.translate(image.x, image.y);
+      ctx.rotate(image.angle);
+      ctx.fillStyle = image.color;
+      this.capsulePath(ctx, image.radius * (1 - k * 0.16));
+      ctx.fill();
+      ctx.restore();
+    }
+  }
+
+  private drawParticles(ctx: CanvasRenderingContext2D): void {
+    for (const particle of this.particles) {
+      const k = particle.age / particle.life;
+      ctx.save();
+      ctx.translate(particle.x, particle.y);
+      ctx.rotate(particle.rotation);
+      ctx.globalAlpha = Math.max(0, 1 - k);
+      ctx.fillStyle = particle.color;
+      ctx.fillRect(-particle.size / 2, -particle.size / 3, particle.size, particle.size * 0.66);
+      ctx.restore();
+    }
+  }
+
+  private drawWorldLighting(ctx: CanvasRenderingContext2D): void {
+    const lights = [
+      { x: 280, y: 250, radius: 250, color: 'rgba(255,203,101,0.15)' },
+      { x: 1145, y: 750, radius: 230, color: 'rgba(255,219,139,0.12)' },
+      { x: 1305, y: 880, radius: 230, color: 'rgba(255,219,139,0.12)' },
+      { x: 2150, y: 260, radius: 280, color: 'rgba(113,225,234,0.14)' },
+      { x: 2160, y: 1430, radius: 300, color: 'rgba(103,228,165,0.14)' },
+    ];
+    ctx.save();
+    ctx.globalCompositeOperation = 'screen';
+    for (const light of lights) {
+      const pulse = this.motion.reducedMotion ? 1 : 0.96 + Math.sin(this.timeSec * 2.1 + light.x) * 0.04;
+      const gradient = ctx.createRadialGradient(light.x, light.y, 0, light.x, light.y, light.radius * pulse);
+      gradient.addColorStop(0, light.color);
+      gradient.addColorStop(0.55, light.color.replace(/0\.1[24-5]\)/, '0.055)'));
+      gradient.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = gradient;
+      ctx.beginPath();
+      ctx.arc(light.x, light.y, light.radius * pulse, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  private drawAmbientDust(ctx: CanvasRenderingContext2D): void {
+    ctx.save();
+    ctx.fillStyle = '#e7dbc1';
+    for (let i = 0; i < 28; i++) {
+      const speed = this.motion.reducedMotion ? 0 : this.timeSec * (2.5 + (i % 4));
+      const x = (i * 173 + speed * 3.2) % (this.viewW + 80) - 40;
+      const drift = this.motion.reducedMotion ? 0 : Math.sin(i * 1.7 + this.timeSec) * 12;
+      const y = (i * 97 + speed + drift) % (this.viewH + 60) - 30;
+      ctx.globalAlpha = 0.04 + (i % 5) * 0.012;
+      ctx.beginPath();
+      ctx.arc(x, y, 0.7 + (i % 3) * 0.45, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  private drawDangerFrame(
+    ctx: CanvasRenderingContext2D,
+    state: RenderState,
+    self: PlayerView | undefined,
+  ): void {
+    if (!self || !state.librarian || state.librarian.mode !== 'INVESTIGATE') return;
+    const distance = Math.hypot(self.x - state.librarian.x, self.y - state.librarian.y);
+    const danger = Math.max(0, 1 - distance / 520);
+    if (danger <= 0) return;
+    const pulse = this.motion.reducedMotion ? 1 : 0.72 + Math.sin(this.timeSec * 8) * 0.28;
+    ctx.save();
+    ctx.globalAlpha = danger * pulse * 0.48;
+    const gradient = ctx.createRadialGradient(
+      this.viewW / 2,
+      this.viewH / 2,
+      Math.min(this.viewW, this.viewH) * 0.28,
+      this.viewW / 2,
+      this.viewH / 2,
+      Math.max(this.viewW, this.viewH) * 0.68,
+    );
+    gradient.addColorStop(0, 'rgba(255,69,82,0)');
+    gradient.addColorStop(1, 'rgba(255,50,66,0.72)');
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, this.viewW, this.viewH);
+    ctx.restore();
+  }
+
+  private drawAnnouncements(ctx: CanvasRenderingContext2D): void {
+    if (this.announcements.length === 0) return;
+    const announcement = this.announcements[0];
+    const enter = Math.min(1, announcement.age * 7);
+    const exit = Math.min(1, (announcement.life - announcement.age) * 5);
+    const alpha = Math.max(0, Math.min(enter, exit));
+    const lift = this.motion.reducedMotion ? 0 : (1 - enter) * 16;
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.translate(this.viewW / 2, Math.max(175, this.viewH * 0.24) + lift);
+    ctx.font = '1000 34px system-ui, sans-serif';
+    const titleWidth = ctx.measureText(announcement.title).width;
+    const width = Math.max(260, titleWidth + 72);
+    this.roundRect(ctx, -width / 2, -41, width, announcement.subtitle ? 82 : 64, 22, 'rgba(8,17,24,0.9)', announcement.color, 2);
+    this.labelOn(ctx, announcement.title, 0, 3, announcement.color, 28, 1000);
+    if (announcement.subtitle) this.labelOn(ctx, announcement.subtitle, 0, 29, '#d7e1e4', 12, 750);
+    ctx.restore();
+  }
+
   private drawPlayer(ctx: CanvasRenderingContext2D, p: PlayerView, radius: number): void {
     const speed = Math.hypot(p.vx, p.vy);
     const angle = speed > 8 ? Math.atan2(p.vy, p.vx) + Math.PI / 2 : 0;
@@ -545,6 +980,11 @@ export class Renderer {
     }
 
     ctx.rotate(angle);
+    const stride = this.motion.reducedMotion
+      ? 0
+      : Math.sin(this.timeSec * (9 + Math.min(8, speed * 0.025)) + this.hash(p.id)) * Math.min(1, speed / 220);
+    const voiceSquash = this.motion.reducedMotion ? 0 : p.v * Math.sin(this.timeSec * 7 + this.hash(p.id)) * 0.018;
+    ctx.scale(1 + stride * 0.055 + voiceSquash, 1 - stride * 0.045 - voiceSquash);
     ctx.shadowColor = BAND_COLOR[p.band];
     ctx.shadowBlur = p.band === 'silence' ? 0 : 10 + p.v * 12;
     const bodyGrad = ctx.createLinearGradient(-radius, -radius, radius, radius);
@@ -575,7 +1015,9 @@ export class Renderer {
   }
 
   private drawGooglyEyes(ctx: CanvasRenderingContext2D, p: PlayerView, radius: number, speed: number): void {
-    const wobble = Math.sin(this.eyeWobble + this.hash(p.id)) * Math.min(1, speed / 250) * 2.3;
+    const wobble = this.motion.reducedMotion
+      ? 0
+      : Math.sin(this.eyeWobble + this.hash(p.id)) * Math.min(1, speed / 250) * 2.3;
     for (const side of [-1, 1]) {
       const ex = side * radius * 0.38;
       const ey = -radius * 0.43;
@@ -600,7 +1042,9 @@ export class Renderer {
   private drawLibrarian(ctx: CanvasRenderingContext2D, librarian: LibrarianView): void {
     const alert = librarian.mode === 'INVESTIGATE';
     ctx.save();
-    ctx.translate(librarian.x, librarian.y);
+    const hover = this.motion.reducedMotion ? 0 : Math.sin(this.timeSec * 3.2) * 2.2;
+    const alarmJitter = alert && !this.motion.reducedMotion ? Math.sin(this.timeSec * 31) * 1.4 : 0;
+    ctx.translate(librarian.x + alarmJitter, librarian.y + hover);
     ctx.fillStyle = 'rgba(0,0,0,0.45)';
     ctx.beginPath();
     ctx.ellipse(0, 22, 30, 14, 0, 0, Math.PI * 2);
@@ -672,8 +1116,8 @@ export class Renderer {
       const k = Math.min(1, pulse.age / 1.2);
       ctx.save();
       ctx.globalAlpha = 1 - k;
-      ctx.translate(pulse.x, pulse.y - 35 - 28 * k);
-      ctx.rotate(pulse.kind === 'squawk' ? -0.12 : 0.08);
+      ctx.translate(pulse.x, pulse.y - 35 - (this.motion.reducedMotion ? 0 : 28 * k));
+      ctx.rotate(this.motion.reducedMotion ? 0 : pulse.kind === 'squawk' ? -0.12 : 0.08);
       this.labelOn(ctx, label, 0, 0, pulse.kind === 'squawk' ? '#ffe66d' : '#ff8b75', pulse.kind === 'squawk' ? 24 : 19, 1000);
       ctx.restore();
     }
@@ -749,7 +1193,7 @@ export class Renderer {
   }
 
   private drawArrestStamp(ctx: CanvasRenderingContext2D, t: number): void {
-    const slam = Math.min(1, t * 5);
+    const slam = this.motion.reducedMotion ? 1 : Math.min(1, t * 5);
     const scale = 2.6 - 1.75 * (1 - Math.pow(1 - slam, 3));
     const alpha = t < 0.85 ? 1 : Math.max(0, 1 - (t - 0.85) / 0.15);
     ctx.save();

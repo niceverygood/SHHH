@@ -16,6 +16,12 @@ export interface InterpolatedState {
   snap: Snapshot | null; // latest raw snapshot (books/globe/timer/score read directly)
 }
 
+export type ConnectionState = 'connected' | 'reconnecting' | 'failed';
+
+const RECONNECT_WINDOW_MS = 15_000;
+const RECONNECT_ATTEMPT_TIMEOUT_MS = 3_000;
+const RECONNECT_STORAGE_KEY = 'shhh.reconnect.v1';
+
 export interface NetHandlers {
   onLobby?(players: PlayerInfo[], hostId: string): void;
   onStarted?(): void;
@@ -25,6 +31,7 @@ export interface NetHandlers {
   onConfig?(config: GameConfig): void;
   onEnded?(summary: EndSummary): void;
   onError?(msg: string): void;
+  onConnectionState?(state: ConnectionState): void;
 }
 
 export class NetClient {
@@ -35,21 +42,67 @@ export class NetClient {
   players: PlayerInfo[] = [];
   config: GameConfig | null = null;
   handlers: NetHandlers = {};
+  connectionState: ConnectionState = 'failed';
   private buffer: Array<{ rxAt: number; snap: Snapshot }> = [];
   private lastSend = 0;
+  private reconnectToken = '';
+  private reconnectActive = false;
+  private reconnectStartedAt = 0;
+  private reconnectAttempt = 0;
+  private reconnectTimer: ReturnType<typeof setTimeout> | null = null;
+  private reconnectAttemptTimer: ReturnType<typeof setTimeout> | null = null;
+  private reconnectDeadlineTimer: ReturnType<typeof setTimeout> | null = null;
+  private reconnectAllowed = true;
+  private runActive = false;
+  private runStartedAt = 0;
+  private awaitingResumeSnapshot = false;
 
   connect(): Promise<void> {
+    this.reconnectAllowed = true;
     const proto = location.protocol === 'https:' ? 'wss' : 'ws';
-    this.ws = new WebSocket(`${proto}://${location.host}/ws`);
+    const socket = new WebSocket(`${proto}://${location.host}/ws`);
+    this.ws = socket;
     return new Promise((resolve, reject) => {
-      this.ws.addEventListener('open', () => resolve());
-      this.ws.addEventListener('error', (e) => reject(e));
-      this.ws.addEventListener('message', (ev) => this.onMessage(ev.data as string));
+      let settled = false;
+      socket.addEventListener('open', () => {
+        settled = true;
+        this.setConnectionState('connected');
+        resolve();
+      });
+      socket.addEventListener('error', (e) => {
+        if (!settled) {
+          settled = true;
+          reject(e);
+        }
+      });
+      socket.addEventListener('message', (ev) => this.onMessage(ev.data as string));
+      socket.addEventListener('close', () => {
+        if (!settled) {
+          settled = true;
+          reject(new Error('WebSocket 연결이 종료되었습니다.'));
+        }
+        this.onSocketClosed(socket);
+      });
     });
   }
 
   private send(msg: ClientMsg): void {
     if (this.ws.readyState === WebSocket.OPEN) this.ws.send(JSON.stringify(msg));
+  }
+
+  disconnect(): void {
+    this.reconnectAllowed = false;
+    this.reconnectActive = false;
+    this.awaitingResumeSnapshot = false;
+    if (this.reconnectTimer) clearTimeout(this.reconnectTimer);
+    this.reconnectTimer = null;
+    this.clearReconnectAttemptTimer();
+    this.clearReconnectDeadlineTimer();
+    this.clearReconnectCredentials();
+    if (this.ws && (this.ws.readyState === WebSocket.OPEN || this.ws.readyState === WebSocket.CONNECTING)) {
+      this.ws.close();
+    }
+    this.setConnectionState('failed');
   }
 
   createRoom(name: string): Promise<void> {
@@ -112,6 +165,13 @@ export class NetClient {
         this.players = msg.players;
         this.hostId = msg.hostId;
         this.config = msg.config;
+        this.reconnectToken = msg.reconnectToken;
+        this.storeReconnectCredentials(msg.code, msg.reconnectToken);
+        if (msg.resumed) {
+          this.awaitingResumeSnapshot = true;
+          this.handlers.onConfig?.(msg.config);
+        }
+        if (this.reconnectActive) this.finishReconnect();
         this.pendingJoin?.resolve();
         this.pendingJoin = null;
         break;
@@ -122,9 +182,30 @@ export class NetClient {
         break;
       case 'started':
         this.buffer = [];
+        this.runActive = true;
+        this.runStartedAt = msg.at;
         this.handlers.onStarted?.();
         break;
       case 'snap':
+        if (this.awaitingResumeSnapshot) {
+          this.awaitingResumeSnapshot = false;
+          // Keep the last authoritative frame visible while offline, then atomically replace it
+          // with the fresh resume snapshot so entities/HUD never disappear between attempts.
+          this.buffer = [];
+          // If the run began while this tab was offline, advance its lobby flow exactly once.
+          // A client that was already playing keeps its local scene intact.
+          const missedNewRun =
+            msg.phase === 'running' &&
+            msg.runStartedAt !== null &&
+            msg.runStartedAt !== this.runStartedAt;
+          if (msg.phase === 'running' && (!this.runActive || missedNewRun)) {
+            this.runActive = true;
+            this.runStartedAt = msg.runStartedAt ?? this.runStartedAt;
+            this.handlers.onStarted?.();
+          } else if (msg.phase !== 'running') {
+            this.runActive = false;
+          }
+        }
         this.buffer.push({ rxAt: performance.now(), snap: msg });
         if (this.buffer.length > 40) this.buffer.shift();
         break;
@@ -142,13 +223,166 @@ export class NetClient {
         this.handlers.onConfig?.(msg.config);
         break;
       case 'ended':
+        this.runActive = false;
         this.handlers.onEnded?.(msg.summary);
         break;
       case 'error':
+        if (this.reconnectActive) {
+          this.clearReconnectCredentials();
+          this.failReconnect();
+          this.ws.close();
+        }
         this.pendingJoin?.reject(new Error(msg.msg));
         this.pendingJoin = null;
         this.handlers.onError?.(msg.msg);
         break;
+    }
+  }
+
+  private onSocketClosed(socket: WebSocket): void {
+    if (socket !== this.ws) return;
+    if (!this.reconnectAllowed) {
+      this.setConnectionState('failed');
+      return;
+    }
+    if (this.reconnectActive) {
+      this.clearReconnectAttemptTimer();
+      this.scheduleReconnect();
+      return;
+    }
+    if (this.getReconnectCredentials()) {
+      this.reconnectActive = true;
+      this.reconnectStartedAt = Date.now();
+      this.reconnectAttempt = 0;
+      this.setConnectionState('reconnecting');
+      this.reconnectDeadlineTimer = setTimeout(() => {
+        if (!this.reconnectActive) return;
+        const activeSocket = this.ws;
+        this.failReconnect();
+        if (activeSocket.readyState === WebSocket.OPEN || activeSocket.readyState === WebSocket.CONNECTING) {
+          activeSocket.close();
+        }
+      }, RECONNECT_WINDOW_MS);
+      this.scheduleReconnect(0);
+      return;
+    }
+    this.pendingJoin?.reject(new Error('서버 연결이 종료되었습니다.'));
+    this.pendingJoin = null;
+    this.setConnectionState('failed');
+  }
+
+  private scheduleReconnect(delayMs?: number): void {
+    if (!this.reconnectActive) return;
+    const elapsed = Date.now() - this.reconnectStartedAt;
+    if (elapsed >= RECONNECT_WINDOW_MS) {
+      this.failReconnect();
+      return;
+    }
+    if (this.reconnectTimer) clearTimeout(this.reconnectTimer);
+    const backoff = delayMs ?? Math.min(2_000, 250 * 2 ** Math.min(this.reconnectAttempt, 3));
+    this.reconnectTimer = setTimeout(() => this.openReconnectSocket(), Math.min(backoff, RECONNECT_WINDOW_MS - elapsed));
+  }
+
+  private openReconnectSocket(): void {
+    this.reconnectTimer = null;
+    if (!this.reconnectActive || Date.now() - this.reconnectStartedAt >= RECONNECT_WINDOW_MS) {
+      this.failReconnect();
+      return;
+    }
+    const credentials = this.getReconnectCredentials();
+    if (!credentials) {
+      this.failReconnect();
+      return;
+    }
+
+    this.reconnectAttempt++;
+    const proto = location.protocol === 'https:' ? 'wss' : 'ws';
+    const socket = new WebSocket(`${proto}://${location.host}/ws`);
+    this.ws = socket;
+    socket.addEventListener('open', () => {
+      if (!this.reconnectActive || socket !== this.ws) return;
+      socket.send(JSON.stringify({ t: 'reconnect', code: credentials.code, token: credentials.token } satisfies ClientMsg));
+    });
+    socket.addEventListener('message', (ev) => this.onMessage(ev.data as string));
+    socket.addEventListener('error', () => {
+      // Browsers follow connection errors with close; that single path schedules the retry.
+    });
+    socket.addEventListener('close', () => this.onSocketClosed(socket));
+    this.clearReconnectAttemptTimer();
+    this.reconnectAttemptTimer = setTimeout(() => {
+      if (socket === this.ws && this.reconnectActive) socket.close();
+    }, RECONNECT_ATTEMPT_TIMEOUT_MS);
+  }
+
+  private finishReconnect(): void {
+    this.reconnectActive = false;
+    this.reconnectAllowed = true;
+    this.reconnectStartedAt = 0;
+    if (this.reconnectTimer) clearTimeout(this.reconnectTimer);
+    this.reconnectTimer = null;
+    this.clearReconnectAttemptTimer();
+    this.clearReconnectDeadlineTimer();
+    this.setConnectionState('connected');
+  }
+
+  private failReconnect(): void {
+    this.reconnectActive = false;
+    this.reconnectAllowed = false;
+    this.awaitingResumeSnapshot = false;
+    this.reconnectStartedAt = 0;
+    if (this.reconnectTimer) clearTimeout(this.reconnectTimer);
+    this.reconnectTimer = null;
+    this.clearReconnectAttemptTimer();
+    this.clearReconnectDeadlineTimer();
+    this.clearReconnectCredentials();
+    this.setConnectionState('failed');
+  }
+
+  private clearReconnectAttemptTimer(): void {
+    if (this.reconnectAttemptTimer) clearTimeout(this.reconnectAttemptTimer);
+    this.reconnectAttemptTimer = null;
+  }
+
+  private clearReconnectDeadlineTimer(): void {
+    if (this.reconnectDeadlineTimer) clearTimeout(this.reconnectDeadlineTimer);
+    this.reconnectDeadlineTimer = null;
+  }
+
+  private setConnectionState(state: ConnectionState): void {
+    if (this.connectionState === state) return;
+    this.connectionState = state;
+    this.handlers.onConnectionState?.(state);
+  }
+
+  private getReconnectCredentials(): { code: string; token: string } | null {
+    if (this.code && this.reconnectToken) return { code: this.code, token: this.reconnectToken };
+    if (!this.code) return null;
+    try {
+      const raw = sessionStorage.getItem(RECONNECT_STORAGE_KEY);
+      if (!raw) return null;
+      const value = JSON.parse(raw) as { code?: unknown; token?: unknown };
+      return value.code === this.code && typeof value.token === 'string'
+        ? { code: this.code, token: value.token }
+        : null;
+    } catch {
+      return null;
+    }
+  }
+
+  private storeReconnectCredentials(code: string, token: string): void {
+    try {
+      sessionStorage.setItem(RECONNECT_STORAGE_KEY, JSON.stringify({ code, token }));
+    } catch {
+      // Storage can be disabled; in-memory credentials still cover the active game tab.
+    }
+  }
+
+  private clearReconnectCredentials(): void {
+    this.reconnectToken = '';
+    try {
+      sessionStorage.removeItem(RECONNECT_STORAGE_KEY);
+    } catch {
+      // Ignore disabled storage.
     }
   }
 

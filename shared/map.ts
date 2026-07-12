@@ -17,8 +17,7 @@ export const MAP_H = 1600;
 
 const WALL = 40; // border wall thickness
 
-// Static collision rects: border walls + shelves. Librarian intentionally ignores these
-// (greybox tradeoff: she "glides" between waypoints / to sounds, no pathfinding).
+// Static collision rects: border walls + shelves. Both clients and librarian navigation share them.
 export const walls: Rect[] = [
   { x: 0, y: 0, w: MAP_W, h: WALL },
   { x: 0, y: MAP_H - WALL, w: MAP_W, h: WALL },
@@ -92,7 +91,7 @@ export const patrolWaypoints: Vec2[] = [
   { x: 320, y: 1250 },
   { x: 160, y: 800 },
   // center cross (8..12)
-  { x: 1200, y: 800 },
+  { x: 1160, y: 850 },
   { x: 1200, y: 500 },
   { x: 1200, y: 1100 },
   { x: 800, y: 800 },

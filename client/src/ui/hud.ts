@@ -55,6 +55,7 @@ export class Hud {
       </section>
 
       <div class="hud-help" data-r="help" aria-label="조작 도움말"></div>
+      <div class="hud-menu-hint" aria-label="Escape 키로 개인 메뉴 열기"><kbd>ESC</kbd><span>개인 메뉴</span></div>
       <div class="hud-toast" data-r="toast" role="status" aria-live="polite" hidden></div>
     `;
     parent.appendChild(this.root);

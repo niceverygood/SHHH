@@ -4,6 +4,10 @@ import { runCalibration } from './audio/calibration';
 import { NetClient } from './net/client';
 import { GameScene } from './game/scene';
 import { defaultConfig } from '../../shared/config';
+import { HowToDialog } from './ui/onboarding';
+import { SettingsDialog } from './ui/settings';
+import { GameMenu } from './ui/game-menu';
+import { SessionStatus } from './ui/session-status';
 
 const app = document.getElementById('app')!;
 const params = new URLSearchParams(location.search);
@@ -32,7 +36,7 @@ function errorMessage(error: unknown): string {
   return error instanceof Error && error.message ? error.message : String(error);
 }
 
-async function titleScreen(): Promise<MicSource> {
+async function titleScreen(howTo: HowToDialog, settings: SettingsDialog): Promise<MicSource> {
   return new Promise((resolve) => {
     const screen = el(`
       <main class="flow-screen" aria-label="쉿 게임 시작 화면">
@@ -69,6 +73,12 @@ async function titleScreen(): Promise<MicSource> {
               키보드 가짜마이크 · J 말 / K 고함
             </button>
           </details>
+
+          <nav class="flow-utility" aria-label="도움말과 설정">
+            <button class="text-button" type="button" data-b="howto">게임 방법</button>
+            <span aria-hidden="true">·</span>
+            <button class="text-button" type="button" data-b="settings">설정</button>
+          </nav>
         </section>
       </main>`);
     app.appendChild(screen);
@@ -97,6 +107,8 @@ async function titleScreen(): Promise<MicSource> {
       }
     });
     fakeButton.addEventListener('click', () => finish(new FakeMic(params.get('fakescript') ?? undefined)));
+    screen.querySelector('[data-b=howto]')?.addEventListener('click', () => void howTo.open());
+    screen.querySelector('[data-b=settings]')?.addEventListener('click', () => settings.open());
 
     if (useFakeMic) finish(new FakeMic(params.get('fakescript') ?? undefined)); // harness auto-start
   });
@@ -304,7 +316,7 @@ async function roomScreen(net: NetClient): Promise<void> {
   });
 }
 
-async function lobbyScreen(net: NetClient): Promise<void> {
+async function lobbyScreen(net: NetClient, howTo: HowToDialog, settings: SettingsDialog): Promise<void> {
   return new Promise((resolve) => {
     const screen = el(`
       <main class="flow-screen" aria-label="게임 대기실">
@@ -331,6 +343,11 @@ async function lobbyScreen(net: NetClient): Promise<void> {
             <button class="ui-button ui-button--large" type="button" data-b="start">게임 시작</button>
             <button class="ui-button ui-button--secondary" type="button" data-b="bot">봇 한 명 추가</button>
           </div>
+          <nav class="flow-utility" aria-label="도움말과 설정">
+            <button class="text-button" type="button" data-b="howto">게임 방법</button>
+            <span aria-hidden="true">·</span>
+            <button class="text-button" type="button" data-b="settings">설정</button>
+          </nav>
           <div class="form-error" data-r="err" role="alert"></div>
         </section>
       </main>`);
@@ -385,6 +402,8 @@ async function lobbyScreen(net: NetClient): Promise<void> {
         copyStatus.textContent = '복사 권한이 없습니다. 코드를 직접 선택해주세요.';
       }
     });
+    screen.querySelector('[data-b=howto]')?.addEventListener('click', () => void howTo.open());
+    screen.querySelector('[data-b=settings]')?.addEventListener('click', () => settings.open());
 
     if (params.get('autostart') === '1' && net.isHost) net.start(); // harness
   });
@@ -409,13 +428,20 @@ function showFatal(error: unknown): void {
 }
 
 async function boot(): Promise<void> {
-  const mic = await titleScreen();
+  const howTo = new HowToDialog();
+  const settings = new SettingsDialog();
+  const automationFlow =
+    useFakeMic || params.get('create') === '1' || params.has('join') || params.get('autostart') === '1';
+  await howTo.showFirstRun(automationFlow);
+
+  const mic = await titleScreen(howTo, settings);
   if (mic instanceof RealMic) await calibrationScreen(mic);
 
   const net = new NetClient();
   await net.connect();
+  new SessionStatus(net);
   await roomScreen(net);
-  await lobbyScreen(net);
+  await lobbyScreen(net, howTo, settings);
 
   // EndScreen owns the survey request so it can show the real HTTP result without changing game protocol.
   app.dataset.playerId = net.selfId;
@@ -423,6 +449,7 @@ async function boot(): Promise<void> {
   const canvas = document.createElement('canvas');
   canvas.style.cssText = 'position:absolute;inset:0;';
   app.appendChild(canvas);
+  new GameMenu(howTo, settings);
   const scene = new GameScene(app, mic, net, canvas);
   if (mic instanceof RealMic) scene.panel.onRecalibrate = () => void calibrationScreen(mic);
   scene.start();
