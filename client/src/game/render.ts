@@ -68,6 +68,14 @@ export interface DominoView {
   h: number;
 }
 
+export interface HearingSignalView {
+  dx: number;
+  dy: number;
+  intensity: number;
+  age: number;
+  life: number;
+}
+
 export interface RenderState {
   mode: GameMode;
   seekerId: string | null;
@@ -76,6 +84,7 @@ export interface RenderState {
   books: BookView[];
   globe: GlobeView | null;
   pulses: PulseView[];
+  hearingSignals: HearingSignalView[];
   dominoes: DominoView[];
   stampT: number | null;
   stampKind: 'arrest' | 'seeker';
@@ -145,6 +154,7 @@ export class Renderer {
   private staticLayerDpr = 1;
   private rings: Ring[] = [];
   private ringTimers = new Map<string, number>();
+  private wasSelfSeeker = false;
   private eyeWobble = 0;
   private timeSec = 0;
   private viewW = 1;
@@ -186,6 +196,7 @@ export class Renderer {
   reset(): void {
     this.rings = [];
     this.ringTimers.clear();
+    this.wasSelfSeeker = false;
     this.particles = [];
     this.afterimages = [];
     this.trailTimers.clear();
@@ -309,6 +320,7 @@ export class Renderer {
     this.drawAmbientDust(ctx);
     this.drawDangerFrame(ctx, state, self);
     this.drawVignette(ctx);
+    this.drawHearingSignals(ctx, state, self);
     this.drawAnnouncements(ctx);
     if (state.parrotArmedRemainSec !== null) this.drawParrotCountdown(ctx, state.parrotArmedRemainSec);
     if (state.stampT !== null) this.drawArrestStamp(ctx, state.stampT, state.stampKind);
@@ -742,7 +754,19 @@ export class Renderer {
   }
 
   private queueNoiseRings(state: RenderState, cfg: GameConfig, dtSec: number): void {
+    const selfIsSeeker = state.mode === 'shift' && state.players.some((player) => player.self && player.role === 'seeker');
+    if (selfIsSeeker && !this.wasSelfSeeker) {
+      // Remove exact-position runner rings left over from the previous role. The seeker receives
+      // direction-only hearing cues instead, while their own red danger ring remains public.
+      this.rings = this.rings.filter((ring) => ring.discrete);
+      this.ringTimers.clear();
+    }
+    this.wasSelfSeeker = selfIsSeeker;
     for (const p of state.players) {
+      if (selfIsSeeker && p.role === 'runner') {
+        this.ringTimers.delete(p.id);
+        continue;
+      }
       const t = (this.ringTimers.get(p.id) ?? 0) - dtSec;
       if (t <= 0 && p.v > 0.03) {
         this.rings.push({
@@ -951,6 +975,54 @@ export class Renderer {
     ctx.fillStyle = gradient;
     ctx.fillRect(0, 0, this.viewW, this.viewH);
     ctx.restore();
+  }
+
+  private drawHearingSignals(
+    ctx: CanvasRenderingContext2D,
+    state: RenderState,
+    self: PlayerView | undefined,
+  ): void {
+    if (state.mode !== 'shift' || self?.role !== 'seeker') return;
+    const baseRadius = Math.min(this.viewW, this.viewH) * 0.22;
+    for (const signal of state.hearingSignals) {
+      const progress = Math.max(0, Math.min(1, signal.age / Math.max(0.001, signal.life)));
+      const alpha = 1 - progress;
+      const intensity = Math.max(0, Math.min(1, signal.intensity));
+      const angle = Math.atan2(signal.dy, signal.dx);
+      const radius = baseRadius + (this.motion.reducedMotion ? 0 : progress * 18);
+      const arcs = 1 + Math.floor(intensity * 2.99);
+      ctx.save();
+      ctx.translate(this.viewW / 2, this.viewH / 2);
+      ctx.rotate(angle);
+      ctx.globalAlpha = alpha * (0.55 + intensity * 0.4);
+
+      const wedge = ctx.createRadialGradient(0, 0, radius * 0.15, 0, 0, radius + 34);
+      wedge.addColorStop(0, 'rgba(255,190,92,0)');
+      wedge.addColorStop(1, `rgba(255,157,79,${0.08 + intensity * 0.1})`);
+      ctx.fillStyle = wedge;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.arc(0, 0, radius + 30, -0.48, 0.48);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.strokeStyle = '#ffb064';
+      ctx.lineCap = 'round';
+      for (let index = 0; index < arcs; index++) {
+        ctx.globalAlpha = alpha * (0.92 - index * 0.16);
+        ctx.lineWidth = 5 - index * 0.7;
+        ctx.beginPath();
+        ctx.arc(0, 0, radius + index * 13, -0.38, 0.38);
+        ctx.stroke();
+      }
+      ctx.globalAlpha = alpha;
+      ctx.rotate(-angle);
+      ctx.font = '22px system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('👂', Math.cos(angle) * (radius - 18), Math.sin(angle) * (radius - 18));
+      ctx.restore();
+    }
   }
 
   private drawAnnouncements(ctx: CanvasRenderingContext2D): void {

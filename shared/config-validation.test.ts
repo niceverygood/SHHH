@@ -41,5 +41,10 @@ describe('game config validation', () => {
     safe.shift.seekerSpeedFactor = 1.5;
     safe.shift.disconnectTransferSec = 0;
     expect(isGameConfigWithinBounds(safe)).toBe(true);
+
+    const invalidHearingCadence = cloneConfig(defaultConfig);
+    invalidHearingCadence.shift.hearingCueMinSec = 1;
+    invalidHearingCadence.shift.hearingCueMaxSec = 0.5;
+    expect(isGameConfigWithinBounds(invalidHearingCadence)).toBe(false);
   });
 });

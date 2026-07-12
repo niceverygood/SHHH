@@ -66,6 +66,34 @@ describe('NetClient shift mode state', () => {
     expect(net.sample(100).snap?.seekerId).toBe('player-b');
   });
 
+  it('withholds spatial consumers until the first fresh resume snapshot', () => {
+    const net = new NetClient();
+    receive(net, snapshot({ seekerId: 'player-a' }));
+    expect(net.hasFreshSnapshot).toBe(true);
+
+    receive(net, {
+      t: 'joined',
+      code: 'ABCD',
+      selfId: 'player-a',
+      players: [
+        { id: 'player-a', name: 'A', bot: false },
+        { id: 'player-b', name: 'B', bot: false },
+      ],
+      hostId: 'player-a',
+      config: defaultConfig,
+      reconnectToken: 'rotated-resume-token',
+      resumed: true,
+      mode: 'shift',
+    });
+
+    expect(net.hasFreshSnapshot).toBe(false);
+    expect(net.sample(100).snap?.seekerId).toBe('player-a'); // retained visually while offline
+
+    receive(net, snapshot({ seekerId: 'player-b', at: 2_000 }));
+    expect(net.hasFreshSnapshot).toBe(true);
+    expect(net.sample(100).snap?.seekerId).toBe('player-b');
+  });
+
   it('publishes tag transfers immediately before the next snapshot', () => {
     const net = new NetClient();
     const onTag = vi.fn();

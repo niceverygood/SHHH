@@ -165,14 +165,14 @@ export class Hud {
     this.roleEl.hidden = false;
     this.roleTitleEl.textContent = selfIsSeeker ? '🔴 내가 반납 당번' : `🏃 ${seekerName ?? '???'} 님이 반납 당번`;
     if (selfIsSeeker) {
-      this.roleDetailEl.textContent = '목소리로 추격하세요 · 크게 말하면 붉은 소음 파동으로 위치가 드러납니다';
+      this.roleDetailEl.textContent = '헤드폰으로 방향음을 듣고 추격하세요 · 큰 소리는 더 자주 들립니다';
       this.roleEl.style.borderColor = 'rgba(255,91,105,.72)';
       this.roleEl.style.boxShadow = '0 12px 38px rgba(167,28,48,.34), inset 0 0 28px rgba(255,63,78,.08)';
       this.roleTitleEl.style.color = '#ff818c';
     } else {
       this.roleDetailEl.textContent = immunitySec > 0
-        ? `교대 면역 ${immunitySec}초 · 말하면 위치가 보입니다`
-        : '전리품을 반출하세요 · 말하면 당번에게 위치가 보입니다';
+        ? `교대 면역 ${immunitySec}초 · 말하면 당번이 방향을 듣습니다`
+        : '전리품을 반출하세요 · 말하면 당번에게 방향음이 들립니다';
       this.roleEl.style.borderColor = immunitySec > 0 ? 'rgba(112,223,178,.7)' : 'rgba(255,255,255,.18)';
       this.roleEl.style.boxShadow = '0 12px 34px rgba(0,0,0,.3)';
       this.roleTitleEl.style.color = immunitySec > 0 ? '#70dfb2' : '#f1f5f7';

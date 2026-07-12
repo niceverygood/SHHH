@@ -36,6 +36,12 @@ export const CONFIG_BOUNDS: Record<string, NumericBounds> = {
   'shift.formerGraceSec': { min: 0, max: 15, step: 0.1 },
   'shift.seekerSpeedFactor': { min: 0.5, max: 2, step: 0.05 },
   'shift.disconnectTransferSec': { min: 0, max: 15, step: 0.5 },
+  'shift.hearingMinEffective': { min: 0, max: 0.5, step: 0.005 },
+  'shift.hearingCueMinSec': { min: 0.05, max: 2, step: 0.05 },
+  'shift.hearingCueMaxSec': { min: 0.1, max: 4, step: 0.05 },
+  'shift.hearingTargetHoldSec': { min: 0, max: 2, step: 0.05 },
+  'shift.hearingGain': { min: 0, max: 1, step: 0.05 },
+  'shift.hearingVisualSec': { min: 0.1, max: 3, step: 0.05 },
   'lift.players': { min: 1, max: 4, step: 1 },
   'lift.radius': { min: 10, max: 500, step: 5 },
   'lift.holdSec': { min: 0.1, max: 5, step: 0.05 },
@@ -69,6 +75,7 @@ export function isGameConfigWithinBounds(config: GameConfig): boolean {
   if (!(config.noise.rangeWhisper <= config.noise.rangeTalk && config.noise.rangeTalk <= config.noise.rangeShout)) {
     return false;
   }
+  if (config.shift.hearingCueMinSec > config.shift.hearingCueMaxSec) return false;
   return true;
 }
 

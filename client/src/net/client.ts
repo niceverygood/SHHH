@@ -416,6 +416,12 @@ export class NetClient {
     return this.selfId === this.hostId;
   }
 
+  // During an in-place reconnect, `joined(resumed)` arrives before the first fresh snapshot.
+  // Consumers that reveal authoritative spatial information must wait for this to become true.
+  get hasFreshSnapshot(): boolean {
+    return !this.awaitingResumeSnapshot && this.buffer.length > 0;
+  }
+
   // Render remote entities interpBufferMs in the past, lerped between surrounding snapshots.
   sample(interpBufferMs: number): InterpolatedState {
     const latest = this.buffer[this.buffer.length - 1]?.snap ?? null;

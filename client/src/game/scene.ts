@@ -6,7 +6,7 @@ import type { MicSource } from '../audio/mic';
 import type { NetClient } from '../net/client';
 import { World } from './world';
 import { LocalPlayer } from './player';
-import { Renderer, type RenderState, type PlayerView, type PulseView } from './render';
+import { Renderer, type RenderState, type PlayerView, type PulseView, type HearingSignalView } from './render';
 import { Input } from './input';
 import { Hud } from '../ui/hud';
 import { EndScreen } from '../ui/endscreen';
@@ -17,6 +17,7 @@ import { Parrot } from '../audio/parrot';
 import { Dominoes } from './dominoes';
 import { parrotPerch } from '../../../shared/map';
 import { readGameSettings, subscribeGameSettings } from '../ui/settings';
+import { SeekerHearing } from '../audio/seeker-hearing';
 
 export class GameScene {
   world: World;
@@ -40,6 +41,7 @@ export class GameScene {
   sfx: Sfx;
   dominoes: Dominoes;
   parrot: Parrot;
+  seekerHearing: SeekerHearing;
   private parrotRemain: number | null = null;
   private prevLibMode: 'PATROL' | 'INVESTIGATE' | null = null;
   private prevScore = 0;
@@ -51,6 +53,7 @@ export class GameScene {
   private tagImmunityHints = new Map<string, number>();
   private lastEndMode: 'coop' | 'shift' | null = null;
   private calibrationPaused = false;
+  private hearingSignals: HearingSignalView[] = [];
   private unsubscribeSettings: (() => void) | null = null;
   private runEnded = false;
   onFrameHooks: Array<(dtSec: number, nowMs: number) => void> = [];
@@ -86,6 +89,7 @@ export class GameScene {
     );
 
     this.sfx = new Sfx(mic.getStreamNode()?.ctx);
+    this.seekerHearing = new SeekerHearing(this.sfx);
     this.dominoes = new Dominoes(
       this.world,
       this.player.body,
@@ -120,6 +124,8 @@ export class GameScene {
       this.runEnded = true;
       this.parrotRemain = null;
       this.parrot.reset();
+      this.seekerHearing.reset();
+      this.hearingSignals = [];
       this.player.frozen = true;
       this.lastEndMode = summary.mode;
       this.endScreen.onSurveySubmit = async (clipMoment, fun) => {
@@ -169,6 +175,8 @@ export class GameScene {
       this.tagFreezeRemainSec = 0;
       this.tagStampAnim = null;
       this.tagImmunityHints.clear();
+      this.seekerHearing.reset();
+      this.hearingSignals = [];
       this.lastEndMode = null;
       this.player.frozen = false;
       this.player.carrying = null;
@@ -329,6 +337,8 @@ export class GameScene {
     // age discrete pulses (renderer spawns a ring when it sees age===0)
     for (const p of this.pulses) p.age += dtSec;
     this.pulses = this.pulses.filter((p) => p.age < p.life);
+    for (const signal of this.hearingSignals) signal.age += dtSec;
+    this.hearingSignals = this.hearingSignals.filter((signal) => signal.age < signal.life);
 
     // juice: librarian's synthesized "쉿—!" the moment she starts investigating
     if (mode === 'coop' && interp.lib && this.prevLibMode === 'PATROL' && interp.lib.mode === 'INVESTIGATE') {
@@ -372,7 +382,7 @@ export class GameScene {
           const initialName = this.playerName(snap.seekerId);
           this.renderer.announce(
             snap.seekerId === this.net.selfId ? '내가 첫 반납 당번!' : `${initialName} 님이 첫 반납 당번`,
-            snap.seekerId === this.net.selfId ? '목소리로 모두를 추격하세요' : '말하면 내 위치가 보입니다',
+            snap.seekerId === this.net.selfId ? '헤드폰으로 방향음을 듣고 추격하세요' : '말하면 당번에게 방향음이 들립니다',
             '#ff7180',
             2,
           );
@@ -456,6 +466,35 @@ export class GameScene {
       });
     }
 
+    const hearingEnabled =
+      !this.runEnded &&
+      !this.calibrationPaused &&
+      selfIsSeeker &&
+      !transferFrozen &&
+      this.net.connectionState === 'connected' &&
+      this.net.hasFreshSnapshot;
+    if (!hearingEnabled) this.hearingSignals = [];
+    const hearingCue = this.seekerHearing.update(
+      hearingEnabled,
+      nowMs,
+      { x: this.player.pos.x, y: this.player.pos.y },
+      players
+        .filter((player) => !player.self && player.role === 'runner')
+        .map((player) => ({ id: player.id, x: player.x, y: player.y, v: player.v })),
+      this.cfg,
+    );
+    if (hearingCue) {
+      // Replace rather than stack: one broad direction-only cue stays readable on a stream and
+      // never reveals the runner's name, distance, or exact world coordinate.
+      this.hearingSignals = [{
+        dx: hearingCue.dx,
+        dy: hearingCue.dy,
+        intensity: hearingCue.intensity,
+        age: 0,
+        life: this.cfg.shift.hearingVisualSec,
+      }];
+    }
+
     const state: RenderState = {
       mode,
       seekerId,
@@ -474,6 +513,7 @@ export class GameScene {
           }
         : null,
       pulses: this.pulses,
+      hearingSignals: this.hearingSignals,
       dominoes: this.dominoes.views(),
       stampT:
         this.arrestAnim?.phase === 'freeze'
@@ -535,6 +575,7 @@ export class GameScene {
     this.unsubscribeSettings?.();
     this.unsubscribeSettings = null;
     this.parrot.destroy();
+    this.seekerHearing.destroy();
     this.sfx.destroy();
   }
 }

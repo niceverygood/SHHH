@@ -361,7 +361,7 @@ async function lobbyScreen(net: NetClient, howTo: HowToDialog, settings: Setting
                 <span class="mode-card-icon" aria-hidden="true">📕</span>
                 <span class="mode-card-copy">
                   <strong>사서 교대 근무</strong>
-                  <small>술래도 목소리로 이동하고, 잡힌 사람이 다음 술래가 됩니다.</small>
+                  <small>술래는 목소리 방향을 듣고 추격하며, 잡힌 사람이 다음 술래가 됩니다.</small>
                   <em>2~4명 · 팀 점수 공유</em>
                 </span>
                 <span class="mode-card-check" aria-hidden="true">✓</span>

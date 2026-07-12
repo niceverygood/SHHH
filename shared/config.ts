@@ -49,6 +49,12 @@ export interface GameConfig {
     formerGraceSec: number; // former seeker cannot be tagged back immediately
     seekerSpeedFactor: number; // voice propulsion multiplier for the seeker
     disconnectTransferSec: number; // disconnected seeker is replaced after this delay
+    hearingMinEffective: number; // minimum distance-attenuated runner voice the seeker can hear
+    hearingCueMinSec: number; // repeat interval for a loud/near runner
+    hearingCueMaxSec: number; // repeat interval for a faint/far runner
+    hearingTargetHoldSec: number; // target lock prevents stereo cues flickering between runners
+    hearingGain: number; // procedural directional whisper level before local SFX settings
+    hearingVisualSec: number; // lifetime of the matching direction-only visual cue
   };
   lift: {
     players: number; // min simultaneous shouters
@@ -117,6 +123,12 @@ export const defaultConfig: GameConfig = {
     formerGraceSec: 5,
     seekerSpeedFactor: 1.15,
     disconnectTransferSec: 3,
+    hearingMinEffective: 0.01,
+    hearingCueMinSec: 0.22,
+    hearingCueMaxSec: 0.8,
+    hearingTargetHoldSec: 0.25,
+    hearingGain: 0.12,
+    hearingVisualSec: 0.75,
   },
   lift: {
     players: 2, // raise to 3 for 4p tests
