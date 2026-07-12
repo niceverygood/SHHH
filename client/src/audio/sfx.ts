@@ -14,6 +14,7 @@ export type SfxCue =
   | 'globe-lift'
   | 'globe-drop'
   | 'dash'
+  | 'tag-transfer'
   | 'shush'
   | 'stamp'
   | 'squawk';
@@ -239,6 +240,9 @@ export class Sfx {
       case 'dash':
         this.dash();
         break;
+      case 'tag-transfer':
+        this.tagTransfer();
+        break;
       case 'shush':
         this.shush();
         break;
@@ -297,6 +301,18 @@ export class Sfx {
     const t = this.ctx.currentTime;
     this.noiseSweep(t, 0.24, 700, 5200, 0.16, 'bandpass');
     this.tone(t, 135, 250, 0.16, 0.085, 'sine');
+  }
+
+  // Role transfer: the stamp impact lands first, followed by a short comic alarm flourish.
+  tagTransfer(): void {
+    if (!this.allow('tag-transfer', 0.22)) return;
+    const t = this.ctx.currentTime;
+    this.impact(t, 165, 38, 0.42, 0.68);
+    this.noiseSweep(t, 0.1, 2400, 650, 0.24, 'lowpass');
+    [67, 64, 60].forEach((note, index) => {
+      const start = t + 0.08 + index * 0.08;
+      this.tone(start, midiFrequency(note), midiFrequency(note) * 0.97, 0.14, 0.09, 'square');
+    });
   }
 
   // "쉿—!": breath noise, a short voiced onset, and a descending focus sweep.

@@ -47,13 +47,14 @@ export class LocalPlayer {
   }
 
   // Called once per fixed physics step. Returns whether a dash fired this step.
-  update(dtSec: number, input: MoveInput, v: number, cfg: GameConfig): boolean {
+  update(dtSec: number, input: MoveInput, v: number, cfg: GameConfig, speedFactor = 1): boolean {
     this.v = v;
     const prevBand = this.band;
     this.band = bandOf(v, cfg.band);
     this.dashCooldown = Math.max(0, this.dashCooldown - dtSec);
     const hasDirection = input.dx !== 0 || input.dy !== 0;
     if (hasDirection) this.lastDir = { dx: input.dx, dy: input.dy };
+    const safeSpeedFactor = Number.isFinite(speedFactor) ? Math.max(0, speedFactor) : 1;
 
     if (this.frozen) {
       Matter.Body.setVelocity(this.body, { x: 0, y: 0 });
@@ -62,13 +63,13 @@ export class LocalPlayer {
 
     let dashed = false;
     if (hasDirection && enteredShout(prevBand, this.band) && this.dashCooldown <= 0) {
-      this.dashVx = this.lastDir.dx * cfg.move.dashImpulse;
-      this.dashVy = this.lastDir.dy * cfg.move.dashImpulse;
+      this.dashVx = this.lastDir.dx * cfg.move.dashImpulse * safeSpeedFactor;
+      this.dashVy = this.lastDir.dy * cfg.move.dashImpulse * safeSpeedFactor;
       this.dashCooldown = cfg.move.dashCooldownSec;
       dashed = true;
     }
     // Linear dash decay over dashDecaySec.
-    const decay = (cfg.move.dashImpulse / cfg.move.dashDecaySec) * dtSec;
+    const decay = ((cfg.move.dashImpulse * safeSpeedFactor) / cfg.move.dashDecaySec) * dtSec;
     const dashLen = Math.hypot(this.dashVx, this.dashVy);
     if (dashLen > 0) {
       const nl = Math.max(0, dashLen - decay);
@@ -77,9 +78,9 @@ export class LocalPlayer {
     }
 
     const anchored = input.anchor && cfg.flag.anchorEnabled;
-    let speed = propulsionSpeed(v, cfg.move);
+    let speed = propulsionSpeed(v, cfg.move) * safeSpeedFactor;
     if (speed === 0 && cfg.flag.silentWalkEnabled && (input.dx !== 0 || input.dy !== 0)) {
-      speed = cfg.move.silentWalkSpeed;
+      speed = cfg.move.silentWalkSpeed * safeSpeedFactor;
     }
     if (this.carrying === 'globe') speed *= cfg.lift.carrySpeedFactor;
 

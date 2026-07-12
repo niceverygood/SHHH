@@ -7,6 +7,7 @@ import type {
   PlayerSnap,
   EndSummary,
   NoiseKind,
+  GameMode,
 } from '../../../shared/protocol';
 import type { GameConfig } from '../../../shared/config';
 
@@ -23,11 +24,12 @@ const RECONNECT_ATTEMPT_TIMEOUT_MS = 3_000;
 const RECONNECT_STORAGE_KEY = 'shhh.reconnect.v1';
 
 export interface NetHandlers {
-  onLobby?(players: PlayerInfo[], hostId: string): void;
+  onLobby?(players: PlayerInfo[], hostId: string, mode: GameMode): void;
   onStarted?(): void;
   onNoise?(x: number, y: number, loudness: number, kind: NoiseKind, by: string): void;
   onDomino?(rowId: string, index: number, dir: number, by: string): void;
   onArrest?(playerId: string, x: number, y: number): void;
+  onTag?(fromId: string, toId: string, x: number, y: number, at: number, freezeUntil: number): void;
   onConfig?(config: GameConfig): void;
   onEnded?(summary: EndSummary): void;
   onError?(msg: string): void;
@@ -39,6 +41,9 @@ export class NetClient {
   selfId = '';
   code = '';
   hostId = '';
+  mode: GameMode = 'coop';
+  seekerId: string | null = null;
+  transferFreezeUntil = 0;
   players: PlayerInfo[] = [];
   config: GameConfig | null = null;
   handlers: NetHandlers = {};
@@ -128,6 +133,9 @@ export class NetClient {
   addBot(): void {
     this.send({ t: 'addBot' });
   }
+  setMode(mode: GameMode): void {
+    this.send({ t: 'setMode', mode });
+  }
   botsShout(on: boolean): void {
     this.send({ t: 'botsShout', on });
   }
@@ -164,6 +172,11 @@ export class NetClient {
         this.code = msg.code;
         this.players = msg.players;
         this.hostId = msg.hostId;
+        this.mode = msg.mode;
+        if (msg.mode === 'coop') {
+          this.seekerId = null;
+          this.transferFreezeUntil = 0;
+        }
         this.config = msg.config;
         this.reconnectToken = msg.reconnectToken;
         this.storeReconnectCredentials(msg.code, msg.reconnectToken);
@@ -178,7 +191,12 @@ export class NetClient {
       case 'lobby':
         this.players = msg.players;
         this.hostId = msg.hostId;
-        this.handlers.onLobby?.(msg.players, msg.hostId);
+        this.mode = msg.mode;
+        if (msg.mode === 'coop') {
+          this.seekerId = null;
+          this.transferFreezeUntil = 0;
+        }
+        this.handlers.onLobby?.(msg.players, msg.hostId, msg.mode);
         break;
       case 'started':
         this.buffer = [];
@@ -187,6 +205,9 @@ export class NetClient {
         this.handlers.onStarted?.();
         break;
       case 'snap':
+        this.mode = msg.mode;
+        this.seekerId = msg.seekerId;
+        this.transferFreezeUntil = msg.transferFreezeUntil;
         if (this.awaitingResumeSnapshot) {
           this.awaitingResumeSnapshot = false;
           // Keep the last authoritative frame visible while offline, then atomically replace it
@@ -217,6 +238,11 @@ export class NetClient {
         break;
       case 'arrest':
         this.handlers.onArrest?.(msg.playerId, msg.x, msg.y);
+        break;
+      case 'tag':
+        this.seekerId = msg.toId;
+        this.transferFreezeUntil = msg.freezeUntil;
+        this.handlers.onTag?.(msg.fromId, msg.toId, msg.x, msg.y, msg.at, msg.freezeUntil);
         break;
       case 'config':
         this.config = msg.config;

@@ -8,6 +8,8 @@ import { HowToDialog } from './ui/onboarding';
 import { SettingsDialog } from './ui/settings';
 import { GameMenu } from './ui/game-menu';
 import { SessionStatus } from './ui/session-status';
+import { planLobbyAutomation } from './ui/lobby-automation';
+import type { GameMode } from '../../shared/protocol';
 
 const app = document.getElementById('app')!;
 const params = new URLSearchParams(location.search);
@@ -42,12 +44,13 @@ async function titleScreen(howTo: HowToDialog, settings: SettingsDialog): Promis
       <main class="flow-screen" aria-label="쉿 게임 시작 화면">
         <section class="flow-card flow-card--hero">
           <header class="flow-header">
-            <p class="eyebrow">4인 협동 심야 도서관 탈출극</p>
+            <p class="eyebrow">최대 4인 목소리 잠입 파티 게임</p>
             <h1 class="brand-title">쉿!</h1>
             <span class="brand-en">SHHH!</span>
             <p class="flow-copy">
               목소리가 곧 엔진입니다. 살금살금 허밍하고, 함께 외치고,<br />
-              웃음이 터지기 전에 미스 쉿에게서 전리품을 반납 트럭까지 옮기세요.
+              웃음이 터지기 전에 전리품을 반납 트럭까지 옮기세요.<br />
+              함께 잠입하거나, 친구에게 사서 근무를 넘길 수도 있습니다.
             </p>
           </header>
 
@@ -335,6 +338,37 @@ async function lobbyScreen(net: NetClient, howTo: HowToDialog, settings: Setting
 
           <div class="player-list" data-r="list" aria-label="참가자 목록"></div>
 
+          <section class="lobby-mode-section" aria-labelledby="lobby-mode-title">
+            <div class="lobby-section-heading">
+              <div>
+                <p class="eyebrow">플레이 방식</p>
+                <h3 id="lobby-mode-title">오늘 밤의 규칙</h3>
+              </div>
+              <span data-r="mode-owner">호스트가 선택합니다</span>
+            </div>
+            <div class="mode-picker" role="radiogroup" aria-label="게임 모드 선택" aria-describedby="lobby-mode-help">
+              <button class="mode-card" type="button" role="radio" aria-checked="false" data-mode="coop">
+                <span class="mode-card-icon" aria-hidden="true">🤝</span>
+                <span class="mode-card-copy">
+                  <strong>협동 원정</strong>
+                  <small>AI 미스 쉿을 피해 모두 함께 전리품을 반출합니다.</small>
+                  <em>1~4명</em>
+                </span>
+                <span class="mode-card-check" aria-hidden="true">✓</span>
+              </button>
+              <button class="mode-card mode-card--shift" type="button" role="radio" aria-checked="false" data-mode="shift">
+                <span class="mode-card-icon" aria-hidden="true">📕</span>
+                <span class="mode-card-copy">
+                  <strong>사서 교대 근무</strong>
+                  <small>술래도 목소리로 이동하고, 잡힌 사람이 다음 술래가 됩니다.</small>
+                  <em>2~4명 · 팀 점수 공유</em>
+                </span>
+                <span class="mode-card-check" aria-hidden="true">✓</span>
+              </button>
+            </div>
+            <p class="mode-guidance" id="lobby-mode-help" data-r="mode-help" aria-live="polite"></p>
+          </section>
+
           <div class="info-note info-note--gold">
             🎧 헤드폰 필수 · 디스코드 병행 · 플레이 중에는 게임 탭에 포커스를 유지하세요.
           </div>
@@ -359,8 +393,43 @@ async function lobbyScreen(net: NetClient, howTo: HowToDialog, settings: Setting
     const copyButton = screen.querySelector('[data-b=copy]') as HTMLButtonElement;
     const copyStatus = screen.querySelector('[data-r=copy]') as HTMLElement;
     const errorEl = screen.querySelector('[data-r=err]') as HTMLElement;
+    const modeHelp = screen.querySelector('[data-r=mode-help]') as HTMLElement;
+    const modeOwner = screen.querySelector('[data-r=mode-owner]') as HTMLElement;
+    const modeButtons = Array.from(screen.querySelectorAll<HTMLButtonElement>('[data-mode]'));
+    const requestedMode = params.get('mode');
+    const automationMode: GameMode | null =
+      requestedMode === 'coop' || requestedMode === 'shift' ? requestedMode : null;
+    const shouldAutoStart = params.get('autostart') === '1';
+    let automationModeSent = false;
+    let automationBotSent = false;
+    let automationStartSent = false;
 
-    const renderList = () => {
+    const advanceAutomation = () => {
+      const action = planLobbyAutomation({
+        isHost: net.isHost,
+        currentMode: net.mode,
+        requestedMode: automationMode,
+        autoStart: shouldAutoStart,
+        playerCount: net.players.length,
+        modeSent: automationModeSent,
+        botSent: automationBotSent,
+        startSent: automationStartSent,
+      });
+      if (action?.type === 'set-mode') {
+        automationModeSent = true;
+        net.setMode(action.mode);
+      } else if (action?.type === 'add-bot') {
+        automationBotSent = true;
+        net.addBot();
+      } else if (action?.type === 'start') {
+        automationStartSent = true;
+        startButton.disabled = true;
+        startButton.textContent = '도서관 여는 중…';
+        net.start();
+      }
+    };
+
+    const renderLobby = () => {
       const cards = net.players.map((player) => {
         const hostBadge = player.id === net.hostId ? '<span class="player-badge">호스트</span>' : '';
         const selfBadge = player.id === net.selfId ? '<span class="player-badge player-badge--self">나</span>' : '';
@@ -372,15 +441,45 @@ async function lobbyScreen(net: NetClient, howTo: HowToDialog, settings: Setting
       while (cards.length < 4) cards.push('<div class="player-slot">빈 자리</div>');
       listEl.innerHTML = cards.join('');
 
-      startButton.disabled = !net.isHost;
-      startButton.textContent = net.isHost ? '게임 시작' : '호스트를 기다리는 중';
+      for (const button of modeButtons) {
+        const selected = button.dataset.mode === net.mode;
+        button.classList.toggle('is-selected', selected);
+        button.setAttribute('aria-checked', String(selected));
+        button.disabled = !net.isHost;
+        button.tabIndex = net.isHost && selected ? 0 : -1;
+      }
+      modeOwner.textContent = net.isHost ? '호스트인 내가 선택' : '호스트가 선택합니다';
+      if (net.mode === 'shift') {
+        const needed = Math.max(0, 2 - net.players.length);
+        modeHelp.textContent = needed > 0
+          ? '사서 교대 근무는 최소 2명이 필요합니다. 친구를 기다리거나 봇을 추가하세요.'
+          : '한 명이 사서로 시작합니다. 도둑을 잡으면 역할이 즉시 교대되고 점수는 모두 공유합니다.';
+      } else {
+        modeHelp.textContent = '기존 미스 쉿 AI를 피해 힘을 합쳐 전리품을 반출하는 협동 모드입니다.';
+      }
+
+      const hasEnoughPlayers = net.mode !== 'shift' || net.players.length >= 2;
+      startButton.disabled = !net.isHost || !hasEnoughPlayers || automationStartSent;
+      startButton.textContent = !net.isHost
+        ? '호스트를 기다리는 중'
+        : !hasEnoughPlayers
+          ? '교대 근무는 2명부터 시작'
+          : automationStartSent
+            ? '도서관 여는 중…'
+            : net.mode === 'shift'
+              ? '교대 근무 시작'
+              : '협동 원정 시작';
       botButton.disabled = !net.isHost || net.players.length >= 4;
       botButton.textContent = net.players.length >= 4 ? '원정대 정원 완료' : '봇 한 명 추가';
+      advanceAutomation();
     };
 
-    renderList();
-    net.handlers.onLobby = renderList;
-    net.handlers.onError = (message) => (errorEl.textContent = message);
+    renderLobby();
+    net.handlers.onLobby = renderLobby;
+    net.handlers.onError = (message) => {
+      errorEl.textContent = message;
+      renderLobby();
+    };
     net.handlers.onStarted = () => {
       net.handlers.onLobby = undefined;
       net.handlers.onError = undefined;
@@ -389,11 +488,37 @@ async function lobbyScreen(net: NetClient, howTo: HowToDialog, settings: Setting
     };
 
     startButton.addEventListener('click', () => {
+      if (!net.isHost || (net.mode === 'shift' && net.players.length < 2)) return;
       startButton.disabled = true;
       startButton.textContent = '도서관 여는 중…';
       net.start();
     });
     botButton.addEventListener('click', () => net.addBot());
+    const requestMode = (mode: string | undefined) => {
+      if (!net.isHost || (mode !== 'coop' && mode !== 'shift') || mode === net.mode) return;
+      errorEl.textContent = '';
+      for (const item of modeButtons) item.disabled = true;
+      modeHelp.textContent = '모드 변경을 모든 플레이어에게 알리는 중…';
+      net.setMode(mode);
+    };
+    for (const button of modeButtons) {
+      button.addEventListener('click', () => requestMode(button.dataset.mode));
+      button.addEventListener('keydown', (event) => {
+        const forward = event.key === 'ArrowRight' || event.key === 'ArrowDown';
+        const backward = event.key === 'ArrowLeft' || event.key === 'ArrowUp';
+        if (!forward && !backward && event.key !== 'Home' && event.key !== 'End') return;
+        event.preventDefault();
+        const current = modeButtons.indexOf(button);
+        const targetIndex = event.key === 'Home'
+          ? 0
+          : event.key === 'End'
+            ? modeButtons.length - 1
+            : (current + (forward ? 1 : -1) + modeButtons.length) % modeButtons.length;
+        const target = modeButtons[targetIndex];
+        target.focus();
+        requestMode(target.dataset.mode);
+      });
+    }
     copyButton.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(net.code);
@@ -404,8 +529,6 @@ async function lobbyScreen(net: NetClient, howTo: HowToDialog, settings: Setting
     });
     screen.querySelector('[data-b=howto]')?.addEventListener('click', () => void howTo.open());
     screen.querySelector('[data-b=settings]')?.addEventListener('click', () => settings.open());
-
-    if (params.get('autostart') === '1' && net.isHost) net.start(); // harness
   });
 }
 

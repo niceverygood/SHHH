@@ -27,4 +27,19 @@ describe('game config validation', () => {
     players.lift.players = 2.5;
     expect(isGameConfigWithinBounds(players)).toBe(false);
   });
+
+  it('bounds every player-seeker tuning value', () => {
+    const unsafeTag = cloneConfig(defaultConfig);
+    unsafeTag.shift.tagRadius = 10_000;
+    expect(isGameConfigWithinBounds(unsafeTag)).toBe(false);
+
+    const unsafeTransfer = cloneConfig(defaultConfig);
+    unsafeTransfer.shift.transferFreezeSec = 0;
+    expect(isGameConfigWithinBounds(unsafeTransfer)).toBe(false);
+
+    const safe = cloneConfig(defaultConfig);
+    safe.shift.seekerSpeedFactor = 1.5;
+    safe.shift.disconnectTransferSec = 0;
+    expect(isGameConfigWithinBounds(safe)).toBe(true);
+  });
 });

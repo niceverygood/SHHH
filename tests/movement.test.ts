@@ -67,6 +67,17 @@ describe('voice propulsion (headless)', () => {
     expect(dashes).toBe(2);
   });
 
+  it('applies the seeker speed factor to propulsion and the shout dash', () => {
+    const cfg = cloneConfig(defaultConfig);
+    const normal = new LocalPlayer(cfg, { x: 1200, y: 800 });
+    const seeker = new LocalPlayer(cfg, { x: 1200, y: 800 });
+
+    normal.update(1 / 60, { dx: 1, dy: 0, anchor: false }, 0.9, cfg, 1);
+    seeker.update(1 / 60, { dx: 1, dy: 0, anchor: false }, 0.9, cfg, cfg.shift.seekerSpeedFactor);
+
+    expect(seeker.speedPxs / normal.speedPxs).toBeCloseTo(cfg.shift.seekerSpeedFactor, 5);
+  });
+
   it('does not dash on shout-band entry without a WASD direction', () => {
     const cfg = cloneConfig(defaultConfig);
     const world = new World();

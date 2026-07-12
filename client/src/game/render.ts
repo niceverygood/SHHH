@@ -11,6 +11,7 @@ import {
 import { noiseRange } from '../../../shared/logic/noise';
 import type { GameConfig } from '../../../shared/config';
 import type { Band } from '../../../shared/logic/volume';
+import type { GameMode, PlayerRole } from '../../../shared/protocol';
 
 export interface PlayerView {
   id: string;
@@ -24,6 +25,8 @@ export interface PlayerView {
   carrying: 'book' | 'globe' | null;
   self: boolean;
   bot?: boolean;
+  role: PlayerRole;
+  tagImmuneRemainSec: number;
 }
 
 export interface LibrarianView {
@@ -45,6 +48,7 @@ export interface GlobeView {
   banked: boolean;
   holdProgress: number;
   inLiftZoneCount: number;
+  requiredPlayers: number;
 }
 
 export interface PulseView {
@@ -65,6 +69,8 @@ export interface DominoView {
 }
 
 export interface RenderState {
+  mode: GameMode;
+  seekerId: string | null;
   players: PlayerView[];
   librarian: LibrarianView | null;
   books: BookView[];
@@ -72,6 +78,7 @@ export interface RenderState {
   pulses: PulseView[];
   dominoes: DominoView[];
   stampT: number | null;
+  stampKind: 'arrest' | 'seeker';
   parrotArmedRemainSec: number | null;
 }
 
@@ -304,7 +311,7 @@ export class Renderer {
     this.drawVignette(ctx);
     this.drawAnnouncements(ctx);
     if (state.parrotArmedRemainSec !== null) this.drawParrotCountdown(ctx, state.parrotArmedRemainSec);
-    if (state.stampT !== null) this.drawArrestStamp(ctx, state.stampT);
+    if (state.stampT !== null) this.drawArrestStamp(ctx, state.stampT, state.stampKind);
   }
 
   private buildStaticLayer(): HTMLCanvasElement {
@@ -722,10 +729,10 @@ export class Renderer {
       this.roundRect(ctx, g.x - 73, g.y + 61, 146 * progress, 8, 4, '#ff666d');
       this.labelOn(
         ctx,
-        `${cfg.lift.players}명 모여 고함 유지 · ${g.inLiftZoneCount}/${cfg.lift.players}`,
+        `${g.requiredPlayers}명 모여 고함 유지 · ${g.inLiftZoneCount}/${g.requiredPlayers}`,
         g.x,
         g.y + 91,
-        g.inLiftZoneCount >= cfg.lift.players ? '#ff8b8f' : '#f6d789',
+        g.inLiftZoneCount >= g.requiredPlayers ? '#ff8b8f' : '#f6d789',
         13,
         800,
       );
@@ -745,7 +752,7 @@ export class Renderer {
           r1: noiseRange(p.v, cfg),
           age: 0,
           life: 0.95,
-          color: BAND_COLOR[p.band],
+          color: p.role === 'seeker' ? '#ff4759' : BAND_COLOR[p.band],
           discrete: false,
         });
         this.ringTimers.set(p.id, 0.3);
@@ -916,9 +923,17 @@ export class Renderer {
     state: RenderState,
     self: PlayerView | undefined,
   ): void {
-    if (!self || !state.librarian || state.librarian.mode !== 'INVESTIGATE') return;
-    const distance = Math.hypot(self.x - state.librarian.x, self.y - state.librarian.y);
-    const danger = Math.max(0, 1 - distance / 520);
+    if (!self) return;
+    const threat = state.mode === 'shift'
+      ? self.role === 'runner'
+        ? state.players.find((player) => player.role === 'seeker') ?? null
+        : null
+      : state.librarian?.mode === 'INVESTIGATE'
+        ? state.librarian
+        : null;
+    if (!threat) return;
+    const distance = Math.hypot(self.x - threat.x, self.y - threat.y);
+    const danger = Math.max(0, 1 - distance / (state.mode === 'shift' ? 430 : 520));
     if (danger <= 0) return;
     const pulse = this.motion.reducedMotion ? 1 : 0.72 + Math.sin(this.timeSec * 8) * 0.28;
     ctx.save();
@@ -960,7 +975,8 @@ export class Renderer {
   private drawPlayer(ctx: CanvasRenderingContext2D, p: PlayerView, radius: number): void {
     const speed = Math.hypot(p.vx, p.vy);
     const angle = speed > 8 ? Math.atan2(p.vy, p.vx) + Math.PI / 2 : 0;
-    const bodyColor = p.bot ? '#7e95aa' : PLAYER_COLORS[this.hash(p.id) % PLAYER_COLORS.length];
+    const seeker = p.role === 'seeker';
+    const bodyColor = seeker ? '#b92e48' : p.bot ? '#7e95aa' : PLAYER_COLORS[this.hash(p.id) % PLAYER_COLORS.length];
     ctx.save();
     ctx.translate(p.x, p.y);
 
@@ -970,7 +986,7 @@ export class Renderer {
     ctx.fill();
 
     if (p.self) {
-      ctx.strokeStyle = 'rgba(255,255,255,0.9)';
+      ctx.strokeStyle = seeker ? '#ff95a0' : 'rgba(255,255,255,0.9)';
       ctx.lineWidth = 2;
       ctx.setLineDash([5, 5]);
       ctx.beginPath();
@@ -979,25 +995,71 @@ export class Renderer {
       ctx.setLineDash([]);
     }
 
+    if (p.tagImmuneRemainSec > 0) {
+      const immunityPulse = this.motion.reducedMotion ? 1 : 0.82 + Math.sin(this.timeSec * 7) * 0.18;
+      ctx.globalAlpha = immunityPulse;
+      ctx.strokeStyle = '#70dfb2';
+      ctx.lineWidth = 3;
+      ctx.setLineDash([3, 5]);
+      ctx.beginPath();
+      ctx.arc(0, 0, radius + 13, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.globalAlpha = 1;
+    }
+
     ctx.rotate(angle);
     const stride = this.motion.reducedMotion
       ? 0
       : Math.sin(this.timeSec * (9 + Math.min(8, speed * 0.025)) + this.hash(p.id)) * Math.min(1, speed / 220);
     const voiceSquash = this.motion.reducedMotion ? 0 : p.v * Math.sin(this.timeSec * 7 + this.hash(p.id)) * 0.018;
     ctx.scale(1 + stride * 0.055 + voiceSquash, 1 - stride * 0.045 - voiceSquash);
-    ctx.shadowColor = BAND_COLOR[p.band];
+    ctx.shadowColor = seeker ? '#ff4057' : BAND_COLOR[p.band];
     ctx.shadowBlur = p.band === 'silence' ? 0 : 10 + p.v * 12;
     const bodyGrad = ctx.createLinearGradient(-radius, -radius, radius, radius);
-    bodyGrad.addColorStop(0, this.mix(bodyColor, '#ffffff', 0.3));
-    bodyGrad.addColorStop(1, this.mix(bodyColor, '#071014', 0.22));
+    bodyGrad.addColorStop(0, this.mix(bodyColor, '#ffffff', seeker ? 0.18 : 0.3));
+    bodyGrad.addColorStop(1, this.mix(bodyColor, '#071014', seeker ? 0.48 : 0.22));
     ctx.fillStyle = bodyGrad;
-    this.capsulePath(ctx, radius);
-    ctx.fill();
-    ctx.shadowColor = 'transparent';
-    ctx.strokeStyle = BAND_COLOR[p.band];
-    ctx.lineWidth = p.band === 'shout' ? 4 : 3;
-    ctx.stroke();
-    this.drawGooglyEyes(ctx, p, radius, speed);
+    if (seeker) {
+      // The player-controlled librarian keeps the same collision size, but reads instantly as
+      // the red "return-duty" silhouette even in a busy streamer capture.
+      ctx.beginPath();
+      ctx.moveTo(0, -radius * 1.22);
+      ctx.bezierCurveTo(radius * 0.92, -radius, radius * 1.12, radius * 0.7, radius * 1.3, radius * 1.22);
+      ctx.quadraticCurveTo(0, radius * 1.62, -radius * 1.3, radius * 1.22);
+      ctx.bezierCurveTo(-radius * 1.12, radius * 0.7, -radius * 0.92, -radius, 0, -radius * 1.22);
+      ctx.closePath();
+      ctx.fill();
+      ctx.shadowColor = 'transparent';
+      ctx.strokeStyle = '#ff7482';
+      ctx.lineWidth = p.band === 'shout' ? 4 : 3;
+      ctx.stroke();
+      ctx.fillStyle = '#f0c3aa';
+      ctx.beginPath();
+      ctx.arc(0, -radius * 0.72, radius * 0.56, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#341923';
+      ctx.lineWidth = 1.8;
+      for (const ex of [-radius * 0.22, radius * 0.22]) {
+        ctx.beginPath();
+        ctx.arc(ex, -radius * 0.76, radius * 0.17, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      ctx.beginPath();
+      ctx.moveTo(-radius * 0.05, -radius * 0.76);
+      ctx.lineTo(radius * 0.05, -radius * 0.76);
+      ctx.stroke();
+      this.roundRect(ctx, -radius * 0.55, radius * 0.08, radius * 1.1, radius * 0.52, 3, '#f2dfc0', '#6d2434', 1.5);
+      this.labelOn(ctx, '당번', 0, radius * 0.44, '#a8223b', Math.max(8, radius * 0.48), 1000);
+    } else {
+      this.capsulePath(ctx, radius);
+      ctx.fill();
+      ctx.shadowColor = 'transparent';
+      ctx.strokeStyle = BAND_COLOR[p.band];
+      ctx.lineWidth = p.band === 'shout' ? 4 : 3;
+      ctx.stroke();
+      this.drawGooglyEyes(ctx, p, radius, speed);
+    }
 
     if (p.carrying === 'book') {
       ctx.fillStyle = '#d9545d';
@@ -1011,7 +1073,15 @@ export class Renderer {
     ctx.restore();
 
     const suffix = p.bot ? ' · BOT' : p.self ? ' · 나' : '';
-    this.tag(ctx, `${p.name}${suffix}`, p.x, p.y - radius - 17, p.self ? '#eefaff' : '#c2d0d4', p.self ? '#22566b' : '#19262b');
+    const roleSuffix = seeker ? ' · 반납 당번' : p.tagImmuneRemainSec > 0 ? ` · 면역 ${Math.ceil(p.tagImmuneRemainSec)}초` : '';
+    this.tag(
+      ctx,
+      `${p.name}${suffix}${roleSuffix}`,
+      p.x,
+      p.y - radius - (seeker ? 27 : 17),
+      seeker ? '#ffd9dd' : p.tagImmuneRemainSec > 0 ? '#a5f1d1' : p.self ? '#eefaff' : '#c2d0d4',
+      seeker ? '#7f1d31' : p.tagImmuneRemainSec > 0 ? '#17483d' : p.self ? '#22566b' : '#19262b',
+    );
   }
 
   private drawGooglyEyes(ctx: CanvasRenderingContext2D, p: PlayerView, radius: number, speed: number): void {
@@ -1124,6 +1194,7 @@ export class Renderer {
   }
 
   private drawObjectivePointers(ctx: CanvasRenderingContext2D, state: RenderState, camX: number, camY: number): void {
+    if (state.mode === 'shift' && state.players.some((player) => player.self && player.role === 'seeker')) return;
     const targets: Array<{ x: number; y: number; label: string; color: string }> = [];
     if (state.globe && !state.globe.banked) targets.push({ x: state.globe.x, y: state.globe.y, label: '지구본', color: '#ffd86a' });
     targets.push({
@@ -1192,7 +1263,7 @@ export class Renderer {
     ctx.restore();
   }
 
-  private drawArrestStamp(ctx: CanvasRenderingContext2D, t: number): void {
+  private drawArrestStamp(ctx: CanvasRenderingContext2D, t: number, kind: 'arrest' | 'seeker'): void {
     const slam = this.motion.reducedMotion ? 1 : Math.min(1, t * 5);
     const scale = 2.6 - 1.75 * (1 - Math.pow(1 - slam, 3));
     const alpha = t < 0.85 ? 1 : Math.max(0, 1 - (t - 0.85) / 0.15);
@@ -1215,10 +1286,10 @@ export class Renderer {
     ctx.fillStyle = '#e33a47';
     ctx.font = '1000 74px system-ui, sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText('반 납', 0, 23);
+    ctx.fillText(kind === 'seeker' ? '당 번' : '반 납', 0, 23);
     ctx.font = '900 14px system-ui, sans-serif';
     ctx.letterSpacing = '4px';
-    ctx.fillText('RETURNED TO ENTRANCE', 0, 52);
+    ctx.fillText(kind === 'seeker' ? 'LIBRARIAN ON DUTY' : 'RETURNED TO ENTRANCE', 0, 52);
     ctx.restore();
   }
 

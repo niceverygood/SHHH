@@ -1,6 +1,6 @@
 // Unit tests: lift condition, hold timer, drop rule.
 import { describe, it, expect } from 'vitest';
-import { liftersInZone, stepLiftCharge, stepCarryDrop, carryCentroid } from './lift';
+import { liftersInZone, stepLiftCharge, stepCarryDrop, carryCentroid, liftPlayersForMode } from './lift';
 import { defaultConfig as cfg } from '../config';
 
 const globe = { x: 280, y: 230 };
@@ -45,6 +45,15 @@ describe('stepLiftCharge', () => {
     r = stepLiftCharge(r.charge, 1, 0.2, cfg);
     expect(r.charge).toBeLessThan(0.4);
     expect(r.lifted).toBe(false);
+  });
+});
+
+describe('liftPlayersForMode', () => {
+  it('keeps a two-player shift objective achievable while preserving larger crews', () => {
+    expect(liftPlayersForMode(2, 'coop', 1)).toBe(2);
+    expect(liftPlayersForMode(2, 'shift', 2)).toBe(1);
+    expect(liftPlayersForMode(2, 'shift', 4)).toBe(2);
+    expect(liftPlayersForMode(3, 'shift', 4)).toBe(3);
   });
 });
 

@@ -2,6 +2,9 @@
 // plus minimal server-authoritative game state (librarian, loot, timer, score). No audio, ever.
 import type { GameConfig } from './config';
 
+export type GameMode = 'coop' | 'shift';
+export type PlayerRole = 'runner' | 'seeker';
+
 export interface PlayerInfo {
   id: string;
   name: string;
@@ -16,6 +19,7 @@ export type ClientMsg =
   | { t: 'reconnect'; code: string; token: string }
   | { t: 'addBot' }
   | { t: 'botsShout'; on: boolean }
+  | { t: 'setMode'; mode: GameMode }
   | { t: 'start' }
   | { t: 'state'; x: number; y: number; vx: number; vy: number; v: number }
   | { t: 'noise'; x: number; y: number; loudness: number; kind: NoiseKind }
@@ -32,6 +36,8 @@ export interface PlayerSnap {
   v: number;
   carrying: 'book' | 'globe' | null;
   arrested: boolean; // mid arrest-sequence
+  role: PlayerRole;
+  tagImmuneUntil: number; // server clock ms; former seeker cannot be tagged before this
 }
 
 export interface BookSnap {
@@ -48,6 +54,7 @@ export interface GlobeSnap {
   state: 'idle' | 'held' | 'banked';
   holdProgress: number; // 0..1 toward liftSec
   inZone: number; // players currently in lift radius
+  requiredPlayers: number; // authoritative requirement (2p shift adapts because one seat is seeker)
   carriers: string[];
 }
 
@@ -62,6 +69,9 @@ export interface Snapshot {
   remainSec: number;
   score: number;
   phase: 'lobby' | 'running' | 'ended';
+  mode: GameMode;
+  seekerId: string | null;
+  transferFreezeUntil: number; // server clock ms; everyone freezes briefly when the role passes
 }
 
 export interface EndSummary {
@@ -71,10 +81,15 @@ export interface EndSummary {
   spikeTimesSec: number[];
   spikesPer10Min: number;
   durationSec: number;
-  reason: 'timer' | 'globe-banked';
+  reason: 'timer' | 'globe-banked' | 'insufficient-players';
   // downsampled group-max V series for the end-screen sparkline
   vSeries: number[];
   vSeriesHz: number;
+  mode: GameMode;
+  tags: number;
+  tagCounts: Record<string, number>;
+  seekerTimesSec: Record<string, number>;
+  playerNames: Record<string, string>;
 }
 
 export type ServerMsg =
@@ -89,13 +104,15 @@ export type ServerMsg =
       // microphone audio is never part of the protocol.
       reconnectToken: string;
       resumed: boolean;
+      mode: GameMode;
     }
-  | { t: 'lobby'; players: PlayerInfo[]; hostId: string }
+  | { t: 'lobby'; players: PlayerInfo[]; hostId: string; mode: GameMode }
   | { t: 'started'; at: number }
   | Snapshot
   | { t: 'noise'; x: number; y: number; loudness: number; kind: NoiseKind; by: string }
   | { t: 'domino'; rowId: string; index: number; dir: number; by: string }
   | { t: 'arrest'; playerId: string; x: number; y: number }
+  | { t: 'tag'; fromId: string; toId: string; x: number; y: number; at: number; freezeUntil: number }
   | { t: 'config'; config: GameConfig }
   | { t: 'ended'; summary: EndSummary }
   | { t: 'error'; msg: string };

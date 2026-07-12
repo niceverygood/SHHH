@@ -4,7 +4,7 @@ import type { RawData, WebSocket } from 'ws';
 import { customAlphabet } from 'nanoid';
 import { cloneConfig, defaultConfig, type GameConfig } from '../../shared/config';
 import { isGameConfigWithinBounds } from '../../shared/config-validation';
-import type { ClientMsg, ServerMsg, PlayerInfo, Snapshot, PlayerSnap, NoiseKind } from '../../shared/protocol';
+import type { ClientMsg, ServerMsg, PlayerInfo, Snapshot, PlayerSnap, NoiseKind, GameMode } from '../../shared/protocol';
 import {
   entrance,
   patrolWaypoints,
@@ -17,7 +17,7 @@ import {
   MAP_H,
 } from '../../shared/map';
 import { createLibrarian, librarianStep, type LibrarianState, type HeardSound } from '../../shared/logic/librarian';
-import { liftersInZone, stepLiftCharge, stepCarryDrop, carryCentroid } from '../../shared/logic/lift';
+import { liftersInZone, stepLiftCharge, stepCarryDrop, carryCentroid, liftPlayersForMode } from '../../shared/logic/lift';
 import { propulsionSpeed } from '../../shared/logic/propulsion';
 import { SpikeDetector, spikeMinPlayers } from '../../shared/logic/spike';
 import { SessionLog } from './telemetry';
@@ -67,6 +67,7 @@ interface BotBrain {
 export class Room {
   code = genCode();
   config: GameConfig = cloneConfig(defaultConfig);
+  mode: GameMode = 'coop';
   players = new Map<string, PlayerConn>();
   hostId: string | null = null;
   phase: 'lobby' | 'running' | 'ended' = 'lobby';
@@ -81,6 +82,15 @@ export class Room {
     belowTalk: new Map<string, number>(),
   };
   score = 0;
+  seekerId: string | null = null;
+  transferFreezeUntil = 0;
+  tags = 0;
+  tagCounts = new Map<string, number>();
+  seekerTimesMs = new Map<string, number>();
+  private seekerSinceMs = 0;
+  private seekerDisconnectedAt = 0;
+  private seekerCursor = 0;
+  private runPlayerNames = new Map<string, string>();
   lastSummary: EndSummary | null = null;
   private spikes = new SpikeDetector();
   private log: SessionLog | null = null;
@@ -126,9 +136,11 @@ export class Room {
   }
 
   removePlayer(id: string): void {
+    const nowMs = Date.now();
     const leaving = this.players.get(id);
     if (leaving?.reconnectTimer) clearTimeout(leaving.reconnectTimer);
-    if (leaving?.carrying) this.dropCarried(leaving, Date.now());
+    if (leaving?.carrying) this.dropCarried(leaving, nowMs);
+    const wasSeeker = this.mode === 'shift' && this.seekerId === id;
     this.players.delete(id);
     if (this.hostId === id) {
       const nextHuman = [...this.players.values()].find((p) => !p.bot);
@@ -139,6 +151,20 @@ export class Room {
       this.stop();
       this.onEmpty(this);
       return;
+    }
+    // Disconnected records still own their bounded reconnect reservation. Only end once a slot is
+    // actually removed, so a second player who is also reconnecting keeps the full grace window.
+    if (this.mode === 'shift' && this.phase === 'running' && this.players.size < 2) {
+      if (wasSeeker) {
+        this.commitSeekerTime(id, nowMs);
+        this.seekerId = null;
+        this.seekerSinceMs = 0;
+        this.seekerDisconnectedAt = 0;
+        this.transferFreezeUntil = 0;
+      }
+      this.endRun('insufficient-players', nowMs);
+    } else if (wasSeeker) {
+      this.transferDisconnectedSeeker(leaving ?? null, nowMs);
     }
     this.broadcastLobby();
   }
@@ -152,6 +178,9 @@ export class Room {
     p.v = 0; // a disconnected microphone must never remain an infinite noise source
     p.vx = 0;
     p.vy = 0;
+    if (this.mode === 'shift' && this.phase === 'running' && this.seekerId === id) {
+      this.seekerDisconnectedAt = Date.now();
+    }
     p.reconnectUntil = Date.now() + RECONNECT_GRACE_MS;
     if (p.reconnectTimer) clearTimeout(p.reconnectTimer);
     p.reconnectTimer = setTimeout(() => {
@@ -180,6 +209,7 @@ export class Room {
     p.reconnectUntil = 0;
     p.reconnectToken = genReconnectToken();
     p.ws = ws;
+    if (p.id === this.seekerId) this.seekerDisconnectedAt = 0;
     if (replaced && replaced !== ws) replaced.terminate();
     return p;
   }
@@ -187,10 +217,17 @@ export class Room {
   handleMsg(p: PlayerConn, msg: ClientMsg): void {
     switch (msg.t) {
       case 'state':
-        p.x = msg.x;
-        p.y = msg.y;
-        p.vx = msg.vx;
-        p.vy = msg.vy;
+        // During a role-transfer beat the server position wins. This prevents an in-flight
+        // client-authoritative packet from undoing the former seeker's entrance teleport.
+        if (!(this.mode === 'shift' && this.phase === 'running' && Date.now() < this.transferFreezeUntil)) {
+          p.x = msg.x;
+          p.y = msg.y;
+          p.vx = msg.vx;
+          p.vy = msg.vy;
+        } else {
+          p.vx = 0;
+          p.vy = 0;
+        }
         p.v = Math.min(1, Math.max(0, msg.v));
         break;
       case 'noise':
@@ -203,7 +240,22 @@ export class Room {
         }
         break;
       case 'start':
-        if (p.id === this.hostId && this.phase !== 'running') this.startRun();
+        if (p.id === this.hostId && this.phase !== 'running') {
+          const activePlayers = [...this.players.values()].filter((candidate) => candidate.bot || candidate.ws !== null);
+          if (this.mode === 'shift' && activePlayers.length < 2) {
+            if (p.ws) send(p.ws, { t: 'error', msg: '사서 교대 근무는 최소 2명이 필요합니다.' });
+          } else {
+            this.startRun();
+          }
+        }
+        break;
+      case 'setMode':
+        // Mode selection is a host-owned lobby/result-screen decision. A running match is never
+        // rewritten underneath clients, while the result screen may tee up a different next run.
+        if (p.id === this.hostId && this.phase !== 'running') {
+          this.mode = msg.mode;
+          this.broadcastLobby();
+        }
         break;
       case 'config':
         if (p.id === this.hostId) {
@@ -219,8 +271,10 @@ export class Room {
         if (p.id === this.hostId) this.botsShouting = msg.on;
         break;
       case 'respawned':
-        p.arrested = false;
-        p.graceUntil = Date.now() + this.config.arrest.graceSec * 1000; // post-respawn immunity
+        if (p.arrested) {
+          p.arrested = false;
+          p.graceUntil = Date.now() + this.config.arrest.graceSec * 1000; // post-respawn immunity
+        }
         break;
     }
   }
@@ -245,13 +299,21 @@ export class Room {
   startRun(): void {
     this.phase = 'running';
     this.startedAt = Date.now();
-    this.lib = createLibrarian(patrolWaypoints);
+    this.lib = this.mode === 'coop' ? createLibrarian(patrolWaypoints) : null;
     this.recentSounds = [];
     this.books = bookSpawns.map((b, i) => ({ id: i, x: b.x, y: b.y, state: 'floor', holder: null }));
     this.globe = { x: globeSpawn.x, y: globeSpawn.y, state: 'idle', charge: 0, carriers: [], belowTalk: new Map() };
     this.score = 0;
     this.lastSummary = null;
     this.arrests = 0;
+    this.tags = 0;
+    this.tagCounts = new Map([...this.players.keys()].map((id) => [id, 0]));
+    this.seekerTimesMs = new Map([...this.players.keys()].map((id) => [id, 0]));
+    this.runPlayerNames = new Map([...this.players.values()].map((p) => [p.id, p.name]));
+    this.seekerId = null;
+    this.seekerSinceMs = 0;
+    this.seekerDisconnectedAt = 0;
+    this.transferFreezeUntil = 0;
     this.spikes = new SpikeDetector();
     this.vSeries = [];
     this.log?.close();
@@ -262,6 +324,7 @@ export class Room {
       startedAt: this.startedAt,
       players: this.infos,
       config: this.config,
+      mode: this.mode,
     });
     for (const p of this.players.values()) {
       p.arrested = false;
@@ -274,6 +337,16 @@ export class Room {
       p.vx = 0;
       p.vy = 0;
       p.v = 0;
+    }
+    if (this.mode === 'shift') {
+      this.seekerId = this.selectInitialSeeker();
+      this.seekerSinceMs = this.startedAt;
+      // Every runner starts protected long enough to leave the shared entrance spawn. Without
+      // this short opening grace the first server tick would tag someone before anyone can move.
+      for (const p of this.players.values()) {
+        if (p.id !== this.seekerId) p.graceUntil = this.startedAt + this.config.shift.formerGraceSec * 1000;
+      }
+      this.transferFreezeUntil = this.startedAt + this.config.shift.transferFreezeSec * 1000;
     }
     this.broadcast({ t: 'started', at: this.startedAt });
     if (!this.tickTimer) {
@@ -301,7 +374,9 @@ export class Room {
     const memMs = this.config.librarian.soundMemorySec * 1000;
     this.recentSounds = this.recentSounds.filter((s) => nowMs - s.at <= memMs);
 
-    if (this.lib) {
+    if (this.mode === 'shift') {
+      this.updateShift(nowMs);
+    } else if (this.lib) {
       this.lib = librarianStep(this.lib, this.recentSounds, dtSec, this.config, patrolWaypoints);
       // arrest on contact (server authority)
       for (const p of this.players.values()) {
@@ -325,13 +400,154 @@ export class Room {
     }
   }
 
+  private selectInitialSeeker(): string | null {
+    const humans = [...this.players.values()].filter((p) => !p.bot && p.ws !== null);
+    const pool = humans.length > 0 ? humans : [...this.players.values()].filter((p) => p.bot);
+    if (pool.length === 0) return null;
+    const selected = pool[this.seekerCursor % pool.length];
+    this.seekerCursor = (this.seekerCursor + 1) % Math.max(1, pool.length);
+    return selected.id;
+  }
+
+  private activeRunners(excludeId?: string): PlayerConn[] {
+    const eligible = [...this.players.values()].filter(
+      (p) => p.id !== excludeId && !p.arrested && (p.bot || p.ws !== null),
+    );
+    // A human should inherit the starring role before a harness bot. Map insertion order keeps
+    // the choice deterministic for integration tests and repeatable live sessions.
+    return [
+      ...eligible.filter((p) => !p.bot),
+      ...eligible.filter((p) => p.bot),
+    ];
+  }
+
+  private updateShift(nowMs: number): void {
+    if (!this.seekerId) {
+      const replacement = this.activeRunners()[0];
+      if (replacement) {
+        this.seekerId = replacement.id;
+        this.seekerSinceMs = nowMs;
+      }
+      return;
+    }
+
+    const seeker = this.players.get(this.seekerId);
+    if (!seeker) {
+      this.transferDisconnectedSeeker(null, nowMs);
+      return;
+    }
+    if (!seeker.bot && seeker.ws === null) {
+      if (this.seekerDisconnectedAt === 0) this.seekerDisconnectedAt = nowMs;
+      if (nowMs - this.seekerDisconnectedAt >= this.config.shift.disconnectTransferSec * 1000) {
+        this.transferDisconnectedSeeker(seeker, nowMs);
+      }
+      return;
+    }
+    this.seekerDisconnectedAt = 0;
+    if (nowMs < this.transferFreezeUntil) return;
+
+    for (const runner of this.activeRunners(seeker.id)) {
+      if (nowMs < runner.graceUntil) continue;
+      if (Math.hypot(runner.x - seeker.x, runner.y - seeker.y) <= this.config.shift.tagRadius) {
+        this.passSeekerRole(seeker, runner, nowMs);
+        return;
+      }
+    }
+  }
+
+  private passSeekerRole(former: PlayerConn, next: PlayerConn, nowMs: number): void {
+    const tagX = next.x;
+    const tagY = next.y;
+    if (next.carrying) this.dropCarried(next, nowMs);
+
+    this.commitSeekerTime(former.id, nowMs);
+    this.tags++;
+    this.tagCounts.set(former.id, (this.tagCounts.get(former.id) ?? 0) + 1);
+
+    former.x = entrance.x;
+    former.y = entrance.y;
+    former.vx = 0;
+    former.vy = 0;
+    former.graceUntil = nowMs + this.config.shift.formerGraceSec * 1000;
+    next.vx = 0;
+    next.vy = 0;
+    next.graceUntil = 0;
+    this.seekerId = next.id;
+    this.seekerSinceMs = nowMs;
+    this.transferFreezeUntil = nowMs + this.config.shift.transferFreezeSec * 1000;
+
+    this.log?.write({ type: 'tag', t: this.tSec(), fromId: former.id, toId: next.id, x: tagX, y: tagY });
+    this.broadcast({
+      t: 'tag',
+      fromId: former.id,
+      toId: next.id,
+      x: tagX,
+      y: tagY,
+      at: nowMs,
+      freezeUntil: this.transferFreezeUntil,
+    });
+  }
+
+  private transferDisconnectedSeeker(former: PlayerConn | null, nowMs: number): void {
+    const formerId = former?.id ?? this.seekerId;
+    if (formerId) this.commitSeekerTime(formerId, nowMs);
+    const replacement = this.activeRunners(formerId ?? undefined)[0] ?? null;
+    this.seekerDisconnectedAt = 0;
+    if (!replacement) {
+      this.seekerId = null;
+      this.seekerSinceMs = 0;
+      this.transferFreezeUntil = 0;
+      return;
+    }
+    if (replacement.carrying) this.dropCarried(replacement, nowMs);
+    if (former) {
+      former.x = entrance.x;
+      former.y = entrance.y;
+      former.vx = 0;
+      former.vy = 0;
+      former.graceUntil = nowMs + this.config.shift.formerGraceSec * 1000;
+    }
+    this.seekerId = replacement.id;
+    this.seekerSinceMs = nowMs;
+    this.transferFreezeUntil = nowMs + this.config.shift.transferFreezeSec * 1000;
+    this.log?.write({
+      type: 'tag',
+      reason: 'disconnect',
+      t: this.tSec(),
+      fromId: formerId ?? 'server',
+      toId: replacement.id,
+      x: replacement.x,
+      y: replacement.y,
+    });
+    this.broadcast({
+      t: 'tag',
+      fromId: formerId ?? 'server',
+      toId: replacement.id,
+      x: replacement.x,
+      y: replacement.y,
+      at: nowMs,
+      freezeUntil: this.transferFreezeUntil,
+    });
+  }
+
+  private commitSeekerTime(playerId: string, nowMs: number): void {
+    if (this.seekerSinceMs <= 0) return;
+    const elapsed = Math.max(0, nowMs - this.seekerSinceMs);
+    this.seekerTimesMs.set(playerId, (this.seekerTimesMs.get(playerId) ?? 0) + elapsed);
+  }
+
   private updateBots(dtSec: number): void {
     for (const p of this.players.values()) {
       const b = p.brain;
       if (!b || p.arrested) continue;
+      const isSeeker = this.mode === 'shift' && p.id === this.seekerId;
       // volume pattern state machine (or forced full shout for lift testing)
       b.remain -= dtSec;
-      if (this.botsShouting) {
+      if (isSeeker) {
+        // A bot seeker continuously calls out and pursues the closest runner. It remains a
+        // microphone-volume-driven actor rather than receiving a separate movement system.
+        p.v = 0.85;
+      } else if (this.botsShouting) {
         p.v = 0.9;
       } else {
         if (b.remain <= 0) {
@@ -342,8 +558,22 @@ export class Room {
         }
         p.v = b.mode === 'quiet' ? 0.05 : b.mode === 'talk' ? 0.5 : 0.85;
       }
-      // steering: shout-mode bots converge on the globe (usable as lift crew), else wander
-      if (this.botsShouting) {
+      if (Date.now() < this.transferFreezeUntil) {
+        p.vx = 0;
+        p.vy = 0;
+        continue;
+      }
+      // The seeker tracks the nearest active runner. Harness bots otherwise converge on the
+      // globe when forced to shout, or keep their existing random wandering behavior.
+      if (isSeeker) {
+        const nearest = this.activeRunners(p.id).sort(
+          (a, z) => Math.hypot(a.x - p.x, a.y - p.y) - Math.hypot(z.x - p.x, z.y - p.y),
+        )[0];
+        if (nearest) {
+          b.targetX = nearest.x;
+          b.targetY = nearest.y;
+        }
+      } else if (this.botsShouting) {
         const dest = this.globe.state === 'held' && p.carrying === 'globe'
           ? { x: exitZone.x + exitZone.w / 2, y: exitZone.y + exitZone.h / 2 }
           : { x: this.globe.x, y: this.globe.y };
@@ -354,6 +584,7 @@ export class Room {
         b.targetY = 150 + Math.random() * 1300;
       }
       let speed = propulsionSpeed(p.v, this.config.move);
+      if (isSeeker) speed *= this.config.shift.seekerSpeedFactor;
       if (p.carrying === 'globe') speed *= this.config.lift.carrySpeedFactor;
       const dx = b.targetX - p.x;
       const dy = b.targetY - p.y;
@@ -376,7 +607,7 @@ export class Room {
 
     // light books: walk-over pickup (one per player), auto-bank in the exit zone
     for (const p of this.players.values()) {
-      if (p.arrested) continue;
+      if (p.arrested || (this.mode === 'shift' && p.id === this.seekerId)) continue;
       if (!p.carrying) {
         for (const b of this.books) {
           if (b.state !== 'floor') continue;
@@ -412,17 +643,19 @@ export class Room {
 
     // golden globe: co-op lift
     const g = this.globe;
+    const requiredLiftPlayers = liftPlayersForMode(this.config.lift.players, this.mode, this.players.size);
     if (g.state === 'idle') {
       const cands = [...this.players.values()].map((p) => ({
         id: p.id,
         x: p.x,
         y: p.y,
         v: p.v,
-        arrested: p.arrested,
+        // The player-controlled librarian cannot help the thieves lift their objective.
+        arrested: p.arrested || (this.mode === 'shift' && p.id === this.seekerId),
         carrying: p.carrying !== null,
       }));
       const lifters = liftersInZone(cands, g, this.config);
-      const r = stepLiftCharge(g.charge, lifters.length, dtSec, this.config);
+      const r = stepLiftCharge(g.charge, lifters.length, dtSec, this.config, requiredLiftPlayers);
       g.charge = r.charge;
       if (r.lifted) {
         g.state = 'held';
@@ -436,8 +669,8 @@ export class Room {
     } else if (g.state === 'held') {
       const carriers = g.carriers
         .map((id) => this.players.get(id))
-        .filter((p): p is PlayerConn => !!p);
-      if (carriers.length < this.config.lift.players) {
+        .filter((p): p is PlayerConn => !!p && !(this.mode === 'shift' && p.id === this.seekerId));
+      if (carriers.length < requiredLiftPlayers) {
         this.dropGlobe(carriers, nowMs);
         return;
       }
@@ -502,7 +735,7 @@ export class Room {
 
   endedAt = 0;
 
-  endRun(reason: 'timer' | 'globe-banked', nowMs: number): void {
+  endRun(reason: 'timer' | 'globe-banked' | 'insufficient-players', nowMs: number): void {
     if (this.phase !== 'running') return;
     this.phase = 'ended';
     this.endedAt = nowMs;
@@ -515,8 +748,15 @@ export class Room {
     this.broadcast({ t: 'ended', summary });
   }
 
-  protected makeSummary(reason: 'timer' | 'globe-banked', nowMs: number): EndSummary {
+  protected makeSummary(reason: 'timer' | 'globe-banked' | 'insufficient-players', nowMs: number): EndSummary {
     const durationSec = (nowMs - this.startedAt) / 1000;
+    const seekerTimesMs = new Map(this.seekerTimesMs);
+    if (this.mode === 'shift' && this.seekerId && this.seekerSinceMs > 0) {
+      seekerTimesMs.set(
+        this.seekerId,
+        (seekerTimesMs.get(this.seekerId) ?? 0) + Math.max(0, nowMs - this.seekerSinceMs),
+      );
+    }
     return {
       sessionId: this.code + '-' + this.startedAt,
       score: this.score,
@@ -527,6 +767,13 @@ export class Room {
       reason,
       vSeries: this.vSeries,
       vSeriesHz: 2,
+      mode: this.mode,
+      tags: this.tags,
+      tagCounts: Object.fromEntries(this.tagCounts),
+      seekerTimesSec: Object.fromEntries(
+        [...seekerTimesMs].map(([id, ms]) => [id, Math.round((ms / 1000) * 10) / 10]),
+      ),
+      playerNames: Object.fromEntries(this.runPlayerNames),
     };
   }
 
@@ -585,6 +832,8 @@ export class Room {
       v: p.v,
       carrying: p.carrying,
       arrested: p.arrested,
+      role: this.mode === 'shift' && p.id === this.seekerId ? 'seeker' : 'runner',
+      tagImmuneUntil: this.mode === 'shift' ? p.graceUntil : 0,
     }));
     return {
       t: 'snap',
@@ -605,18 +854,22 @@ export class Room {
                 x: p.x,
                 y: p.y,
                 v: p.v,
-                arrested: p.arrested,
+                arrested: p.arrested || (this.mode === 'shift' && p.id === this.seekerId),
                 carrying: p.carrying !== null,
               })),
               this.globe,
               this.config,
             ).length
           : 0,
+        requiredPlayers: liftPlayersForMode(this.config.lift.players, this.mode, this.players.size),
         carriers: this.globe.carriers,
       } satisfies GlobeSnap,
       remainSec: Math.max(0, this.config.run.timerSec - (nowMs - this.startedAt) / 1000),
       score: this.score,
       phase: this.phase,
+      mode: this.mode,
+      seekerId: this.mode === 'shift' ? this.seekerId : null,
+      transferFreezeUntil: this.mode === 'shift' ? this.transferFreezeUntil : 0,
     };
   }
 
@@ -628,7 +881,7 @@ export class Room {
   }
 
   broadcastLobby(): void {
-    this.broadcast({ t: 'lobby', players: this.infos, hostId: this.hostId ?? '' });
+    this.broadcast({ t: 'lobby', players: this.infos, hostId: this.hostId ?? '', mode: this.mode });
   }
 
   stop(): void {
@@ -765,6 +1018,8 @@ function normalizeClientMsg(raw: string): ClientMsg | null {
       return { t: 'addBot' };
     case 'botsShout':
       return typeof value.on === 'boolean' ? { t: 'botsShout', on: value.on } : null;
+    case 'setMode':
+      return value.mode === 'coop' || value.mode === 'shift' ? { t: 'setMode', mode: value.mode } : null;
     case 'start':
       return { t: 'start' };
     case 'state': {
@@ -876,5 +1131,6 @@ function sendJoined(ws: WebSocket, room: Room, player: PlayerConn, resumed: bool
     config: room.config,
     reconnectToken: player.reconnectToken,
     resumed,
+    mode: room.mode,
   });
 }

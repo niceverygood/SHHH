@@ -43,6 +43,13 @@ export interface GameConfig {
     graceSec: number; // arrest immunity after respawn
     sequenceSec: number; // freeze+stamp+throw duration before respawn (client-driven)
   };
+  shift: {
+    tagRadius: number; // center-to-center contact distance that passes the seeker role
+    transferFreezeSec: number; // global comedy beat after a successful tag
+    formerGraceSec: number; // former seeker cannot be tagged back immediately
+    seekerSpeedFactor: number; // voice propulsion multiplier for the seeker
+    disconnectTransferSec: number; // disconnected seeker is replaced after this delay
+  };
   lift: {
     players: number; // min simultaneous shouters
     radius: number; // px around the globe
@@ -102,6 +109,13 @@ export const defaultConfig: GameConfig = {
     soundMemorySec: 2,
   },
   arrest: { graceSec: 5, sequenceSec: 2 },
+  shift: {
+    tagRadius: 46,
+    transferFreezeSec: 0.65,
+    formerGraceSec: 5,
+    seekerSpeedFactor: 1.15,
+    disconnectTransferSec: 3,
+  },
   lift: {
     players: 2, // raise to 3 for 4p tests
     radius: 140,

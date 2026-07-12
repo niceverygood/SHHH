@@ -45,6 +45,11 @@ export class GameScene {
   private prevScore = 0;
   private prevCarrying: 'book' | 'globe' | null = null;
   private prevGlobeState: 'idle' | 'held' | 'banked' | null = null;
+  private prevSeekerId: string | null = null;
+  private tagFreezeRemainSec = 0;
+  private tagStampAnim: { t: number; duration: number } | null = null;
+  private tagImmunityHints = new Map<string, number>();
+  private lastEndMode: 'coop' | 'shift' | null = null;
   private unsubscribeSettings: (() => void) | null = null;
   private runEnded = false;
   onFrameHooks: Array<(dtSec: number, nowMs: number) => void> = [];
@@ -115,6 +120,7 @@ export class GameScene {
       this.parrotRemain = null;
       this.parrot.reset();
       this.player.frozen = true;
+      this.lastEndMode = summary.mode;
       this.endScreen.onSurveySubmit = async (clipMoment, fun) => {
         const response = await fetch('/api/survey', {
           method: 'POST',
@@ -123,7 +129,29 @@ export class GameScene {
         });
         if (!response.ok) throw new Error(`Survey save failed: HTTP ${response.status}`);
       };
-      this.endScreen.show(this.root, summary, this.net.isHost, () => this.net.start());
+      this.endScreen.show(
+        this.root,
+        summary,
+        this.net.isHost,
+        () => this.net.start(),
+        (mode) => this.net.setMode(mode),
+        this.net.players.length,
+      );
+    };
+    this.net.handlers.onLobby = (players, _hostId, mode) => {
+      if (!this.runEnded) return;
+      this.lastEndMode = mode;
+      this.endScreen.setHost(this.net.isHost);
+      this.endScreen.setPlayerCount(players.length);
+      this.endScreen.setNextMode(mode);
+      this.endScreen.showStatus('');
+    };
+    this.net.handlers.onError = (message) => {
+      this.hud.showToast(message, 3600);
+      if (this.runEnded) {
+        this.endScreen.setNextMode(this.net.mode);
+        this.endScreen.showStatus(message);
+      }
     };
     this.net.handlers.onStarted = () => {
       // restart: fresh run
@@ -136,14 +164,25 @@ export class GameScene {
       this.prevScore = 0;
       this.prevCarrying = null;
       this.prevGlobeState = 'idle';
+      this.prevSeekerId = null;
+      this.tagFreezeRemainSec = 0;
+      this.tagStampAnim = null;
+      this.tagImmunityHints.clear();
+      this.lastEndMode = null;
       this.player.frozen = false;
       this.player.carrying = null;
       this.player.teleport(this.spawnPos().x, this.spawnPos().y);
       this.renderer.reset();
       this.dominoes.reset();
       this.parrot.reset();
-      this.hud.showToast('새 원정 시작 · 조용히 움직이세요', 2800);
-      this.renderer.announce('도서관 개장', '목소리가 곧 엔진입니다', '#75e0bd', 2.2);
+      const shift = this.net.mode === 'shift';
+      this.hud.showToast(shift ? '사서 교대 근무 시작 · 당번에게 잡히지 마세요' : '새 원정 시작 · 조용히 움직이세요', 2800);
+      this.renderer.announce(
+        shift ? '사서 교대 근무' : '도서관 개장',
+        shift ? '잡히면 그 즉시 내가 반납 당번!' : '목소리가 곧 엔진입니다',
+        shift ? '#ff7180' : '#75e0bd',
+        2.2,
+      );
     };
     this.net.handlers.onArrest = (playerId) => {
       if (this.runEnded || playerId !== this.net.selfId) return;
@@ -154,13 +193,53 @@ export class GameScene {
       this.renderer.burst(this.player.pos.x, this.player.pos.y, '#ff5966', 26, 190);
       this.onArrestSfx?.();
     };
-    this.renderer.announce('도서관 개장', '목소리가 곧 엔진입니다', '#75e0bd', 2.2);
+    this.net.handlers.onTag = (fromId, toId, x, y, at, freezeUntil) => {
+      if (this.runEnded) return;
+      const fromName = this.playerName(fromId);
+      const toName = this.playerName(toId);
+      this.prevSeekerId = toId;
+      this.tagImmunityHints.set(fromId, this.cfg.shift.formerGraceSec);
+      this.tagFreezeRemainSec = Math.max(this.tagFreezeRemainSec, Math.max(0, freezeUntil - at) / 1000);
+      this.player.frozen = true;
+      this.sfx.tagTransfer();
+      this.renderer.shake(16, Math.min(0.5, this.cfg.shift.transferFreezeSec));
+      this.renderer.burst(x, y, '#ff4c63', 30, 190);
+      this.renderer.announce(
+        `${toName} 님이 새 반납 당번!`,
+        `${fromName} → ${toName} · 역할 교대`,
+        '#ff7180',
+        2.15,
+      );
+      this.hud.showToast(`${fromName} 님이 ${toName} 님에게 반납 당번을 넘겼습니다`, 3200);
+      if (fromId === this.net.selfId) {
+        // The server moves the former seeker to the entrance at the same instant. Mirroring it
+        // locally prevents one client-authoritative frame from snapping the authoritative reset back.
+        this.player.carrying = null;
+        this.player.teleport(entrance.x, entrance.y);
+      }
+      if (toId === this.net.selfId) {
+        this.player.carrying = null;
+        const duration = Math.max(0.1, (freezeUntil - at) / 1000 || this.cfg.shift.transferFreezeSec);
+        this.tagStampAnim = { t: 0, duration };
+      }
+    };
+    this.renderer.announce(
+      this.net.mode === 'shift' ? '사서 교대 근무' : '도서관 개장',
+      this.net.mode === 'shift' ? '잡히면 그 즉시 내가 반납 당번!' : '목소리가 곧 엔진입니다',
+      this.net.mode === 'shift' ? '#ff7180' : '#75e0bd',
+      2.2,
+    );
   }
 
   private spawnPos() {
     // stagger spawns near the entrance so players don't overlap
     const idx = Math.max(0, this.net.players.findIndex((p) => p.id === this.net.selfId));
     return { x: entrance.x + (idx % 4) * 44, y: entrance.y };
+  }
+
+  private playerName(id: string | null): string {
+    if (!id) return '???';
+    return this.net.players.find((player) => player.id === id)?.name ?? (id === this.net.selfId ? '나' : '???');
   }
 
   start(): void {
@@ -179,13 +258,39 @@ export class GameScene {
   private update(dtMs: number, nowMs: number): void {
     const dtSec = dtMs / 1000;
     const v = this.runEnded ? 0 : this.mic.update(dtMs, this.cfg);
+    const interp = this.net.sample(this.cfg.net.interpBufferMs);
+    const snap = interp.snap;
+    const mode = this.net.mode;
+    const seekerId = this.net.seekerId;
+    const selfIsSeeker = mode === 'shift' && seekerId === this.net.selfId;
+
+    this.tagFreezeRemainSec = Math.max(0, this.tagFreezeRemainSec - dtSec);
+    for (const [id, remain] of this.tagImmunityHints) {
+      const next = remain - dtSec;
+      if (next <= 0) this.tagImmunityHints.delete(id);
+      else this.tagImmunityHints.set(id, next);
+    }
+    const authoritativeFreezeRemain = snap ? Math.max(0, (snap.transferFreezeUntil - snap.at) / 1000) : 0;
+    const transferFrozen = mode === 'shift' && Math.max(this.tagFreezeRemainSec, authoritativeFreezeRemain) > 0;
+    if (this.tagStampAnim) {
+      this.tagStampAnim.t += dtSec;
+      if (this.tagStampAnim.t >= this.tagStampAnim.duration) this.tagStampAnim = null;
+    }
+
+    if (!this.runEnded && !this.arrestAnim) this.player.frozen = transferFrozen;
 
     if (!this.runEnded) {
       if (this.arrestAnim) this.stepArrest(dtSec);
 
       let dashed = false;
       this.world.step(dtMs, () => {
-        dashed = this.player.update(1 / 60, { ...this.input.dir, anchor: this.input.anchor }, v, this.cfg) || dashed;
+        dashed = this.player.update(
+          1 / 60,
+          { ...this.input.dir, anchor: this.input.anchor },
+          v,
+          this.cfg,
+          selfIsSeeker ? this.cfg.shift.seekerSpeedFactor : 1,
+        ) || dashed;
       });
       if (dashed) {
         this.sfx.dash();
@@ -212,16 +317,13 @@ export class GameScene {
     for (const p of this.pulses) p.age += dtSec;
     this.pulses = this.pulses.filter((p) => p.age < p.life);
 
-    const interp = this.net.sample(this.cfg.net.interpBufferMs);
-    const snap = interp.snap;
-
     // juice: librarian's synthesized "쉿—!" the moment she starts investigating
-    if (interp.lib && this.prevLibMode === 'PATROL' && interp.lib.mode === 'INVESTIGATE') {
+    if (mode === 'coop' && interp.lib && this.prevLibMode === 'PATROL' && interp.lib.mode === 'INVESTIGATE') {
       this.sfx.shush();
       this.renderer.announce('미스 쉿이 들었다!', '조용히 흩어지세요', '#ff7b86', 1.45);
       this.renderer.shake(6, 0.2);
     }
-    this.prevLibMode = interp.lib?.mode ?? null;
+    this.prevLibMode = mode === 'coop' ? interp.lib?.mode ?? null : null;
     this.panel.setLatencyText(this.latency.text);
 
     // parrot: local-only mic buffer; squawk noise event syncs to everyone at fire time
@@ -237,6 +339,34 @@ export class GameScene {
     }
 
     if (snap) {
+      if (snap.mode === 'shift' && snap.seekerId !== this.prevSeekerId) {
+        const previousSeekerId = this.prevSeekerId;
+        const firstAssignment = previousSeekerId === null;
+        this.prevSeekerId = snap.seekerId;
+        if (previousSeekerId === this.net.selfId && snap.seekerId !== this.net.selfId) {
+          // A disconnected seeker can lose the role while its tag event is in flight. The fresh
+          // authoritative snapshot must still win over the stale local Matter body on reconnect.
+          this.player.carrying = null;
+          this.player.teleport(entrance.x, entrance.y);
+          const selfSnap = snap.players.find((player) => player.id === this.net.selfId);
+          this.tagImmunityHints.set(
+            this.net.selfId,
+            Math.max(0, ((selfSnap?.tagImmuneUntil ?? snap.at) - snap.at) / 1000),
+          );
+          this.hud.showToast('연결 중 역할이 교대되어 입구로 복귀했습니다', 2800);
+        }
+        if (firstAssignment && snap.seekerId) {
+          const initialName = this.playerName(snap.seekerId);
+          this.renderer.announce(
+            snap.seekerId === this.net.selfId ? '내가 첫 반납 당번!' : `${initialName} 님이 첫 반납 당번`,
+            snap.seekerId === this.net.selfId ? '목소리로 모두를 추격하세요' : '말하면 내 위치가 보입니다',
+            '#ff7180',
+            2,
+          );
+        }
+      } else if (snap.mode === 'coop') {
+        this.prevSeekerId = null;
+      }
       const selfSnap = snap.players.find((p) => p.id === this.net.selfId);
       if (selfSnap) this.player.carrying = selfSnap.carrying;
       if (this.player.carrying !== this.prevCarrying) {
@@ -283,6 +413,13 @@ export class GameScene {
       band: this.player.band,
       carrying: this.player.carrying,
       self: true,
+      role: selfIsSeeker ? 'seeker' : 'runner',
+      tagImmuneRemainSec: snap
+        ? Math.max(
+            this.tagImmunityHints.get(this.net.selfId) ?? 0,
+            ((snap.players.find((p) => p.id === this.net.selfId)?.tagImmuneUntil ?? 0) - snap.at) / 1000,
+          )
+        : this.tagImmunityHints.get(this.net.selfId) ?? 0,
     });
     for (const [id, ps] of interp.players) {
       if (id === this.net.selfId) continue;
@@ -299,12 +436,18 @@ export class GameScene {
         carrying: ps.carrying,
         self: false,
         bot: info?.bot,
+        role: mode === 'shift' && id === seekerId ? 'seeker' : 'runner',
+        tagImmuneRemainSec: snap
+          ? Math.max(this.tagImmunityHints.get(id) ?? 0, (ps.tagImmuneUntil - snap.at) / 1000)
+          : this.tagImmunityHints.get(id) ?? 0,
       });
     }
 
     const state: RenderState = {
+      mode,
+      seekerId,
       players,
-      librarian: interp.lib,
+      librarian: mode === 'shift' ? null : interp.lib,
       books: snap?.books.map((b) => ({ x: b.x, y: b.y, state: b.state })) ?? [],
       globe: snap?.globe
         ? {
@@ -314,6 +457,7 @@ export class GameScene {
             banked: snap.globe.state === 'banked',
             holdProgress: snap.globe.holdProgress,
             inLiftZoneCount: snap.globe.inZone,
+            requiredPlayers: snap.globe.requiredPlayers,
           }
         : null,
       pulses: this.pulses,
@@ -323,12 +467,25 @@ export class GameScene {
           ? Math.min(0.5, (this.arrestAnim.t / 0.5) * 0.5)
           : this.arrestAnim?.phase === 'fly'
             ? 0.5 + Math.min(0.5, (this.arrestAnim.t / 0.9) * 0.5)
-            : null,
+            : this.tagStampAnim
+              ? Math.min(1, this.tagStampAnim.t / this.tagStampAnim.duration)
+              : null,
+      stampKind: this.arrestAnim ? 'arrest' : 'seeker',
       parrotArmedRemainSec: this.parrotRemain,
     };
     this.renderer.draw(state, this.cfg, dtSec);
     this.hud.update(v, bandOf(v, this.cfg.band), this.cfg);
     this.hud.setTimer(snap?.remainSec ?? null, snap?.score ?? 0);
+    this.hud.setRole(
+      mode,
+      selfIsSeeker,
+      this.playerName(seekerId),
+      players.find((player) => player.self)?.tagImmuneRemainSec ?? 0,
+    );
+    if (this.runEnded && this.net.mode !== this.lastEndMode) {
+      this.lastEndMode = this.net.mode;
+      this.endScreen.setNextMode(this.net.mode);
+    }
   }
 
   private stepArrest(dtSec: number): void {

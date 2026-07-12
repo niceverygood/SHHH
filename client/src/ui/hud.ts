@@ -29,6 +29,10 @@ export class Hud {
   private scoreEl: HTMLSpanElement;
   private helpEl: HTMLDivElement;
   private toastEl: HTMLDivElement;
+  private roleEl: HTMLDivElement;
+  private roleTitleEl: HTMLElement;
+  private roleDetailEl: HTMLSpanElement;
+  private lastRoleKey = '';
   private toastTimer: number | null = null;
 
   constructor(parent: HTMLElement) {
@@ -54,6 +58,11 @@ export class Hud {
         <div class="run-stat"><span class="run-label">점수</span><span class="run-value run-value--score" data-r="score">0</span></div>
       </section>
 
+      <section data-r="role" role="status" aria-live="polite" hidden>
+        <strong data-r="role-title"></strong>
+        <span data-r="role-detail"></span>
+      </section>
+
       <div class="hud-help" data-r="help" aria-label="조작 도움말"></div>
       <div class="hud-menu-hint" aria-label="Escape 키로 개인 메뉴 열기"><kbd>ESC</kbd><span>개인 메뉴</span></div>
       <div class="hud-toast" data-r="toast" role="status" aria-live="polite" hidden></div>
@@ -69,6 +78,40 @@ export class Hud {
     this.scoreEl = this.root.querySelector('[data-r=score]')!;
     this.helpEl = this.root.querySelector('[data-r=help]')!;
     this.toastEl = this.root.querySelector('[data-r=toast]')!;
+    this.roleEl = this.root.querySelector('[data-r=role]')!;
+    this.roleTitleEl = this.root.querySelector('[data-r=role-title]')!;
+    this.roleDetailEl = this.root.querySelector('[data-r=role-detail]')!;
+    Object.assign(this.roleEl.style, {
+      position: 'absolute',
+      top: 'auto',
+      bottom: '64px',
+      left: '50%',
+      transform: 'translateX(-50%)',
+      width: 'min(420px, calc(100vw - 560px))',
+      minWidth: '280px',
+      maxWidth: 'min(620px, calc(100vw - 32px))',
+      padding: '10px 22px 11px',
+      borderRadius: '18px',
+      border: '1px solid rgba(255,255,255,.18)',
+      background: 'rgba(7,16,22,.88)',
+      boxShadow: '0 12px 34px rgba(0,0,0,.3)',
+      backdropFilter: 'blur(14px)',
+      textAlign: 'center',
+      pointerEvents: 'none',
+    });
+    Object.assign(this.roleTitleEl.style, {
+      display: 'block',
+      fontSize: '14px',
+      fontWeight: '900',
+      letterSpacing: '.08em',
+    });
+    Object.assign(this.roleDetailEl.style, {
+      display: 'block',
+      marginTop: '2px',
+      color: '#c8d5dc',
+      fontSize: '12px',
+      fontWeight: '700',
+    });
   }
 
   update(v: number, band: Band, cfg: GameConfig): void {
@@ -102,6 +145,38 @@ export class Hud {
     this.timerEl.textContent = `${minutes}:${String(seconds).padStart(2, '0')}`;
     this.scoreEl.textContent = String(score);
     this.runEl.hidden = false;
+  }
+
+  setRole(
+    mode: 'coop' | 'shift',
+    selfIsSeeker: boolean,
+    seekerName: string | null,
+    immunityRemainSec = 0,
+  ): void {
+    if (mode !== 'shift') {
+      this.roleEl.hidden = true;
+      this.lastRoleKey = '';
+      return;
+    }
+    const immunitySec = Math.max(0, Math.ceil(immunityRemainSec));
+    const roleKey = `${selfIsSeeker}:${seekerName ?? ''}:${immunitySec}`;
+    if (roleKey === this.lastRoleKey) return;
+    this.lastRoleKey = roleKey;
+    this.roleEl.hidden = false;
+    this.roleTitleEl.textContent = selfIsSeeker ? '🔴 내가 반납 당번' : `🏃 ${seekerName ?? '???'} 님이 반납 당번`;
+    if (selfIsSeeker) {
+      this.roleDetailEl.textContent = '목소리로 추격하세요 · 크게 말하면 붉은 소음 파동으로 위치가 드러납니다';
+      this.roleEl.style.borderColor = 'rgba(255,91,105,.72)';
+      this.roleEl.style.boxShadow = '0 12px 38px rgba(167,28,48,.34), inset 0 0 28px rgba(255,63,78,.08)';
+      this.roleTitleEl.style.color = '#ff818c';
+    } else {
+      this.roleDetailEl.textContent = immunitySec > 0
+        ? `교대 면역 ${immunitySec}초 · 말하면 위치가 보입니다`
+        : '전리품을 반출하세요 · 말하면 당번에게 위치가 보입니다';
+      this.roleEl.style.borderColor = immunitySec > 0 ? 'rgba(112,223,178,.7)' : 'rgba(255,255,255,.18)';
+      this.roleEl.style.boxShadow = '0 12px 34px rgba(0,0,0,.3)';
+      this.roleTitleEl.style.color = immunitySec > 0 ? '#70dfb2' : '#f1f5f7';
+    }
   }
 
   setHelp(text: string): void {
