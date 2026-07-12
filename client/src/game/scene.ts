@@ -50,6 +50,7 @@ export class GameScene {
   private tagStampAnim: { t: number; duration: number } | null = null;
   private tagImmunityHints = new Map<string, number>();
   private lastEndMode: 'coop' | 'shift' | null = null;
+  private calibrationPaused = false;
   private unsubscribeSettings: (() => void) | null = null;
   private runEnded = false;
   onFrameHooks: Array<(dtSec: number, nowMs: number) => void> = [];
@@ -255,9 +256,21 @@ export class GameScene {
     requestAnimationFrame(frame);
   }
 
+  setCalibrationPaused(paused: boolean): void {
+    this.calibrationPaused = paused;
+    if (paused) {
+      this.player.frozen = true;
+      this.hud.showToast('마이크를 다시 맞추는 동안 이동과 소음 전송을 잠시 멈춥니다', 3200);
+    } else {
+      this.hud.showToast('새 마이크 감도를 적용했습니다 · 작은 허밍부터 시험해보세요', 3200);
+    }
+  }
+
   private update(dtMs: number, nowMs: number): void {
     const dtSec = dtMs / 1000;
-    const v = this.runEnded ? 0 : this.mic.update(dtMs, this.cfg);
+    // calibrationScreen owns mic.update while this flag is set. The game loop stays authoritative
+    // for physics/networking but sends V=0, avoiding movement and librarian aggro during setup.
+    const v = this.runEnded || this.calibrationPaused ? 0 : this.mic.update(dtMs, this.cfg);
     const interp = this.net.sample(this.cfg.net.interpBufferMs);
     const snap = interp.snap;
     const mode = this.net.mode;
@@ -277,7 +290,7 @@ export class GameScene {
       if (this.tagStampAnim.t >= this.tagStampAnim.duration) this.tagStampAnim = null;
     }
 
-    if (!this.runEnded && !this.arrestAnim) this.player.frozen = transferFrozen;
+    if (!this.runEnded && !this.arrestAnim) this.player.frozen = this.calibrationPaused || transferFrozen;
 
     if (!this.runEnded) {
       if (this.arrestAnim) this.stepArrest(dtSec);
@@ -327,7 +340,7 @@ export class GameScene {
     this.panel.setLatencyText(this.latency.text);
 
     // parrot: local-only mic buffer; squawk noise event syncs to everyone at fire time
-    if (!this.runEnded) {
+    if (!this.runEnded && !this.calibrationPaused) {
       this.parrotRemain = this.parrot.update(
         nowMs,
         this.player.pos,

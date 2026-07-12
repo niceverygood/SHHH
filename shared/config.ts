@@ -90,8 +90,10 @@ export const defaultConfig: GameConfig = {
   mic: { attackTauMs: 50, releaseTauMs: 250 },
   band: { whisper: 0.12, talk: 0.35, shout: 0.7 },
   move: {
-    deadzone: 0.08,
-    gamma: 1.6,
+    // A whisper must create visible motion. The previous 0.08/1.6 curve produced only 1.7px/s
+    // at the whisper threshold, which felt stationary even though the microphone was working.
+    deadzone: 0.04,
+    gamma: 1.15,
     maxSpeed: 260,
     dashImpulse: 420,
     dashDecaySec: 0.4,

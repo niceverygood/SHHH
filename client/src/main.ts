@@ -148,7 +148,8 @@ async function calibrationScreen(mic: RealMic): Promise<void> {
           </div>
 
           <div class="info-note info-note--gold" style="margin-top:18px;">
-            헤드폰을 쓰고 디스코드 음성이 마이크로 다시 들어가지 않게 해주세요.
+            헤드폰을 쓰고 디스코드 음성이 마이크로 다시 들어가지 않게 해주세요.<br />
+            2단계에서는 고함치지 말고, 실제 플레이 때 쓸 편한 목소리로 말해주세요.
           </div>
 
           <div class="button-row" data-r="retry" style="display:none;">
@@ -574,7 +575,18 @@ async function boot(): Promise<void> {
   app.appendChild(canvas);
   new GameMenu(howTo, settings);
   const scene = new GameScene(app, mic, net, canvas);
-  if (mic instanceof RealMic) scene.panel.onRecalibrate = () => void calibrationScreen(mic);
+  if (mic instanceof RealMic) {
+    let recalibrating = false;
+    scene.panel.onRecalibrate = () => {
+      if (recalibrating) return;
+      recalibrating = true;
+      scene.setCalibrationPaused(true);
+      void calibrationScreen(mic).finally(() => {
+        recalibrating = false;
+        scene.setCalibrationPaused(false);
+      });
+    };
+  }
   scene.start();
 }
 

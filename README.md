@@ -48,7 +48,7 @@ cd /Users/seungsoohan/Games/SHHH
 npm test
 ```
 
-vitest 84개: `/shared` 순수 함수 전부(볼륨/추진/가청/사서/경로 탐색/설정 검증/스파이크/들기) + 헤드리스 WS 통합
+vitest 89개: `/shared` 순수 함수 전부(볼륨/캘리브레이션/추진/가청/사서/경로 탐색/설정 검증/스파이크/들기) + 헤드리스 WS 통합
 (룸 동기화, 잘못된 WS 입력 방어, 진행 중 참가 거부, 사서 유인·체포, 반복 런 초기화,
 봇 협동 들기, 술래 태그·역할 교대·면역·연결 해제 이양, 라이브 튜닝,
 heartbeat·자동 재접속, 텔레메트리/설문 API).
@@ -68,7 +68,7 @@ npm run build
 | 수단 | 방법 |
 |---|---|
 | 가짜 마이크 | `?fakemic=1` — J 홀드=말, K 홀드=고함. 캘리브레이션 자동 통과 |
-| 스크립트 볼륨 | `?fakescript=lure` (5초 침묵→2초 고함→침묵), `talker`, `shouter`, `quiet` |
+| 스크립트 볼륨 | `?fakescript=hummer`(작은 허밍), `lure`(5초 침묵→2초 고함), `talker`, `shouter`, `quiet` |
 | 조인 자동화 | `?fakemic=1&create=1&name=A&autostart=1` / `?fakemic=1&join=CODE&name=B` |
 | 교대 모드 자동화 | `?fakemic=1&create=1&name=A&mode=shift&autostart=1` — 필요하면 봇을 자동 보충한 뒤 시작 |
 | 봇 | 로비 "봇 추가" 또는 튜닝 패널. 패널의 "봇 전원 shout"로 협동 들기 강제 테스트 |
@@ -100,7 +100,7 @@ npm run build
 |---|---|---|
 | mic.attackTauMs / releaseTauMs | 50 / 250 | 볼륨 스무딩(비대칭 EMA): 공격 빠르게, 릴리즈 느리게 |
 | band.whisper / talk / shout | 0.12 / 0.35 / 0.70 | 정규화 V의 볼륨 밴드 경계 |
-| move.deadzone / gamma / maxSpeed | 0.08 / 1.6 / 260 | 추진 커브: `maxSpeed*((V-dz)/(1-dz))^gamma` |
+| move.deadzone / gamma / maxSpeed | 0.04 / 1.15 / 260 | 작은 허밍도 보이는 속도를 내는 추진 커브 |
 | move.dashImpulse / dashCooldownSec | 420 / 1.2 | 고함 진입 대시 |
 | flag.anchorEnabled / silentWalkEnabled | true / false | 설계 질문 플래그 — 라이브 토글로만 답이 나옴 |
 | noise.rangeWhisper/Talk/Shout | 140 / 380 / 950 | 가청 범위 보간 앵커(px). 유효 소리 = `L*(1-dist/range)` |

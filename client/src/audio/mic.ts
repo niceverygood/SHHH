@@ -94,6 +94,7 @@ export const FAKE_SCRIPTS: Record<string, Array<{ durSec: number; v: number }>> 
     { durSec: 9999, v: 0 },
   ],
   // continuous talk-level wandering fuel
+  hummer: [{ durSec: 9999, v: 0.2 }],
   talker: [{ durSec: 9999, v: 0.5 }],
   shouter: [{ durSec: 9999, v: 0.9 }],
 };

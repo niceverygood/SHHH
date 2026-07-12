@@ -23,6 +23,18 @@ describe('voice propulsion (headless)', () => {
     expect(p.pos.x - x1).toBeLessThan(10); // silence = no propulsion
   });
 
+  it('moves visibly for one second at a quiet humming level', () => {
+    const cfg = cloneConfig(defaultConfig);
+    const world = new World();
+    const p = new LocalPlayer(cfg, { x: 1200, y: 800 });
+    world.add(p.body);
+    const x0 = p.pos.x;
+
+    run(60, world, () => p.update(1 / 60, { dx: 1, dy: 0, anchor: false }, 0.2, cfg));
+
+    expect(p.pos.x - x0).toBeGreaterThan(20);
+  });
+
   it('does not move on WASD alone when silentWalk is off, crawls when on', () => {
     const cfg = cloneConfig(defaultConfig);
     const world = new World();
