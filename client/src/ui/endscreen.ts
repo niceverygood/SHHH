@@ -1,5 +1,6 @@
 // End-of-run results UI: score telemetry, high-DPI spike timeline, survey delivery, and restart controls.
 import type { EndSummary, GameMode } from '../../../shared/protocol';
+import { shiftTagTargetRange } from '../../../shared/logic/shift-balance';
 
 function escapeHtml(value: string): string {
   return value.replace(/[&<>'"]/g, (char) => ({
@@ -40,10 +41,27 @@ export class EndScreen {
     const insufficientPlayers = summary.reason === 'insufficient-players';
     const longest = this.topPlayer(summary.seekerTimesSec, summary.playerNames);
     const tagMvp = this.topPlayer(summary.tagCounts, summary.playerNames);
+    const shiftPlayerCount = Math.max(2, summary.runPlayerCount || Object.keys(summary.playerNames).length);
+    const tagTarget = shiftTagTargetRange(shiftPlayerCount);
+    const idealSeekerShare = 100 / shiftPlayerCount;
+    const shiftLedger = summary.mode === 'shift'
+      ? `<section class="shift-ledger" aria-label="전원 역할 기록">
+          <div class="shift-ledger-title"><strong>전원 역할 기록</strong><span>균등 술래 점유율 ${idealSeekerShare.toFixed(0)}%</span></div>
+          <div class="shift-ledger-row shift-ledger-head"><span>플레이어</span><span>태그</span><span>술래 시간</span><span>점유율</span></div>
+          ${Object.entries(summary.playerNames).map(([id, name]) => {
+            const tags = summary.tagCounts[id] ?? 0;
+            const seekerSec = summary.seekerTimesSec[id] ?? 0;
+            const share = summary.durationSec > 0 ? (seekerSec / summary.durationSec) * 100 : 0;
+            return `<div class="shift-ledger-row${seekerSec <= 0 ? ' is-uncovered' : ''}">
+              <strong>${escapeHtml(name)}</strong><span>${tags}회</span><span>${seekerSec.toFixed(1)}초</span><span>${share.toFixed(0)}%</span>
+            </div>`;
+          }).join('')}
+        </section>`
+      : '';
     const stats = summary.mode === 'shift'
       ? `
           <div class="summary-stat summary-stat--gold"><span>공유 점수</span><strong>${summary.score}</strong></div>
-          <div class="summary-stat summary-stat--coral"><span>역할 교대</span><strong>${summary.tags}회</strong></div>
+          <div class="summary-stat summary-stat--coral"><span>역할 교대 · 목표 ${tagTarget.min}~${tagTarget.max}</span><strong>${summary.tags}회</strong></div>
           <div class="summary-stat summary-stat--mint"><span>최장 술래</span><strong>${escapeHtml(longest.name)} · ${longest.value.toFixed(1)}초</strong></div>
           <div class="summary-stat summary-stat--gold"><span>태그 MVP</span><strong>${escapeHtml(tagMvp.name)} · ${Math.round(tagMvp.value)}회</strong></div>`
       : `
@@ -58,6 +76,7 @@ export class EndScreen {
         <h1 class="end-title">${insufficientPlayers ? '👥 인원 부족으로 교대 근무 종료' : summary.mode === 'shift' ? '🔴 사서 교대 근무 종료!' : success ? '🏆 황금 지구본 반출 성공!' : '⏰ 오늘 밤 영업 종료'}</h1>
 
         <div class="summary-grid${summary.mode === 'shift' ? ' summary-grid--shift' : ''}">${stats}</div>
+        ${shiftLedger}
 
         <section class="spark-card" aria-label="목소리 타임라인">
           <p class="spark-title">전원 최대 볼륨 타임라인 · 빨간 점은 집단 스파이크 ${summary.spikeTimesSec.length}회</p>

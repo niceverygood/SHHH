@@ -20,8 +20,10 @@ export class SeekerHearingTracker {
     listener: HearingPoint,
     runners: HearingRunner[],
     cfg: GameConfig,
+    minEffective = cfg.shift.hearingMinEffective,
+    cadenceScale = 1,
   ): AudibleRunner | null {
-    const candidates = audibleRunners(listener, runners, cfg);
+    const candidates = audibleRunners(listener, runners, cfg, minEffective);
     if (candidates.length === 0) {
       this.reset();
       return null;
@@ -39,7 +41,7 @@ export class SeekerHearingTracker {
       this.nextCueAtMs = nowMs; // a newly dominant voice is heard immediately
     }
     if (nowMs < this.nextCueAtMs) return null;
-    this.nextCueAtMs = nowMs + hearingCueIntervalSec(target.effective, cfg) * 1000;
+    this.nextCueAtMs = nowMs + hearingCueIntervalSec(target.effective, cfg, minEffective, cadenceScale) * 1000;
     return target;
   }
 
@@ -170,13 +172,15 @@ export class SeekerHearing {
     listener: HearingPoint,
     runners: HearingRunner[],
     cfg: GameConfig,
+    minEffective = cfg.shift.hearingMinEffective,
+    cadenceScale = 1,
   ): AudibleRunner | null {
     if (!enabled) {
       if (this.active) this.reset();
       return null;
     }
     this.active = true;
-    const cue = this.tracker.update(nowMs, listener, runners, cfg);
+    const cue = this.tracker.update(nowMs, listener, runners, cfg, minEffective, cadenceScale);
     if (cue) this.output.play(cue, cfg.shift.hearingGain);
     return cue;
   }

@@ -46,8 +46,15 @@ export interface GameConfig {
   shift: {
     tagRadius: number; // center-to-center contact distance that passes the seeker role
     transferFreezeSec: number; // global comedy beat after a successful tag
-    formerGraceSec: number; // former seeker cannot be tagged back immediately
-    seekerSpeedFactor: number; // voice propulsion multiplier for the seeker
+    formerGraceSec: number; // 4p endpoint: former seeker cannot be tagged back immediately
+    duoFormerGraceSec: number; // 2p endpoint; 3p interpolates
+    bystanderGraceSec: number; // non-tagged runners can disperse after the global tag freeze
+    seekerSpeedFactor: number; // 4p endpoint voice propulsion multiplier for the seeker
+    duoSeekerSpeedFactor: number; // 2p endpoint; 3p interpolates
+    duoTimerSec: number; // compact 2p tag-relay round
+    trioTimerSec: number; // 3p round; run.timerSec remains the 4p endpoint
+    duoHearingMinEffective: number; // reduce the lone runner's audible distance
+    duoHearingCadenceScale: number; // slow directional cue cadence at 2p; 3p interpolates
     disconnectTransferSec: number; // disconnected seeker is replaced after this delay
     hearingMinEffective: number; // minimum distance-attenuated runner voice the seeker can hear
     hearingCueMinSec: number; // repeat interval for a loud/near runner
@@ -122,7 +129,14 @@ export const defaultConfig: GameConfig = {
     tagRadius: 52,
     transferFreezeSec: 0.65,
     formerGraceSec: 5,
-    seekerSpeedFactor: 1.15,
+    duoFormerGraceSec: 4,
+    bystanderGraceSec: 1.5,
+    seekerSpeedFactor: 1.18,
+    duoSeekerSpeedFactor: 1.12,
+    duoTimerSec: 180,
+    trioTimerSec: 180,
+    duoHearingMinEffective: 0.03,
+    duoHearingCadenceScale: 1.25,
     disconnectTransferSec: 3,
     hearingMinEffective: 0.02,
     hearingCueMinSec: 0.3,

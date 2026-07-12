@@ -62,6 +62,7 @@ export interface Snapshot {
   t: 'snap';
   at: number; // server clock ms
   runStartedAt: number | null; // stable run generation for reconnecting clients
+  runPlayerCount: number; // roster locked when this run began; drives every adaptive shift rule
   players: PlayerSnap[];
   lib: { x: number; y: number; mode: 'PATROL' | 'INVESTIGATE' } | null;
   books: BookSnap[];
@@ -86,6 +87,7 @@ export interface EndSummary {
   vSeries: number[];
   vSeriesHz: number;
   mode: GameMode;
+  runPlayerCount: number;
   tags: number;
   tagCounts: Record<string, number>;
   seekerTimesSec: Record<string, number>;
@@ -107,7 +109,7 @@ export type ServerMsg =
       mode: GameMode;
     }
   | { t: 'lobby'; players: PlayerInfo[]; hostId: string; mode: GameMode }
-  | { t: 'started'; at: number }
+  | { t: 'started'; at: number; runPlayerCount: number }
   | Snapshot
   | { t: 'noise'; x: number; y: number; loudness: number; kind: NoiseKind; by: string }
   | { t: 'domino'; rowId: string; index: number; dir: number; by: string }

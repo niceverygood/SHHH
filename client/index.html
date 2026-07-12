@@ -797,6 +797,31 @@
     .summary-stat--coral strong { color: #ff9292; }
     .summary-stat--mint strong { color: var(--mint); }
 
+    .shift-ledger {
+      margin: 0 0 12px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 113, 128, 0.2);
+      border-radius: 15px;
+      background: rgba(8, 15, 28, 0.44);
+    }
+
+    .shift-ledger-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+      color: #dce4f1;
+      font-size: 11px;
+    }
+
+    .shift-ledger-title span { color: #8d99ad; font-size: 10px; }
+    .shift-ledger-row { display: grid; grid-template-columns: 1.5fr repeat(3, 0.8fr); gap: 8px; padding: 7px 12px; color: #cbd5e5; font-size: 11px; }
+    .shift-ledger-row + .shift-ledger-row { border-top: 1px solid rgba(255,255,255,.055); }
+    .shift-ledger-row span:not(:first-child) { text-align: right; }
+    .shift-ledger-row.is-uncovered { background: rgba(255, 107, 107, 0.07); color: #ffb0b0; }
+    .shift-ledger-head { color: #77849a; font-size: 9px; font-weight: 900; letter-spacing: .06em; }
+
     .spark-card {
       padding: 10px 12px 7px;
       border: 1px solid var(--line);

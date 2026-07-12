@@ -23,6 +23,8 @@ function shiftTestConfig() {
   cfg.shift.tagRadius = 70;
   cfg.shift.transferFreezeSec = 0.1;
   cfg.shift.formerGraceSec = 0.4;
+  cfg.shift.duoFormerGraceSec = 0.4;
+  cfg.shift.bystanderGraceSec = 0.1;
   cfg.shift.disconnectTransferSec = 0;
   return cfg;
 }
@@ -190,6 +192,145 @@ describe('사서 교대 근무 server authority', () => {
     expect([...room.tagCounts.values()].every((count) => count === 0)).toBe(true);
     expect([...room.seekerTimesMs.values()].every((ms) => ms === 0)).toBe(true);
 
+    host.close();
+    guest.close();
+  });
+
+  it('gives bystanders time to disperse instead of chaining frozen tags', async () => {
+    const host = new TestClient(port);
+    const guestB = new TestClient(port);
+    const guestC = new TestClient(port);
+    await Promise.all([host.open(), guestB.open(), guestC.open()]);
+    host.send({ t: 'create', name: 'HOST' });
+    await host.waitFor((m) => m.t === 'joined');
+    guestB.send({ t: 'join', code: host.code, name: 'B' });
+    await guestB.waitFor((m) => m.t === 'joined');
+    guestC.send({ t: 'join', code: host.code, name: 'C' });
+    await guestC.waitFor((m) => m.t === 'joined');
+
+    const cfg = shiftTestConfig();
+    cfg.run.timerSec = 4;
+    cfg.shift.formerGraceSec = 0.8;
+    cfg.shift.duoFormerGraceSec = 0.8;
+    cfg.shift.bystanderGraceSec = 0.8;
+    cfg.shift.transferFreezeSec = 0.1;
+    host.send({ t: 'setMode', mode: 'shift' });
+    host.send({ t: 'config', config: cfg });
+    host.send({ t: 'start' });
+    await host.waitFor((m) => m.t === 'started');
+
+    const cluster = { x: 1200, y: 800 };
+    let firstPassed = false;
+    const pump = setInterval(() => {
+      host.send({
+        t: 'state',
+        x: firstPassed ? entrance.x : cluster.x,
+        y: firstPassed ? entrance.y : cluster.y,
+        vx: 0,
+        vy: 0,
+        v: 0.7,
+      });
+      guestB.send({ t: 'state', ...cluster, vx: 0, vy: 0, v: 0.7 });
+      guestC.send({ t: 'state', ...cluster, vx: 0, vy: 0, v: 0.7 });
+    }, 20);
+
+    try {
+      const firstTag = await host.waitFor((m) => m.t === 'tag' && m.toId === guestB.selfId, 2500);
+      if (firstTag.t !== 'tag') throw new Error('unreachable');
+      firstPassed = true;
+      const tagsAfterFirst = host.messages.filter((m) => m.t === 'tag').length;
+      await sleep(400); // global freeze ended, but C still owns bystander grace
+      expect(host.messages.filter((m) => m.t === 'tag')).toHaveLength(tagsAfterFirst);
+
+      const secondTag = await host.waitFor((m) => m.t === 'tag' && m.toId === guestC.selfId, 1200);
+      expect(secondTag).toMatchObject({ fromId: guestB.selfId, toId: guestC.selfId });
+    } finally {
+      clearInterval(pump);
+      host.close();
+      guestB.close();
+      guestC.close();
+    }
+  });
+
+  it('keeps an extra four-player runner free as bait and restarts balance after a permanent exit', async () => {
+    const host = new TestClient(port);
+    await host.open();
+    host.send({ t: 'create', name: 'HOST' });
+    await host.waitFor((m) => m.t === 'joined');
+    host.send({ t: 'addBot' });
+    host.send({ t: 'addBot' });
+    host.send({ t: 'addBot' });
+    await host.waitFor((m) => m.t === 'lobby' && m.players.length === 4);
+
+    const cfg = shiftTestConfig();
+    cfg.run.timerSec = 10;
+    cfg.move.maxSpeed = 800;
+    cfg.shift.formerGraceSec = 1;
+    cfg.shift.duoFormerGraceSec = 1;
+    host.send({ t: 'setMode', mode: 'shift' });
+    host.send({ t: 'config', config: cfg });
+    host.send({ t: 'start' });
+    await host.waitFor((m) => m.t === 'started');
+    const pump = setInterval(() => {
+      host.send({ t: 'state', x: 2200, y: 1400, vx: 0, vy: 0, v: 0 });
+    }, 40);
+    host.send({ t: 'botsShout', on: true });
+
+    try {
+      const held = (await host.waitFor((m) => m.t === 'snap' && m.globe?.state === 'held', 6000)) as Snapshot;
+      expect(held.globe?.requiredPlayers).toBe(2);
+      expect(held.globe?.carriers).toHaveLength(2);
+      expect(held.seekerId).toBe(host.selfId);
+      const botRunners = held.players.filter((player) => player.id !== host.selfId && player.role === 'runner');
+      expect(botRunners).toHaveLength(3);
+      expect(botRunners.filter((player) => player.carrying === 'globe')).toHaveLength(2);
+      const freeRunners = botRunners.filter((player) => player.carrying === null);
+      expect(freeRunners).toHaveLength(1);
+
+      // Do not silently turn the remaining match into a 3p/4p hybrid. Once the slot is really
+      // gone, close the run so the next one can lock a coherent three-player profile.
+      server.rooms.rooms.get(host.code)!.removePlayer(freeRunners[0].id);
+      const ended = await host.waitFor((m) => m.t === 'ended', 1500);
+      expect(ended).toMatchObject({
+        t: 'ended',
+        summary: { reason: 'insufficient-players', runPlayerCount: 4 },
+      });
+    } finally {
+      clearInterval(pump);
+      host.send({ t: 'botsShout', on: false });
+      host.close();
+    }
+  });
+
+  it('does not begin a new profile while a disconnected result-screen slot is reserved', async () => {
+    const host = new TestClient(port);
+    const guest = new TestClient(port);
+    await Promise.all([host.open(), guest.open()]);
+    host.send({ t: 'create', name: 'HOST' });
+    await host.waitFor((m) => m.t === 'joined');
+    guest.send({ t: 'join', code: host.code, name: 'GUEST' });
+    await guest.waitFor((m) => m.t === 'joined');
+    host.send({ t: 'setMode', mode: 'shift' });
+    host.send({ t: 'config', config: shiftTestConfig() });
+    host.send({ t: 'start' });
+    const started = await host.waitFor((m) => m.t === 'started');
+    expect(started).toMatchObject({ t: 'started', runPlayerCount: 2 });
+
+    const room = server.rooms.rooms.get(host.code)!;
+    room.endRun('timer', Date.now());
+    await host.waitFor((m) => m.t === 'ended');
+    guest.ws.terminate();
+    await sleep(40);
+    expect(room.players.get(guest.selfId)?.ws).toBeNull();
+
+    const startsBefore = host.messages.filter((message) => message.t === 'started').length;
+    host.send({ t: 'start' });
+    const error = await host.waitFor((message) => message.t === 'error', 1500);
+    expect(error).toMatchObject({ t: 'error' });
+    if (error.t === 'error') expect(error.msg).toContain('재접속 대기');
+    expect(host.messages.filter((message) => message.t === 'started')).toHaveLength(startsBefore);
+
+    room.removePlayer(guest.selfId);
     host.close();
     guest.close();
   });

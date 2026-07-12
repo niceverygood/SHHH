@@ -62,6 +62,21 @@ export function carrySpeedFactorForMode(
   return cfg.lift.carrySpeedFactor;
 }
 
+// Only the required number become carriers. Extra shouters stay free to bait the seeker;
+// nearest-first makes the selection legible and independent of connection order.
+export function selectLiftCarriers(
+  candidates: LiftCandidate[],
+  globe: { x: number; y: number },
+  requiredPlayers: number,
+): LiftCandidate[] {
+  return [...candidates]
+    .sort((a, b) => {
+      const distanceDelta = Math.hypot(a.x - globe.x, a.y - globe.y) - Math.hypot(b.x - globe.x, b.y - globe.y);
+      return distanceDelta || a.id.localeCompare(b.id);
+    })
+    .slice(0, Math.max(0, requiredPlayers));
+}
+
 // Tracks per-carrier below-talk time; returns which carrier (if any) caused a drop.
 export function stepCarryDrop(
   belowTalkSec: Map<string, number>,

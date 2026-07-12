@@ -44,6 +44,7 @@ export class NetClient {
   mode: GameMode = 'coop';
   seekerId: string | null = null;
   transferFreezeUntil = 0;
+  runPlayerCount = 0;
   players: PlayerInfo[] = [];
   config: GameConfig | null = null;
   handlers: NetHandlers = {};
@@ -202,12 +203,14 @@ export class NetClient {
         this.buffer = [];
         this.runActive = true;
         this.runStartedAt = msg.at;
+        this.runPlayerCount = msg.runPlayerCount;
         this.handlers.onStarted?.();
         break;
       case 'snap':
         this.mode = msg.mode;
         this.seekerId = msg.seekerId;
         this.transferFreezeUntil = msg.transferFreezeUntil;
+        this.runPlayerCount = msg.runPlayerCount;
         if (this.awaitingResumeSnapshot) {
           this.awaitingResumeSnapshot = false;
           // Keep the last authoritative frame visible while offline, then atomically replace it

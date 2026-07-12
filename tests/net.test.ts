@@ -321,6 +321,7 @@ describe('room + state sync', () => {
       t: 'snap',
       at: runStartedAt + 100,
       runStartedAt,
+      runPlayerCount: 1,
       players: [{ id: 'self', x: 220, y: 1440, vx: 0, vy: 0, v: 0, carrying: null, arrested: false }],
       lib: null,
       books: [],
@@ -331,7 +332,7 @@ describe('room + state sync', () => {
     });
 
     try {
-      deliver({ t: 'started', at: 1000 });
+      deliver({ t: 'started', at: 1000, runPlayerCount: 1 });
       expect(startedCount).toBe(1);
 
       deliver(joined('A'.repeat(32)));

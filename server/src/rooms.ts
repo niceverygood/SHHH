@@ -24,8 +24,10 @@ import {
   carryCentroid,
   liftPlayersForMode,
   carrySpeedFactorForMode,
+  selectLiftCarriers,
 } from '../../shared/logic/lift';
 import { propulsionSpeed } from '../../shared/logic/propulsion';
+import { shiftBalanceProfile } from '../../shared/logic/shift-balance';
 import { SpikeDetector, spikeMinPlayers } from '../../shared/logic/spike';
 import { SessionLog } from './telemetry';
 import type { EndSummary, BookSnap, GlobeSnap } from '../../shared/protocol';
@@ -97,6 +99,9 @@ export class Room {
   private seekerSinceMs = 0;
   private seekerDisconnectedAt = 0;
   private seekerCursor = 0;
+  // A shift's adaptive rules are locked to the active roster at the opening bell. If somebody
+  // permanently leaves after the reconnect window, the run ends instead of mixing 4p and 3p rules.
+  private runPlayerCount = 0;
   private runPlayerNames = new Map<string, string>();
   lastSummary: EndSummary | null = null;
   private spikes = new SpikeDetector();
@@ -161,7 +166,12 @@ export class Room {
     }
     // Disconnected records still own their bounded reconnect reservation. Only end once a slot is
     // actually removed, so a second player who is also reconnecting keeps the full grace window.
-    if (this.mode === 'shift' && this.phase === 'running' && this.players.size < 2) {
+    if (
+      this.mode === 'shift' &&
+      this.phase === 'running' &&
+      this.runPlayerCount > 0 &&
+      this.players.size < this.runPlayerCount
+    ) {
       if (wasSeeker) {
         this.commitSeekerTime(id, nowMs);
         this.seekerId = null;
@@ -249,7 +259,10 @@ export class Room {
       case 'start':
         if (p.id === this.hostId && this.phase !== 'running') {
           const activePlayers = [...this.players.values()].filter((candidate) => candidate.bot || candidate.ws !== null);
-          if (this.mode === 'shift' && activePlayers.length < 2) {
+          const awaitingReconnect = [...this.players.values()].some((candidate) => !candidate.bot && candidate.ws === null);
+          if (awaitingReconnect) {
+            if (p.ws) send(p.ws, { t: 'error', msg: '재접속 대기 중인 플레이어가 있습니다. 최대 15초 뒤 다시 시작해주세요.' });
+          } else if (this.mode === 'shift' && activePlayers.length < 2) {
             if (p.ws) send(p.ws, { t: 'error', msg: '사서 교대 근무는 최소 2명이 필요합니다.' });
           } else {
             this.startRun();
@@ -303,7 +316,21 @@ export class Room {
     return Math.round(((Date.now() - this.startedAt) / 1000) * 100) / 100;
   }
 
+  private activeRunTimerSec(): number {
+    if (this.mode !== 'shift') return this.config.run.timerSec;
+    return shiftBalanceProfile(this.config, this.balancePlayerCount()).timerSec;
+  }
+
+  private balancePlayerCount(): number {
+    // Co-op keeps its original live-roster lift scaling. Only rotating-seeker mode must lock every
+    // adaptive rule to one roster so timer, pursuit, hearing, grace and lift never disagree.
+    if (this.mode !== 'shift') return this.players.size;
+    if (this.runPlayerCount > 0) return this.runPlayerCount;
+    return [...this.players.values()].filter((player) => player.bot || player.ws !== null).length;
+  }
+
   startRun(): void {
+    const runPlayers = [...this.players.values()].filter((player) => player.bot || player.ws !== null);
     this.phase = 'running';
     this.startedAt = Date.now();
     this.lib = this.mode === 'coop' ? createLibrarian(patrolWaypoints) : null;
@@ -314,9 +341,10 @@ export class Room {
     this.lastSummary = null;
     this.arrests = 0;
     this.tags = 0;
-    this.tagCounts = new Map([...this.players.keys()].map((id) => [id, 0]));
-    this.seekerTimesMs = new Map([...this.players.keys()].map((id) => [id, 0]));
-    this.runPlayerNames = new Map([...this.players.values()].map((p) => [p.id, p.name]));
+    this.runPlayerCount = runPlayers.length;
+    this.tagCounts = new Map(runPlayers.map((player) => [player.id, 0]));
+    this.seekerTimesMs = new Map(runPlayers.map((player) => [player.id, 0]));
+    this.runPlayerNames = new Map(runPlayers.map((player) => [player.id, player.name]));
     this.seekerId = null;
     this.seekerSinceMs = 0;
     this.seekerDisconnectedAt = 0;
@@ -329,9 +357,10 @@ export class Room {
       type: 'meta',
       code: this.code,
       startedAt: this.startedAt,
-      players: this.infos,
+      players: runPlayers.map((player) => ({ id: player.id, name: player.name, bot: player.bot })),
       config: this.config,
       mode: this.mode,
+      shiftBalance: this.mode === 'shift' ? shiftBalanceProfile(this.config, this.runPlayerCount) : null,
     });
     for (const p of this.players.values()) {
       p.arrested = false;
@@ -346,16 +375,17 @@ export class Room {
       p.v = 0;
     }
     if (this.mode === 'shift') {
+      const balance = shiftBalanceProfile(this.config, this.runPlayerCount);
       this.seekerId = this.selectInitialSeeker();
       this.seekerSinceMs = this.startedAt;
       // Every runner starts protected long enough to leave the shared entrance spawn. Without
       // this short opening grace the first server tick would tag someone before anyone can move.
       for (const p of this.players.values()) {
-        if (p.id !== this.seekerId) p.graceUntil = this.startedAt + this.config.shift.formerGraceSec * 1000;
+        if (p.id !== this.seekerId) p.graceUntil = this.startedAt + balance.formerGraceSec * 1000;
       }
       this.transferFreezeUntil = this.startedAt + this.config.shift.transferFreezeSec * 1000;
     }
-    this.broadcast({ t: 'started', at: this.startedAt });
+    this.broadcast({ t: 'started', at: this.startedAt, runPlayerCount: this.runPlayerCount });
     if (!this.tickTimer) {
       let last = Date.now();
       this.tickTimer = setInterval(() => {
@@ -398,7 +428,7 @@ export class Room {
     this.updateTelemetry(dtSec, nowMs);
 
     // run end conditions: timer or heavy loot banked
-    if ((nowMs - this.startedAt) / 1000 >= this.config.run.timerSec) this.endRun('timer', nowMs);
+    if ((nowMs - this.startedAt) / 1000 >= this.activeRunTimerSec()) this.endRun('timer', nowMs);
 
     this.snapAcc += dtSec * 1000;
     if (this.snapAcc >= SNAP_MS) {
@@ -475,13 +505,14 @@ export class Room {
     former.y = entrance.y;
     former.vx = 0;
     former.vy = 0;
-    former.graceUntil = nowMs + this.config.shift.formerGraceSec * 1000;
+    former.graceUntil = nowMs + shiftBalanceProfile(this.config, this.balancePlayerCount()).formerGraceSec * 1000;
     next.vx = 0;
     next.vy = 0;
     next.graceUntil = 0;
     this.seekerId = next.id;
     this.seekerSinceMs = nowMs;
     this.transferFreezeUntil = nowMs + this.config.shift.transferFreezeSec * 1000;
+    this.grantBystanderGrace(former.id, next.id, nowMs);
 
     this.log?.write({ type: 'tag', t: this.tSec(), fromId: former.id, toId: next.id, x: tagX, y: tagY });
     this.broadcast({
@@ -512,11 +543,13 @@ export class Room {
       former.y = entrance.y;
       former.vx = 0;
       former.vy = 0;
-      former.graceUntil = nowMs + this.config.shift.formerGraceSec * 1000;
+      former.graceUntil = nowMs + shiftBalanceProfile(this.config, this.balancePlayerCount()).formerGraceSec * 1000;
     }
+    replacement.graceUntil = 0;
     this.seekerId = replacement.id;
     this.seekerSinceMs = nowMs;
     this.transferFreezeUntil = nowMs + this.config.shift.transferFreezeSec * 1000;
+    this.grantBystanderGrace(formerId ?? null, replacement.id, nowMs);
     this.log?.write({
       type: 'tag',
       reason: 'disconnect',
@@ -541,6 +574,14 @@ export class Room {
     if (this.seekerSinceMs <= 0) return;
     const elapsed = Math.max(0, nowMs - this.seekerSinceMs);
     this.seekerTimesMs.set(playerId, (this.seekerTimesMs.get(playerId) ?? 0) + elapsed);
+  }
+
+  private grantBystanderGrace(formerId: string | null, newSeekerId: string, nowMs: number): void {
+    const until = nowMs + this.config.shift.bystanderGraceSec * 1000;
+    for (const player of this.players.values()) {
+      if (player.id === formerId || player.id === newSeekerId || player.arrested) continue;
+      player.graceUntil = Math.max(player.graceUntil, until);
+    }
   }
 
   private updateBots(dtSec: number): void {
@@ -591,9 +632,9 @@ export class Room {
         b.targetY = 150 + Math.random() * 1300;
       }
       let speed = propulsionSpeed(p.v, this.config.move);
-      if (isSeeker) speed *= this.config.shift.seekerSpeedFactor;
+      if (isSeeker) speed *= shiftBalanceProfile(this.config, this.balancePlayerCount()).seekerSpeedFactor;
       if (p.carrying === 'globe') {
-        speed *= carrySpeedFactorForMode(this.config, this.mode, this.players.size);
+        speed *= carrySpeedFactorForMode(this.config, this.mode, this.balancePlayerCount());
       }
       const dx = b.targetX - p.x;
       const dy = b.targetY - p.y;
@@ -652,7 +693,7 @@ export class Room {
 
     // golden globe: co-op lift
     const g = this.globe;
-    const requiredLiftPlayers = liftPlayersForMode(this.config.lift.players, this.mode, this.players.size);
+    const requiredLiftPlayers = liftPlayersForMode(this.config.lift.players, this.mode, this.balancePlayerCount());
     if (g.state === 'idle') {
       const cands = [...this.players.values()].map((p) => ({
         id: p.id,
@@ -667,11 +708,12 @@ export class Room {
       const r = stepLiftCharge(g.charge, lifters.length, dtSec, this.config, requiredLiftPlayers);
       g.charge = r.charge;
       if (r.lifted) {
+        const carriers = selectLiftCarriers(lifters, g, requiredLiftPlayers);
         g.state = 'held';
-        g.carriers = lifters.map((l) => l.id);
+        g.carriers = carriers.map((carrier) => carrier.id);
         g.belowTalk = new Map();
-        for (const l of lifters) {
-          const p = this.players.get(l.id)!;
+        for (const carrier of carriers) {
+          const p = this.players.get(carrier.id)!;
           p.carrying = 'globe';
         }
       }
@@ -777,6 +819,7 @@ export class Room {
       vSeries: this.vSeries,
       vSeriesHz: 2,
       mode: this.mode,
+      runPlayerCount: this.runPlayerCount,
       tags: this.tags,
       tagCounts: Object.fromEntries(this.tagCounts),
       seekerTimesSec: Object.fromEntries(
@@ -848,6 +891,7 @@ export class Room {
       t: 'snap',
       at: nowMs,
       runStartedAt: this.startedAt > 0 ? this.startedAt : null,
+      runPlayerCount: this.runPlayerCount || this.players.size,
       players,
       lib: this.lib ? { x: this.lib.x, y: this.lib.y, mode: this.lib.mode } : null,
       books: this.books.map((b): BookSnap => ({ id: b.id, x: b.x, y: b.y, state: b.state, holder: b.holder })),
@@ -870,10 +914,10 @@ export class Room {
               this.config,
             ).length
           : 0,
-        requiredPlayers: liftPlayersForMode(this.config.lift.players, this.mode, this.players.size),
+        requiredPlayers: liftPlayersForMode(this.config.lift.players, this.mode, this.balancePlayerCount()),
         carriers: this.globe.carriers,
       } satisfies GlobeSnap,
-      remainSec: Math.max(0, this.config.run.timerSec - (nowMs - this.startedAt) / 1000),
+      remainSec: Math.max(0, this.activeRunTimerSec() - (nowMs - this.startedAt) / 1000),
       score: this.score,
       phase: this.phase,
       mode: this.mode,

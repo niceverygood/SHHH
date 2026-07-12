@@ -7,6 +7,7 @@ import {
   carryCentroid,
   liftPlayersForMode,
   carrySpeedFactorForMode,
+  selectLiftCarriers,
 } from './lift';
 import { defaultConfig as cfg } from '../config';
 
@@ -52,6 +53,14 @@ describe('stepLiftCharge', () => {
     r = stepLiftCharge(r.charge, cfg.lift.players - 1, 0.2, cfg);
     expect(r.charge).toBeLessThan(0.4);
     expect(r.lifted).toBe(false);
+  });
+});
+
+describe('selectLiftCarriers', () => {
+  it('keeps extra shouters free by selecting only the required nearest players', () => {
+    const candidates = [mk('far', 0.9, 120), mk('near-b', 0.9, 20), mk('near-a', 0.9, -20)];
+    expect(selectLiftCarriers(candidates, globe, 2).map((candidate) => candidate.id)).toEqual(['near-a', 'near-b']);
+    expect(candidates).toHaveLength(3); // selection does not mutate the shared candidate list
   });
 });
 

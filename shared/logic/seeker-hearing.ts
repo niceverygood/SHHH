@@ -38,8 +38,8 @@ export function audibleRunners(
   listener: HearingPoint,
   runners: HearingRunner[],
   cfg: GameConfig,
+  minEffective = cfg.shift.hearingMinEffective,
 ): AudibleRunner[] {
-  const minEffective = cfg.shift.hearingMinEffective;
   const intensitySpan = Math.max(0.001, cfg.band.shout - minEffective);
   const audible: AudibleRunner[] = [];
   for (const runner of runners) {
@@ -72,9 +72,15 @@ export function selectHearingTarget(candidates: AudibleRunner[], currentId: stri
   return strongest;
 }
 
-export function hearingCueIntervalSec(effective: number, cfg: GameConfig): number {
-  const minEffective = cfg.shift.hearingMinEffective;
+export function hearingCueIntervalSec(
+  effective: number,
+  cfg: GameConfig,
+  minEffective = cfg.shift.hearingMinEffective,
+  cadenceScale = 1,
+): number {
   const normalized = clamp01((effective - minEffective) / Math.max(0.001, cfg.band.shout - minEffective));
-  return cfg.shift.hearingCueMaxSec +
-    (cfg.shift.hearingCueMinSec - cfg.shift.hearingCueMaxSec) * normalized;
+  return (
+    cfg.shift.hearingCueMaxSec +
+    (cfg.shift.hearingCueMinSec - cfg.shift.hearingCueMaxSec) * normalized
+  ) * Math.max(0, cadenceScale);
 }

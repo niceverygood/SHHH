@@ -13,6 +13,7 @@ function snapshot(overrides: Partial<Snapshot> = {}): Snapshot {
     t: 'snap',
     at: 1_000,
     runStartedAt: 500,
+    runPlayerCount: 2,
     players: [],
     lib: null,
     books: [],
@@ -63,6 +64,7 @@ describe('NetClient shift mode state', () => {
     expect(net.mode).toBe('shift');
     expect(net.seekerId).toBe('player-b');
     expect(net.transferFreezeUntil).toBe(1_500);
+    expect(net.runPlayerCount).toBe(2);
     expect(net.sample(100).snap?.seekerId).toBe('player-b');
   });
 

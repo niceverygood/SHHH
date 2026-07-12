@@ -19,6 +19,7 @@ import { parrotPerch } from '../../../shared/map';
 import { readGameSettings, subscribeGameSettings } from '../ui/settings';
 import { SeekerHearing } from '../audio/seeker-hearing';
 import { carrySpeedFactorForMode } from '../../../shared/logic/lift';
+import { shiftBalanceProfile } from '../../../shared/logic/shift-balance';
 
 export class GameScene {
   world: World;
@@ -143,7 +144,7 @@ export class GameScene {
         this.net.isHost,
         () => this.net.start(),
         (mode) => this.net.setMode(mode),
-        this.net.players.length,
+        summary.runPlayerCount || Object.keys(summary.playerNames).length,
       );
     };
     this.net.handlers.onLobby = (players, _hostId, mode) => {
@@ -186,10 +187,18 @@ export class GameScene {
       this.dominoes.reset();
       this.parrot.reset();
       const shift = this.net.mode === 'shift';
-      this.hud.showToast(shift ? '사서 교대 근무 시작 · 당번에게 잡히지 마세요' : '새 원정 시작 · 조용히 움직이세요', 2800);
+      const runPlayerCount = this.net.runPlayerCount || this.net.players.length;
+      const shiftBalance = shiftBalanceProfile(this.cfg, runPlayerCount);
+      const shiftStartCopy = runPlayerCount === 2
+        ? `${shiftBalance.timerSec}초 태그 릴레이 · 책 점수 중심, 지구본은 도전 보너스`
+        : `${shiftBalance.timerSec}초 · 필요 인원만 운반하고 남는 러너는 미끼`;
+      this.hud.showToast(
+        shift ? `사서 교대 근무 시작 · ${shiftStartCopy}` : '새 원정 시작 · 조용히 움직이세요',
+        2800,
+      );
       this.renderer.announce(
         shift ? '사서 교대 근무' : '도서관 개장',
-        shift ? '잡히면 그 즉시 내가 반납 당번!' : '목소리가 곧 엔진입니다',
+        shift ? shiftStartCopy : '목소리가 곧 엔진입니다',
         shift ? '#ff7180' : '#75e0bd',
         2.2,
       );
@@ -207,8 +216,17 @@ export class GameScene {
       if (this.runEnded) return;
       const fromName = this.playerName(fromId);
       const toName = this.playerName(toId);
+      const shiftBalance = shiftBalanceProfile(this.cfg, this.net.runPlayerCount || this.net.players.length);
       this.prevSeekerId = toId;
-      this.tagImmunityHints.set(fromId, this.cfg.shift.formerGraceSec);
+      this.tagImmunityHints.set(fromId, shiftBalance.formerGraceSec);
+      for (const player of this.net.players) {
+        if (player.id !== fromId && player.id !== toId) {
+          this.tagImmunityHints.set(
+            player.id,
+            Math.max(this.tagImmunityHints.get(player.id) ?? 0, this.cfg.shift.bystanderGraceSec),
+          );
+        }
+      }
       this.tagFreezeRemainSec = Math.max(this.tagFreezeRemainSec, Math.max(0, freezeUntil - at) / 1000);
       this.player.frozen = true;
       this.sfx.tagTransfer();
@@ -285,6 +303,8 @@ export class GameScene {
     const mode = this.net.mode;
     const seekerId = this.net.seekerId;
     const selfIsSeeker = mode === 'shift' && seekerId === this.net.selfId;
+    const runPlayerCount = this.net.runPlayerCount || this.net.players.length;
+    const shiftBalance = shiftBalanceProfile(this.cfg, runPlayerCount);
 
     this.tagFreezeRemainSec = Math.max(0, this.tagFreezeRemainSec - dtSec);
     for (const [id, remain] of this.tagImmunityHints) {
@@ -311,8 +331,8 @@ export class GameScene {
           { ...this.input.dir, anchor: this.input.anchor },
           v,
           this.cfg,
-          selfIsSeeker ? this.cfg.shift.seekerSpeedFactor : 1,
-          carrySpeedFactorForMode(this.cfg, mode, this.net.players.length),
+          selfIsSeeker ? shiftBalance.seekerSpeedFactor : 1,
+          carrySpeedFactorForMode(this.cfg, mode, runPlayerCount),
         ) || dashed;
       });
       if (dashed) {
@@ -401,7 +421,7 @@ export class GameScene {
           this.renderer.burst(this.player.pos.x, this.player.pos.y, '#ffd86a', 10, 90);
         } else if (this.player.carrying === 'globe') {
           this.sfx.globeLift();
-          this.renderer.announce('영차 성공!', '모두 말 이상을 유지하세요', '#ffe073', 2);
+          this.renderer.announce('영차 성공!', '운반자만 말 이상을 유지하세요', '#ffe073', 2);
           this.renderer.shake(7, 0.22);
           this.renderer.burst(this.player.pos.x, this.player.pos.y, '#ffe073', 22, 140);
         }
@@ -484,6 +504,8 @@ export class GameScene {
         .filter((player) => !player.self && player.role === 'runner')
         .map((player) => ({ id: player.id, x: player.x, y: player.y, v: player.v })),
       this.cfg,
+      shiftBalance.hearingMinEffective,
+      shiftBalance.hearingCadenceScale,
     );
     if (hearingCue) {
       // Replace rather than stack: one broad direction-only cue stays readable on a stream and

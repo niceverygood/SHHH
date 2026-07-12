@@ -72,4 +72,13 @@ describe('player-seeker hearing', () => {
     cfg.shift.hearingMinEffective = 0;
     expect(audibleRunners({ x: 0, y: 0 }, [{ id: 'silent', x: 10, y: 0, v: 0 }], cfg)).toEqual([]);
   });
+
+  it('supports a quieter and slower two-player hearing profile', () => {
+    const runner = [{ id: 'edge-hum', x: 260, y: 0, v: 0.2 }];
+    expect(audibleRunners({ x: 0, y: 0 }, runner, defaultConfig)).toHaveLength(1);
+    expect(audibleRunners({ x: 0, y: 0 }, runner, defaultConfig, 0.03)).toHaveLength(0);
+    const normalCadence = hearingCueIntervalSec(0.2, defaultConfig, 0.02, 1);
+    const duoCadence = hearingCueIntervalSec(0.2, defaultConfig, 0.03, 1.25);
+    expect(duoCadence).toBeGreaterThan(normalCadence);
+  });
 });

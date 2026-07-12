@@ -34,7 +34,14 @@ export const CONFIG_BOUNDS: Record<string, NumericBounds> = {
   'shift.tagRadius': { min: 10, max: 160, step: 1 },
   'shift.transferFreezeSec': { min: 0.1, max: 2, step: 0.05 },
   'shift.formerGraceSec': { min: 0, max: 15, step: 0.1 },
+  'shift.duoFormerGraceSec': { min: 0, max: 15, step: 0.1 },
+  'shift.bystanderGraceSec': { min: 0, max: 5, step: 0.1 },
   'shift.seekerSpeedFactor': { min: 0.5, max: 2, step: 0.05 },
+  'shift.duoSeekerSpeedFactor': { min: 0.5, max: 2, step: 0.01 },
+  'shift.duoTimerSec': { min: 1, max: 1200, step: 1 },
+  'shift.trioTimerSec': { min: 1, max: 1200, step: 1 },
+  'shift.duoHearingMinEffective': { min: 0, max: 0.5, step: 0.005 },
+  'shift.duoHearingCadenceScale': { min: 1, max: 2, step: 0.05 },
   'shift.disconnectTransferSec': { min: 0, max: 15, step: 0.5 },
   'shift.hearingMinEffective': { min: 0, max: 0.5, step: 0.005 },
   'shift.hearingCueMinSec': { min: 0.05, max: 2, step: 0.05 },
@@ -67,7 +74,13 @@ export const CONFIG_BOUNDS: Record<string, NumericBounds> = {
   'world.pickupRadius': { min: 5, max: 100, step: 1 },
 };
 
-const INTEGER_PATHS = new Set(['lift.players', 'spike.minPlayersCap', 'net.sendHz']);
+const INTEGER_PATHS = new Set([
+  'shift.duoTimerSec',
+  'shift.trioTimerSec',
+  'lift.players',
+  'spike.minPlayersCap',
+  'net.sendHz',
+]);
 
 export function isGameConfigWithinBounds(config: GameConfig): boolean {
   if (!numericLeavesAreBounded(config as unknown as Record<string, unknown>)) return false;

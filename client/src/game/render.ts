@@ -741,7 +741,7 @@ export class Renderer {
       this.roundRect(ctx, g.x - 73, g.y + 61, 146 * progress, 8, 4, '#ff666d');
       this.labelOn(
         ctx,
-        `${g.requiredPlayers}명 모여 고함 유지 · ${g.inLiftZoneCount}/${g.requiredPlayers}`,
+        `${g.requiredPlayers}명만 고함 유지 · ${Math.min(g.inLiftZoneCount, g.requiredPlayers)}/${g.requiredPlayers} · 나머지는 미끼`,
         g.x,
         g.y + 91,
         g.inLiftZoneCount >= g.requiredPlayers ? '#ff8b8f' : '#f6d789',
@@ -749,7 +749,7 @@ export class Renderer {
         800,
       );
     } else if (g.held) {
-      this.labelOn(ctx, '운반 중 · 모두 말 이상 유지!', g.x, g.y + 72, '#ff8b8f', 13, 900);
+      this.labelOn(ctx, '운반 중 · 운반자만 말 이상 유지!', g.x, g.y + 72, '#ff8b8f', 13, 900);
     }
   }
 

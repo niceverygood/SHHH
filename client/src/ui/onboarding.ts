@@ -46,14 +46,14 @@ const STEPS: HowToStep[] = [
   {
     kicker: '03 · 함께 영차',
     title: '외치고, 버티고, 반납 트럭으로',
-    copy: '책은 주워서 출구에 넣고, 황금 지구본은 두 명 이상이 가까이서 함께 외쳐야 듭니다. 운반 중 목소리가 작아지면 그대로 추락합니다.',
+    copy: '책은 주워서 출구에 넣고, 황금 지구본은 화면에 표시된 필요 인원만 가까이서 외치면 듭니다. 남는 러너는 미끼가 되고, 운반자의 목소리가 작아지면 그대로 추락합니다.',
     visual: `
       <div class="howto-heist" aria-hidden="true">
         <span class="heist-player">• •</span><span class="heist-globe">◎</span><span class="heist-player">• •</span>
         <span class="heist-arrow">→</span><span class="heist-truck">반납 트럭</span>
       </div>`,
     tips: [
-      { key: '함께 고함', text: '지구본 들기' },
+      { key: '필요 인원만 고함', text: '나머지는 술래 미끼' },
       { key: '말 이상 유지', text: '운반 중 떨어뜨리지 않기' },
       { key: '🎧', text: '헤드폰 + 디스코드 필수' },
     ],
