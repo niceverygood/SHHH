@@ -12,12 +12,14 @@ export class Parrot {
   private proc: ScriptProcessorNode | null = null;
   private armed: { playAtMs: number; snapshot: Float32Array | null } | null = null;
   private cooldownUntil = 0;
+  private bufferSec: number;
 
   constructor(
     private micNode: { ctx: AudioContext; source: MediaStreamAudioSourceNode } | null,
     private sfx: Sfx,
     bufferSec: number,
   ) {
+    this.bufferSec = bufferSec;
     if (micNode) {
       const { ctx, source } = micNode;
       this.ring = new Float32Array(Math.floor(ctx.sampleRate * bufferSec));
@@ -37,6 +39,15 @@ export class Parrot {
       mute.gain.value = 0;
       this.proc.connect(mute).connect(ctx.destination);
     }
+  }
+
+  // Resize the local-only rolling buffer when the host tunes parrot.bufferSec live.
+  setBufferSec(bufferSec: number): void {
+    if (!this.micNode || !Number.isFinite(bufferSec) || bufferSec <= 0 || bufferSec === this.bufferSec) return;
+    this.bufferSec = bufferSec;
+    this.ring = new Float32Array(Math.floor(this.micNode.ctx.sampleRate * bufferSec));
+    this.writeIdx = 0;
+    this.armed = null;
   }
 
   // Returns seconds until playback if armed, else null. Emits squawk via callbacks at fire time.
@@ -66,6 +77,14 @@ export class Parrot {
       showMemorized();
     }
     return this.armed ? cfg.parrot.delaySec : null;
+  }
+
+  // Cancel pending playback and discard the previous run's local-only recording.
+  reset(): void {
+    this.armed = null;
+    this.cooldownUntil = 0;
+    this.writeIdx = 0;
+    this.ring?.fill(0);
   }
 
   private snapshotRing(): Float32Array | null {

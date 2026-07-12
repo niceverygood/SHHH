@@ -75,7 +75,7 @@ export class GameScene {
     this.parrot = new Parrot(mic.getStreamNode(), this.sfx, this.cfg.parrot.bufferSec);
 
     this.net.handlers.onNoise = (x, y, loudness, kind, by) => {
-      this.pulses.push({ x, y, loudness, kind, age: 0, life: 1.2 });
+      this.pulses.push({ x, y, loudness, kind, age: 0, life: 1.2, spawned: false });
       if (kind === 'squawk' && by !== this.net.selfId) this.sfx.squawk(); // visual SQUAWK + sound for others
     };
     this.onArrestSfx = () => this.sfx.thump();
@@ -88,15 +88,18 @@ export class GameScene {
 
     this.net.handlers.onConfig = (config) => {
       this.cfg = config;
+      this.player.setRadius(config.world.playerRadius);
+      this.parrot.setBufferSec(config.parrot.bufferSec);
       this.panel.refresh();
     };
     this.net.handlers.onEnded = (summary) => {
-      this.endScreen.onSurveySubmit = (clipMoment, fun) => {
-        void fetch('/api/survey', {
+      this.endScreen.onSurveySubmit = async (clipMoment, fun) => {
+        const response = await fetch('/api/survey', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ sessionId: summary.sessionId, playerId: this.net.selfId, clipMoment, fun }),
         });
+        if (!response.ok) throw new Error(`Survey save failed: HTTP ${response.status}`);
       };
       this.endScreen.show(this.root, summary, this.net.isHost, () => this.net.start());
     };
@@ -105,8 +108,15 @@ export class GameScene {
       this.endScreen.hide();
       this.pulses = [];
       this.arrestAnim = null;
+      this.parrotRemain = null;
+      this.prevLibMode = null;
       this.player.frozen = false;
+      this.player.carrying = null;
       this.player.teleport(this.spawnPos().x, this.spawnPos().y);
+      this.renderer.reset();
+      this.dominoes.reset();
+      this.parrot.reset();
+      this.hud.showToast('새 원정 시작 · 조용히 움직이세요', 2800);
     };
     this.net.handlers.onArrest = (playerId) => {
       if (playerId !== this.net.selfId) return;

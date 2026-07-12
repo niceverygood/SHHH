@@ -1,83 +1,214 @@
-// End-of-run screen: score, arrests, spikes-per-10min, spike timeline sparkline, host restart.
-// (Survey modal hooks in here — Phase 6.)
+// End-of-run results UI: score telemetry, high-DPI spike timeline, survey delivery, and restart controls.
 import type { EndSummary } from '../../../shared/protocol';
 
 export class EndScreen {
   private el: HTMLDivElement | null = null;
-  onSurveySubmit: ((clipMoment: string, fun: number) => void) | null = null;
+  // Compatibility fallback for callers that mount EndScreen without the app's playerId dataset.
+  onSurveySubmit: ((clipMoment: string, fun: number) => void | Promise<void>) | null = null;
 
   show(root: HTMLElement, summary: EndSummary, isHost: boolean, onRestart: () => void): void {
     this.hide();
-    const per10 = summary.spikesPer10Min;
+    const success = summary.reason === 'globe-banked';
     const el = document.createElement('div');
-    el.style.cssText =
-      'position:absolute;inset:0;background:rgba(10,10,14,0.88);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;z-index:20;';
+    el.className = 'end-screen';
     el.innerHTML = `
-      <h1 style="margin:0;">런 종료 — ${summary.reason === 'globe-banked' ? '🏆 지구본 반출 성공!' : '⏰ 시간 만료'}</h1>
-      <div style="font-size:22px;">점수 <b style="color:#f0c040;">${summary.score}</b> · 체포 <b style="color:#e05050;">${summary.arrests}회</b></div>
-      <div style="font-size:17px;">집단 웃음 스파이크: <b>${summary.spikeTimesSec.length}회</b> (10분당 ${per10.toFixed(1)}회)</div>
-      <canvas data-r="spark" width="480" height="70" style="background:#1c1c23;border:1px solid #333;border-radius:6px;"></canvas>
-      <div data-r="survey"></div>
-      <div style="display:flex;gap:10px;margin-top:8px;">
-        ${isHost ? '<button data-b="restart" style="font-size:18px;padding:12px 30px;cursor:pointer;">한 판 더!</button>' : '<span style="color:#999;">호스트가 재시작할 수 있습니다…</span>'}
-      </div>`;
+      <section class="end-card" aria-label="런 결과">
+        <p class="end-kicker">${success ? 'MISSION COMPLETE' : 'LIBRARY CLOSED'}</p>
+        <h1 class="end-title">${success ? '🏆 황금 지구본 반출 성공!' : '⏰ 오늘 밤 영업 종료'}</h1>
+
+        <div class="summary-grid">
+          <div class="summary-stat summary-stat--gold"><span>최종 점수</span><strong>${summary.score}</strong></div>
+          <div class="summary-stat summary-stat--coral"><span>체포</span><strong>${summary.arrests}회</strong></div>
+          <div class="summary-stat summary-stat--mint"><span>10분당 집단 스파이크</span><strong>${summary.spikesPer10Min.toFixed(1)}회</strong></div>
+        </div>
+
+        <section class="spark-card" aria-label="목소리 타임라인">
+          <p class="spark-title">전원 최대 볼륨 타임라인 · 빨간 점은 집단 스파이크 ${summary.spikeTimesSec.length}회</p>
+          <canvas class="spark-canvas" data-r="spark" role="img" aria-label="런 중 전원 최대 볼륨 그래프"></canvas>
+        </section>
+
+        <div data-r="survey"></div>
+
+        <div class="end-actions">
+          ${
+            isHost
+              ? '<button class="ui-button ui-button--large" type="button" data-b="restart">한 판 더!</button>'
+              : '<span class="end-wait">설문을 마치고 호스트의 재시작을 기다려주세요…</span>'
+          }
+        </div>
+      </section>`;
     root.appendChild(el);
     this.el = el;
-    this.drawSparkline(
-      el.querySelector('[data-r=spark]') as HTMLCanvasElement,
-      summary,
+
+    this.drawSparkline(el.querySelector('[data-r=spark]') as HTMLCanvasElement, summary);
+    this.mountSurvey(
+      el.querySelector('[data-r=survey]') as HTMLElement,
+      summary.sessionId,
+      root.dataset.playerId,
     );
-    el.querySelector('[data-b=restart]')?.addEventListener('click', onRestart);
-    this.mountSurvey(el.querySelector('[data-r=survey]') as HTMLElement);
+    el.querySelector('[data-b=restart]')?.addEventListener('click', onRestart, { once: true });
   }
 
-  // group-max V timeline with spike markers
-  private drawSparkline(cv: HTMLCanvasElement, s: EndSummary): void {
-    const ctx = cv.getContext('2d')!;
-    ctx.clearRect(0, 0, cv.width, cv.height);
-    const n = s.vSeries.length;
-    ctx.strokeStyle = '#5fb85f';
-    ctx.lineWidth = 1.5;
-    ctx.beginPath();
-    for (let i = 0; i < n; i++) {
-      const x = (i / Math.max(1, n - 1)) * (cv.width - 8) + 4;
-      const y = cv.height - 6 - s.vSeries[i] * (cv.height - 12);
-      i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
-    }
-    if (n > 0) ctx.stroke();
-    // spike markers
-    ctx.fillStyle = '#e05050';
-    for (const t of s.spikeTimesSec) {
-      const x = (t / Math.max(1, s.durationSec)) * (cv.width - 8) + 4;
+  private drawSparkline(canvas: HTMLCanvasElement, summary: EndSummary): void {
+    const width = Math.max(480, Math.round(canvas.getBoundingClientRect().width || 720));
+    const height = 82;
+    const dpr = Math.max(1, window.devicePixelRatio || 1);
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    const ctx = canvas.getContext('2d')!;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, width, height);
+
+    const padX = 6;
+    const chartTop = 7;
+    const chartBottom = height - 14;
+    const chartHeight = chartBottom - chartTop;
+    const n = summary.vSeries.length;
+
+    ctx.strokeStyle = 'rgba(255,255,255,0.09)';
+    ctx.lineWidth = 1;
+    for (const fraction of [0.25, 0.5, 0.75]) {
+      const y = chartBottom - fraction * chartHeight;
       ctx.beginPath();
-      ctx.arc(x, 10, 4, 0, Math.PI * 2);
+      ctx.moveTo(padX, y);
+      ctx.lineTo(width - padX, y);
+      ctx.stroke();
+    }
+
+    if (n > 0) {
+      const points = summary.vSeries.map((value, index) => ({
+        x: padX + (index / Math.max(1, n - 1)) * (width - padX * 2),
+        y: chartBottom - Math.max(0, Math.min(1, value)) * chartHeight,
+      }));
+      const gradient = ctx.createLinearGradient(0, chartTop, 0, chartBottom);
+      gradient.addColorStop(0, 'rgba(255,107,107,0.32)');
+      gradient.addColorStop(1, 'rgba(112,223,178,0.03)');
+      ctx.beginPath();
+      ctx.moveTo(points[0].x, chartBottom);
+      for (const point of points) ctx.lineTo(point.x, point.y);
+      ctx.lineTo(points[points.length - 1].x, chartBottom);
+      ctx.closePath();
+      ctx.fillStyle = gradient;
+      ctx.fill();
+
+      ctx.strokeStyle = '#70dfb2';
+      ctx.lineWidth = 2;
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      points.forEach((point, index) => (index === 0 ? ctx.moveTo(point.x, point.y) : ctx.lineTo(point.x, point.y)));
+      ctx.stroke();
+    } else {
+      ctx.fillStyle = '#8d99ad';
+      ctx.font = '12px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('타임라인 데이터가 없습니다.', width / 2, height / 2);
+    }
+
+    ctx.fillStyle = '#ff6b6b';
+    for (const timeSec of summary.spikeTimesSec) {
+      const x = padX + (timeSec / Math.max(1, summary.durationSec)) * (width - padX * 2);
+      ctx.beginPath();
+      ctx.arc(x, chartTop + 4, 4, 0, Math.PI * 2);
       ctx.fill();
     }
-    ctx.fillStyle = '#777';
-    ctx.font = '11px sans-serif';
+
+    ctx.fillStyle = '#748197';
+    ctx.font = '10px sans-serif';
     ctx.textAlign = 'left';
-    ctx.fillText(n > 0 ? '전원 최대 V 타임라인 · 빨간 점 = 집단 스파이크' : '(타임라인 데이터 없음)', 6, cv.height - 4);
+    ctx.fillText('시작', padX, height - 2);
+    ctx.textAlign = 'right';
+    ctx.fillText(`${Math.round(summary.durationSec)}초`, width - padX, height - 2);
   }
 
-  private mountSurvey(host: HTMLElement): void {
-    if (!this.onSurveySubmit) return;
+  private mountSurvey(host: HTMLElement, sessionId: string, playerId: string | undefined): void {
     host.innerHTML = `
-      <div style="display:flex;flex-direction:column;gap:6px;align-items:center;background:#1e1e26;padding:12px 18px;border-radius:8px;margin-top:6px;">
-        <div style="font-size:14px;color:#ccc;">클립으로 잘라 친구에게 보내고 싶은 순간이 있었나요? 있었다면 어떤 순간?</div>
-        <textarea data-i="clip" rows="2" style="width:380px;font-size:13px;"></textarea>
-        <div style="font-size:14px;color:#ccc;">재미: <span data-r="funset">
-          ${[1, 2, 3, 4, 5].map((i) => `<button data-fun="${i}" style="font-size:15px;padding:4px 10px;cursor:pointer;">${i}</button>`).join('')}
-        </span></div>
-        <div data-r="done" style="color:#5fb85f;font-size:13px;"></div>
-      </div>`;
-    host.querySelectorAll('[data-fun]').forEach((b) =>
-      b.addEventListener('click', () => {
-        const fun = Number((b as HTMLElement).dataset.fun);
-        const clip = (host.querySelector('[data-i=clip]') as HTMLTextAreaElement).value;
-        this.onSurveySubmit?.(clip, fun);
-        (host.querySelector('[data-r=done]') as HTMLElement).textContent = '제출 완료. 감사합니다!';
+      <section class="survey-card" aria-label="플레이테스트 설문">
+        <h2 class="survey-title">30초 플레이테스트 설문</h2>
+        <p class="survey-question">클립으로 잘라 친구에게 보내고 싶은 순간이 있었나요? 있었다면 어떤 순간이었나요?</p>
+        <textarea class="ui-textarea" data-i="clip" rows="2" maxlength="2000"
+          placeholder="예: 지구본을 들자마자 모두 웃어서 떨어뜨린 순간"></textarea>
+
+        <p class="survey-question">이번 판은 얼마나 재미있었나요?</p>
+        <div class="rating-row">
+          <span class="rating-edge">전혀 아님</span>
+          <div class="rating-buttons" data-r="ratings">
+            ${[1, 2, 3, 4, 5]
+              .map(
+                (rating) =>
+                  `<button class="rating-button" type="button" data-fun="${rating}" aria-pressed="false" aria-label="재미 ${rating}점">${rating}</button>`,
+              )
+              .join('')}
+          </div>
+          <span class="rating-edge">매우 재미있음</span>
+        </div>
+
+        <div class="survey-footer">
+          <div class="survey-result" data-r="result" role="status" aria-live="polite">점수를 선택하면 제출할 수 있습니다.</div>
+          <button class="ui-button ui-button--gold" type="button" data-b="submit" disabled>설문 제출</button>
+        </div>
+      </section>`;
+
+    const textarea = host.querySelector('[data-i=clip]') as HTMLTextAreaElement;
+    const submitButton = host.querySelector('[data-b=submit]') as HTMLButtonElement;
+    const resultEl = host.querySelector('[data-r=result]') as HTMLElement;
+    const ratingButtons = Array.from(host.querySelectorAll<HTMLButtonElement>('[data-fun]'));
+    let selectedFun: number | null = null;
+    let submitting = false;
+    let submitted = false;
+
+    ratingButtons.forEach((button) =>
+      button.addEventListener('click', () => {
+        if (submitting || submitted) return;
+        selectedFun = Number(button.dataset.fun);
+        ratingButtons.forEach((candidate) => {
+          const selected = candidate === button;
+          candidate.classList.toggle('is-selected', selected);
+          candidate.setAttribute('aria-pressed', String(selected));
+        });
+        submitButton.disabled = false;
+        resultEl.className = 'survey-result';
+        resultEl.textContent = `${selectedFun}점을 선택했습니다.`;
       }),
     );
+
+    submitButton.addEventListener('click', async () => {
+      if (selectedFun === null || submitting || submitted) return;
+      submitting = true;
+      submitButton.disabled = true;
+      submitButton.textContent = '전송 중…';
+      ratingButtons.forEach((button) => (button.disabled = true));
+      textarea.disabled = true;
+      resultEl.className = 'survey-result';
+      resultEl.textContent = '응답을 안전하게 저장하고 있습니다…';
+
+      try {
+        if (playerId !== undefined) {
+          const response = await fetch('/api/survey', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ sessionId, playerId, clipMoment: textarea.value.trim(), fun: selectedFun }),
+          });
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        } else if (this.onSurveySubmit) {
+          await this.onSurveySubmit(textarea.value.trim(), selectedFun);
+        } else {
+          throw new Error('설문 전송 정보를 찾지 못했습니다.');
+        }
+
+        submitted = true;
+        resultEl.className = 'survey-result is-success';
+        resultEl.textContent = '제출 완료! 플레이테스트에 참여해주셔서 감사합니다.';
+        submitButton.textContent = '제출 완료';
+      } catch {
+        submitting = false;
+        textarea.disabled = false;
+        ratingButtons.forEach((button) => (button.disabled = false));
+        submitButton.disabled = false;
+        submitButton.textContent = '다시 제출';
+        resultEl.className = 'survey-result is-error';
+        resultEl.textContent = '저장하지 못했습니다. 연결을 확인하고 다시 제출해주세요.';
+      }
+    });
   }
 
   hide(): void {

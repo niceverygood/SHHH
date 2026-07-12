@@ -80,4 +80,71 @@ describe('room + state sync', () => {
     a.close();
     b.close();
   });
+
+  it('rejects malformed public messages without killing the connection or server', async () => {
+    const c = new TestClient(port);
+    await c.open();
+
+    const expectRejected = async (raw: string) => {
+      const before = c.messages.filter((m) => m.t === 'error').length;
+      c.ws.send(raw);
+      const t0 = Date.now();
+      while (c.messages.filter((m) => m.t === 'error').length === before) {
+        if (Date.now() - t0 > 2000) throw new Error('invalid message was not rejected');
+        await sleep(10);
+      }
+    };
+
+    // Invalid JSON and a non-string room code used to reach unchecked property access.
+    await expectRejected('{');
+    await expectRejected(JSON.stringify({ t: 'join', code: null, name: 'C' }));
+
+    // The same socket can still create and run a room after rejected input.
+    c.send({ t: 'create', name: 'C' });
+    await c.waitFor((m) => m.t === 'joined');
+    c.send({ t: 'start' });
+    await c.waitFor((m) => m.t === 'started');
+
+    // A partial config previously replaced the authoritative config and crashed the next tick.
+    await expectRejected(JSON.stringify({ t: 'config', config: null }));
+    await expectRejected(JSON.stringify({ t: 'config', config: { run: { timerSec: 1 } } }));
+    // JSON accepts an overflowing exponent as Infinity; state and event primitives must stay finite.
+    await expectRejected('{"t":"state","x":1e400,"y":0,"vx":0,"vy":0,"v":0.5}');
+    await expectRejected(JSON.stringify({ t: 'noise', x: 0, y: 0, loudness: 1, kind: 'not-a-kind' }));
+    await expectRejected(JSON.stringify({ t: 'domino', rowId: 'row-west', index: 999, dir: 1 }));
+    await expectRejected(JSON.stringify({ t: 'botsShout', on: 'yes' }));
+
+    c.send({ t: 'state', x: 500, y: 600, vx: 0, vy: 0, v: 0.4 });
+    const alive = (await c.waitFor(
+      (m) => m.t === 'snap' && m.players.some((p) => p.id === c.selfId && p.x === 500 && p.v === 0.4),
+      3000,
+    )) as Snapshot;
+    expect(alive.phase).toBe('running');
+    c.close();
+  });
+
+  it('rejects joining a run already in progress instead of trapping the client in lobby', async () => {
+    const host = new TestClient(port);
+    const late = new TestClient(port);
+    await Promise.all([host.open(), late.open()]);
+
+    host.send({ t: 'create', name: 'HOST' });
+    await host.waitFor((m) => m.t === 'joined');
+    host.send({ t: 'start' });
+    await host.waitFor((m) => m.t === 'started');
+
+    late.send({ t: 'join', code: host.code, name: 'LATE' });
+    const rejected = await late.waitFor((m) => m.t === 'error');
+    expect(rejected).toMatchObject({ t: 'error' });
+    if (rejected.t === 'error') expect(rejected.msg).toContain('진행 중');
+    expect(late.messages.some((m) => m.t === 'joined')).toBe(false);
+
+    // Rejection leaves the connection unassigned and usable for a different room.
+    late.send({ t: 'create', name: 'LATE' });
+    await late.waitFor((m) => m.t === 'joined');
+    expect(late.code).not.toBe(host.code);
+
+    host.close();
+    late.close();
+  });
 });

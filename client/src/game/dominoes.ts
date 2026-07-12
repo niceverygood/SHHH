@@ -81,6 +81,28 @@ export class Dominoes {
     Matter.Body.setAngularVelocity(b, dir * 0.25);
   }
 
+  // Restore every shelf row and its trigger bookkeeping for a fresh run.
+  reset(): void {
+    for (const row of dominoRows) {
+      const bodies = this.blocks.get(row.id);
+      if (!bodies) continue;
+      for (let i = 0; i < bodies.length; i++) {
+        const body = bodies[i];
+        Matter.Sleeping.set(body, false);
+        Matter.Body.setPosition(body, { x: row.start.x + i * row.spacing, y: row.start.y });
+        Matter.Body.setAngle(body, 0);
+        Matter.Body.setVelocity(body, { x: 0, y: 0 });
+        Matter.Body.setAngularVelocity(body, 0);
+        body.force.x = 0;
+        body.force.y = 0;
+        body.torque = 0;
+      }
+    }
+    this.lastTriggerSent.clear();
+    this.cascadeOwnedUntil = 0;
+    this.lastNoiseAt = 0;
+  }
+
   views(): DominoView[] {
     const out: DominoView[] = [];
     for (const [rowId, bodies] of this.blocks) {

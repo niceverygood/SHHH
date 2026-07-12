@@ -1,8 +1,9 @@
-// Client entrypoint: title -> mic/calibration -> room create/join -> lobby -> networked game.
+// Client entrypoint and product UI flow: title -> calibration -> room -> lobby -> networked game.
 import { RealMic, FakeMic, type MicSource } from './audio/mic';
 import { runCalibration } from './audio/calibration';
 import { NetClient } from './net/client';
 import { GameScene } from './game/scene';
+import { defaultConfig } from '../../shared/config';
 
 const app = document.getElementById('app')!;
 const params = new URLSearchParams(location.search);
@@ -10,65 +11,141 @@ const useFakeMic = params.get('fakemic') === '1' || params.has('fakescript');
 
 function el(html: string): HTMLDivElement {
   const d = document.createElement('div');
-  d.innerHTML = html;
+  d.innerHTML = html.trim();
   return d.firstElementChild as HTMLDivElement;
 }
 
-const screenStyle =
-  'display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;gap:14px;';
+function escapeHtml(value: string): string {
+  return value.replace(/[&<>'"]/g, (char) => {
+    const entities: Record<string, string> = {
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      "'": '&#39;',
+      '"': '&quot;',
+    };
+    return entities[char];
+  });
+}
+
+function errorMessage(error: unknown): string {
+  return error instanceof Error && error.message ? error.message : String(error);
+}
 
 async function titleScreen(): Promise<MicSource> {
   return new Promise((resolve) => {
     const screen = el(`
-      <div style="${screenStyle}">
-        <h1 style="font-size:44px;margin:0;">쉿! <span style="font-size:20px;color:#888;">(SHHH!) 그레이박스</span></h1>
-        <p style="max-width:480px;text-align:center;color:#aaa;line-height:1.6;">
-          목소리 크기가 이동 동력입니다. 허밍=저속, 말=보통, 고함=대시.<br/>
-          모든 소리는 소음 파동이 되어 사서 '미스 쉿'을 부릅니다. 웃음소리도 소음입니다.
-        </p>
-        <p style="color:#7ab0e0;font-size:13px;">🔒 원본 음성은 절대 이 기기를 떠나지 않습니다. 볼륨 수치만 전송됩니다.</p>
-        <button data-b="mic" style="font-size:18px;padding:12px 28px;cursor:pointer;">🎤 마이크로 시작</button>
-        <button data-b="fake" style="font-size:13px;padding:8px 16px;cursor:pointer;color:#888;">키보드 가짜마이크로 시작 (J=말, K=고함)</button>
-      </div>`);
+      <main class="flow-screen" aria-label="쉿 게임 시작 화면">
+        <section class="flow-card flow-card--hero">
+          <header class="flow-header">
+            <p class="eyebrow">4인 협동 심야 도서관 탈출극</p>
+            <h1 class="brand-title">쉿!</h1>
+            <span class="brand-en">SHHH!</span>
+            <p class="flow-copy">
+              목소리가 곧 엔진입니다. 살금살금 허밍하고, 함께 외치고,<br />
+              웃음이 터지기 전에 미스 쉿에게서 전리품을 반납 트럭까지 옮기세요.
+            </p>
+          </header>
+
+          <div class="mechanic-row" aria-label="핵심 조작">
+            <div class="mechanic-chip"><strong>허밍 = 이동</strong><span>WASD로 방향을 잡아요</span></div>
+            <div class="mechanic-chip"><strong>고함 = 대시</strong><span>빠르지만 아주 시끄러워요</span></div>
+            <div class="mechanic-chip"><strong>웃음 = 위험</strong><span>모든 소리가 미스 쉿을 불러요</span></div>
+          </div>
+
+          <div class="privacy-note">
+            <span aria-hidden="true">🔒</span>
+            <span>원본 음성은 절대 이 기기를 떠나지 않습니다. 정규화된 볼륨 수치만 전송됩니다.</span>
+          </div>
+
+          <div class="button-row">
+            <button class="ui-button ui-button--large" type="button" data-b="mic">🎤 마이크 열고 시작</button>
+          </div>
+          <div class="form-error" data-r="err" role="alert"></div>
+
+          <details class="dev-entry">
+            <summary>마이크 없이 테스트</summary>
+            <button class="ui-button ui-button--secondary" type="button" data-b="fake">
+              키보드 가짜마이크 · J 말 / K 고함
+            </button>
+          </details>
+        </section>
+      </main>`);
     app.appendChild(screen);
+
+    const micButton = screen.querySelector('[data-b=mic]') as HTMLButtonElement;
+    const fakeButton = screen.querySelector('[data-b=fake]') as HTMLButtonElement;
+    const errorEl = screen.querySelector('[data-r=err]') as HTMLElement;
     const finish = (mic: MicSource) => {
       screen.remove();
       resolve(mic);
     };
-    screen.querySelector('[data-b=mic]')!.addEventListener('click', async () => {
+
+    micButton.addEventListener('click', async () => {
       // AudioContext must start inside this click gesture.
       const mic = new RealMic();
+      micButton.disabled = true;
+      micButton.textContent = '마이크 여는 중…';
+      errorEl.textContent = '';
       try {
         await mic.start();
         finish(mic);
-      } catch (e) {
-        alert('마이크 접근 실패: ' + e);
+      } catch (error) {
+        micButton.disabled = false;
+        micButton.textContent = '🎤 마이크 다시 열기';
+        errorEl.textContent = `마이크를 열지 못했습니다. 브라우저 권한을 확인해주세요. (${errorMessage(error)})`;
       }
     });
-    screen
-      .querySelector('[data-b=fake]')!
-      .addEventListener('click', () => finish(new FakeMic(params.get('fakescript') ?? undefined)));
+    fakeButton.addEventListener('click', () => finish(new FakeMic(params.get('fakescript') ?? undefined)));
+
     if (useFakeMic) finish(new FakeMic(params.get('fakescript') ?? undefined)); // harness auto-start
   });
 }
 
 async function calibrationScreen(mic: RealMic): Promise<void> {
-  const { defaultConfig } = await import('../../shared/config');
   while (true) {
     const screen = el(`
-      <div style="${screenStyle}">
-        <h2>마이크 캘리브레이션</h2>
-        <div data-r="msg" style="font-size:18px;color:#ddd;">준비…</div>
-        <div style="width:360px;height:14px;background:#2a2a33;border-radius:7px;overflow:hidden;">
-          <div data-r="prog" style="height:100%;width:0%;background:#7ab0e0;"></div>
-        </div>
-        <div style="width:360px;height:10px;background:#2a2a33;border-radius:5px;overflow:hidden;">
-          <div data-r="lvl" style="height:100%;width:0%;background:#5fb85f;"></div>
-        </div>
-        <div data-r="retry" style="display:none;"><button style="padding:8px 20px;cursor:pointer;">다시 시도</button></div>
-      </div>`);
+      <main class="flow-screen" aria-label="마이크 캘리브레이션">
+        <section class="flow-card flow-card--compact">
+          <header class="flow-header">
+            <p class="eyebrow">목소리 엔진 준비</p>
+            <h2 class="flow-title">마이크 캘리브레이션</h2>
+            <p class="flow-copy">조용한 소리와 평소 말소리를 구분해 이동 속도를 맞춥니다.</p>
+          </header>
+
+          <div class="calibration-steps" aria-label="캘리브레이션 단계">
+            <div class="calibration-step is-active" data-step="quiet">1 · 조용히 있기</div>
+            <div class="calibration-step" data-step="speech">2 · 평소처럼 말하기</div>
+          </div>
+
+          <div class="calibration-message" data-r="msg" aria-live="polite">준비 중…</div>
+
+          <div class="meter-block">
+            <div class="meter-label"><span>단계 진행</span><span>3초</span></div>
+            <div class="progress-track" role="progressbar" aria-label="단계 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="progress-fill" data-r="prog"></div>
+            </div>
+          </div>
+
+          <div class="meter-block">
+            <div class="meter-label"><span>현재 입력</span><span>마이크 레벨</span></div>
+            <div class="level-track" aria-hidden="true"><div class="level-fill" data-r="lvl"></div></div>
+          </div>
+
+          <div class="info-note info-note--gold" style="margin-top:18px;">
+            헤드폰을 쓰고 디스코드 음성이 마이크로 다시 들어가지 않게 해주세요.
+          </div>
+
+          <div class="button-row" data-r="retry" style="display:none;">
+            <button class="ui-button ui-button--gold" type="button">캘리브레이션 다시 하기</button>
+          </div>
+        </section>
+      </main>`);
     app.appendChild(screen);
-    const q = (s: string) => screen.querySelector(s) as HTMLElement;
+    const q = (selector: string) => screen.querySelector(selector) as HTMLElement;
+    const quietStep = q('[data-step=quiet]');
+    const speechStep = q('[data-step=speech]');
+    const progressTrack = q('[role=progressbar]');
 
     let running = true;
     let last = performance.now();
@@ -81,99 +158,254 @@ async function calibrationScreen(mic: RealMic): Promise<void> {
     };
     requestAnimationFrame(pump);
 
+    const setMessage = (message: string) => {
+      q('[data-r=msg]').textContent = message;
+      if (message.startsWith('2/2')) {
+        quietStep.className = 'calibration-step is-done';
+        speechStep.className = 'calibration-step is-active';
+      } else if (message.startsWith('완료')) {
+        quietStep.className = 'calibration-step is-done';
+        speechStep.className = 'calibration-step is-done';
+      } else if (message.startsWith('1/2')) {
+        quietStep.className = 'calibration-step is-active';
+        speechStep.className = 'calibration-step';
+      }
+    };
+
     const ok = await runCalibration(mic, {
-      setMessage: (m) => (q('[data-r=msg]').textContent = m),
-      setProgress: (p) => (q('[data-r=prog]').style.width = p + '%'),
-      setLevel: (r) => (q('[data-r=lvl]').style.width = Math.min(100, r * 600) + '%'),
+      setMessage,
+      setProgress: (progress) => {
+        q('[data-r=prog]').style.width = `${progress}%`;
+        progressTrack.setAttribute('aria-valuenow', String(Math.round(progress)));
+      },
+      setLevel: (rms) => (q('[data-r=lvl]').style.width = `${Math.min(100, rms * 600)}%`),
     });
     running = false;
     if (ok) {
-      await new Promise((r) => setTimeout(r, 1200));
+      await new Promise((resolve) => setTimeout(resolve, 1200));
       screen.remove();
       return;
     }
-    q('[data-r=retry]').style.display = 'block';
-    await new Promise<void>((r) => q('[data-r=retry] button').addEventListener('click', () => r()));
+    q('[data-r=retry]').style.display = 'flex';
+    await new Promise<void>((resolve) =>
+      q('[data-r=retry] button').addEventListener('click', () => resolve(), { once: true }),
+    );
     screen.remove();
   }
 }
 
 async function roomScreen(net: NetClient): Promise<void> {
-  // harness shortcuts: ?create=1&name=A  /  ?join=CODE&name=B
+  // Harness shortcuts: ?create=1&name=A / ?join=CODE&name=B.
   const autoName = params.get('name');
   if (params.get('create') === '1') return net.createRoom(autoName ?? '호스트');
   if (params.get('join')) return net.joinRoom(params.get('join')!.toUpperCase(), autoName ?? '게스트');
 
   return new Promise((resolve) => {
     const screen = el(`
-      <div style="${screenStyle}">
-        <h2>방 만들기 / 참가</h2>
-        <input data-i="name" placeholder="이름" maxlength="12" style="font-size:16px;padding:8px;width:200px;" value="${autoName ?? ''}"/>
-        <button data-b="create" style="font-size:16px;padding:10px 24px;cursor:pointer;">방 만들기</button>
-        <div style="display:flex;gap:8px;">
-          <input data-i="code" placeholder="4글자 코드" maxlength="4" style="font-size:16px;padding:8px;width:110px;text-transform:uppercase;"/>
-          <button data-b="join" style="font-size:16px;padding:10px 18px;cursor:pointer;">참가</button>
-        </div>
-        <div data-r="err" style="color:#e05050;font-size:14px;"></div>
-      </div>`);
+      <main class="flow-screen" aria-label="방 만들기 또는 참가">
+        <section class="flow-card">
+          <header class="flow-header">
+            <p class="eyebrow">오늘 밤의 도서관 원정대</p>
+            <h2 class="flow-title">누구로 들어갈까요?</h2>
+            <p class="flow-copy">친구 한 명부터 네 명까지 같은 4글자 코드로 모일 수 있습니다.</p>
+          </header>
+
+          <div class="form-field">
+            <label for="player-name">플레이어 이름</label>
+            <input class="ui-input" id="player-name" data-i="name" maxlength="12" autocomplete="nickname"
+              placeholder="도서관에서 불릴 이름" value="${escapeHtml(autoName ?? '')}" />
+          </div>
+
+          <div class="room-actions">
+            <section class="action-card">
+              <h3>새 원정대 만들기</h3>
+              <p>내가 호스트가 되어 친구와 봇을 초대합니다.</p>
+              <button class="ui-button" type="button" data-b="create">새 방 만들기</button>
+            </section>
+            <section class="action-card">
+              <h3>코드로 합류하기</h3>
+              <p>호스트가 알려준 네 글자를 입력하세요.</p>
+              <input class="ui-input room-code-input" data-i="code" maxlength="4" inputmode="text"
+                autocomplete="off" aria-label="4글자 방 코드" placeholder="CODE" />
+              <button class="ui-button ui-button--gold" type="button" data-b="join">원정대 참가</button>
+            </section>
+          </div>
+          <div class="form-error" data-r="err" role="alert"></div>
+        </section>
+      </main>`);
     app.appendChild(screen);
-    const q = (s: string) => screen.querySelector(s) as HTMLElement;
-    const name = () => (q('[data-i=name]') as HTMLInputElement).value.trim() || '플레이어';
-    q('[data-b=create]').addEventListener('click', async () => {
+
+    const nameInput = screen.querySelector('[data-i=name]') as HTMLInputElement;
+    const codeInput = screen.querySelector('[data-i=code]') as HTMLInputElement;
+    const createButton = screen.querySelector('[data-b=create]') as HTMLButtonElement;
+    const joinButton = screen.querySelector('[data-b=join]') as HTMLButtonElement;
+    const errorEl = screen.querySelector('[data-r=err]') as HTMLElement;
+    let busy = false;
+
+    const playerName = () => nameInput.value.trim() || '플레이어';
+    const setBusy = (next: boolean, active?: HTMLButtonElement) => {
+      busy = next;
+      createButton.disabled = next;
+      joinButton.disabled = next;
+      if (!next) {
+        createButton.textContent = '새 방 만들기';
+        joinButton.textContent = '원정대 참가';
+      } else if (active) {
+        active.textContent = '연결 중…';
+      }
+    };
+
+    const create = async () => {
+      if (busy) return;
+      errorEl.textContent = '';
+      setBusy(true, createButton);
       try {
-        await net.createRoom(name());
+        await net.createRoom(playerName());
         screen.remove();
         resolve();
-      } catch (e) {
-        q('[data-r=err]').textContent = String((e as Error).message);
+      } catch (error) {
+        errorEl.textContent = errorMessage(error);
+        setBusy(false);
       }
-    });
-    q('[data-b=join]').addEventListener('click', async () => {
+    };
+
+    const join = async () => {
+      if (busy) return;
+      const code = codeInput.value.trim().toUpperCase();
+      if (!/^[A-Z0-9]{4}$/.test(code)) {
+        errorEl.textContent = '방 코드는 영문 또는 숫자 4글자입니다.';
+        codeInput.focus();
+        return;
+      }
+      errorEl.textContent = '';
+      setBusy(true, joinButton);
       try {
-        await net.joinRoom((q('[data-i=code]') as HTMLInputElement).value.toUpperCase(), name());
+        await net.joinRoom(code, playerName());
         screen.remove();
         resolve();
-      } catch (e) {
-        q('[data-r=err]').textContent = String((e as Error).message);
+      } catch (error) {
+        errorEl.textContent = errorMessage(error);
+        setBusy(false);
       }
+    };
+
+    codeInput.addEventListener('input', () => {
+      codeInput.value = codeInput.value.replace(/[^a-z0-9]/gi, '').toUpperCase().slice(0, 4);
     });
+    codeInput.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter') void join();
+    });
+    nameInput.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter') void create();
+    });
+    createButton.addEventListener('click', () => void create());
+    joinButton.addEventListener('click', () => void join());
+    nameInput.focus();
   });
 }
 
 async function lobbyScreen(net: NetClient): Promise<void> {
   return new Promise((resolve) => {
     const screen = el(`
-      <div style="${screenStyle}">
-        <h2>대기실 — 코드: <span style="color:#f0c040;letter-spacing:4px;">${net.code}</span></h2>
-        <div data-r="list" style="font-size:17px;line-height:1.9;text-align:center;"></div>
-        <div style="display:flex;gap:10px;">
-          <button data-b="start" style="font-size:17px;padding:10px 26px;cursor:pointer;">게임 시작</button>
-          <button data-b="bot" style="font-size:14px;padding:10px 16px;cursor:pointer;">봇 추가</button>
-        </div>
-        <p style="color:#888;font-size:13px;">디스코드로 대화하며 플레이하세요. 헤드폰 필수!</p>
-      </div>`);
+      <main class="flow-screen" aria-label="게임 대기실">
+        <section class="flow-card">
+          <header class="flow-header">
+            <p class="eyebrow">원정대 집결 중</p>
+            <h2 class="flow-title">심야 도서관 대기실</h2>
+            <p class="flow-copy">친구에게 아래 코드를 알려주세요. 모두 헤드폰을 썼다면 출발 준비 완료!</p>
+          </header>
+
+          <div class="lobby-code-wrap">
+            <div class="lobby-code" aria-label="방 코드 ${escapeHtml(net.code)}">${escapeHtml(net.code)}</div>
+            <button class="ui-button ui-button--secondary" type="button" data-b="copy">코드 복사</button>
+          </div>
+          <div class="form-status" data-r="copy" aria-live="polite"></div>
+
+          <div class="player-list" data-r="list" aria-label="참가자 목록"></div>
+
+          <div class="info-note info-note--gold">
+            🎧 헤드폰 필수 · 디스코드 병행 · 플레이 중에는 게임 탭에 포커스를 유지하세요.
+          </div>
+
+          <div class="button-row">
+            <button class="ui-button ui-button--large" type="button" data-b="start">게임 시작</button>
+            <button class="ui-button ui-button--secondary" type="button" data-b="bot">봇 한 명 추가</button>
+          </div>
+          <div class="form-error" data-r="err" role="alert"></div>
+        </section>
+      </main>`);
     app.appendChild(screen);
-    const q = (s: string) => screen.querySelector(s) as HTMLElement;
+
+    const listEl = screen.querySelector('[data-r=list]') as HTMLElement;
+    const startButton = screen.querySelector('[data-b=start]') as HTMLButtonElement;
+    const botButton = screen.querySelector('[data-b=bot]') as HTMLButtonElement;
+    const copyButton = screen.querySelector('[data-b=copy]') as HTMLButtonElement;
+    const copyStatus = screen.querySelector('[data-r=copy]') as HTMLElement;
+    const errorEl = screen.querySelector('[data-r=err]') as HTMLElement;
+
     const renderList = () => {
-      q('[data-r=list]').innerHTML = net.players
-        .map(
-          (p) =>
-            `${p.bot ? '🤖' : '🎤'} ${p.name}${p.id === net.hostId ? ' <span style="color:#f0c040;">(호스트)</span>' : ''}${p.id === net.selfId ? ' ← 나' : ''}`,
-        )
-        .join('<br/>');
-      (q('[data-b=start]') as HTMLButtonElement).disabled = !net.isHost;
-      (q('[data-b=bot]') as HTMLButtonElement).disabled = !net.isHost;
+      const cards = net.players.map((player) => {
+        const hostBadge = player.id === net.hostId ? '<span class="player-badge">호스트</span>' : '';
+        const selfBadge = player.id === net.selfId ? '<span class="player-badge player-badge--self">나</span>' : '';
+        return `<div class="player-card">
+          <span class="player-avatar" aria-hidden="true">${player.bot ? '🤖' : '🎤'}</span>
+          <span class="player-name">${escapeHtml(player.name)}</span>${hostBadge}${selfBadge}
+        </div>`;
+      });
+      while (cards.length < 4) cards.push('<div class="player-slot">빈 자리</div>');
+      listEl.innerHTML = cards.join('');
+
+      startButton.disabled = !net.isHost;
+      startButton.textContent = net.isHost ? '게임 시작' : '호스트를 기다리는 중';
+      botButton.disabled = !net.isHost || net.players.length >= 4;
+      botButton.textContent = net.players.length >= 4 ? '원정대 정원 완료' : '봇 한 명 추가';
     };
+
     renderList();
     net.handlers.onLobby = renderList;
+    net.handlers.onError = (message) => (errorEl.textContent = message);
     net.handlers.onStarted = () => {
+      net.handlers.onLobby = undefined;
+      net.handlers.onError = undefined;
       screen.remove();
       resolve();
     };
-    q('[data-b=start]').addEventListener('click', () => net.start());
-    q('[data-b=bot]').addEventListener('click', () => net.addBot());
+
+    startButton.addEventListener('click', () => {
+      startButton.disabled = true;
+      startButton.textContent = '도서관 여는 중…';
+      net.start();
+    });
+    botButton.addEventListener('click', () => net.addBot());
+    copyButton.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(net.code);
+        copyStatus.textContent = '코드를 복사했습니다.';
+      } catch {
+        copyStatus.textContent = '복사 권한이 없습니다. 코드를 직접 선택해주세요.';
+      }
+    });
+
     if (params.get('autostart') === '1' && net.isHost) net.start(); // harness
   });
+}
+
+function showFatal(error: unknown): void {
+  app.replaceChildren(
+    el(`
+      <main class="flow-screen" aria-label="연결 오류">
+        <section class="flow-card flow-card--compact">
+          <header class="flow-header">
+            <p class="eyebrow">도서관 문이 잠겼습니다</p>
+            <h1 class="flow-title">게임 서버에 연결하지 못했습니다</h1>
+            <p class="flow-copy">잠시 후 페이지를 새로고침해주세요.</p>
+          </header>
+          <div class="form-error">${escapeHtml(errorMessage(error))}</div>
+          <div class="button-row"><button class="ui-button" type="button" data-b="reload">새로고침</button></div>
+        </section>
+      </main>`),
+  );
+  app.querySelector('[data-b=reload]')?.addEventListener('click', () => location.reload());
 }
 
 async function boot(): Promise<void> {
@@ -185,14 +417,15 @@ async function boot(): Promise<void> {
   await roomScreen(net);
   await lobbyScreen(net);
 
+  // EndScreen owns the survey request so it can show the real HTTP result without changing game protocol.
+  app.dataset.playerId = net.selfId;
+
   const canvas = document.createElement('canvas');
   canvas.style.cssText = 'position:absolute;inset:0;';
   app.appendChild(canvas);
   const scene = new GameScene(app, mic, net, canvas);
-  if (mic instanceof RealMic) {
-    scene.panel.onRecalibrate = () => void calibrationScreen(mic);
-  }
+  if (mic instanceof RealMic) scene.panel.onRecalibrate = () => void calibrationScreen(mic);
   scene.start();
 }
 
-boot();
+void boot().catch(showFatal);

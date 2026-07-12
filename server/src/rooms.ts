@@ -1,10 +1,20 @@
 // Room management + authoritative game state (librarian/loot/timer/score arrive in later phases).
 // Player movement is client-authoritative: the server just relays positions in snapshots.
-import type { WebSocket } from 'ws';
+import type { RawData, WebSocket } from 'ws';
 import { customAlphabet } from 'nanoid';
 import { cloneConfig, defaultConfig, type GameConfig } from '../../shared/config';
 import type { ClientMsg, ServerMsg, PlayerInfo, Snapshot, PlayerSnap, NoiseKind } from '../../shared/protocol';
-import { entrance, patrolWaypoints, bookSpawns, globeSpawn, exitZone, pointInRect } from '../../shared/map';
+import {
+  entrance,
+  patrolWaypoints,
+  bookSpawns,
+  globeSpawn,
+  exitZone,
+  pointInRect,
+  dominoRows,
+  MAP_W,
+  MAP_H,
+} from '../../shared/map';
 import { createLibrarian, librarianStep, type LibrarianState, type HeardSound } from '../../shared/logic/librarian';
 import { liftersInZone, stepLiftCharge, stepCarryDrop, carryCentroid } from '../../shared/logic/lift';
 import { propulsionSpeed } from '../../shared/logic/propulsion';
@@ -18,6 +28,10 @@ const genId = customAlphabet('abcdefghijklmnopqrstuvwxyz0123456789', 8);
 const TICK_MS = 1000 / 30;
 const SNAP_MS = 1000 / 15;
 const MAX_PLAYERS = 4;
+const MAX_MESSAGE_BYTES = 64 * 1024;
+const MAX_STATE_SPEED = 100_000;
+const MAX_CONFIG_NUMBER = 1_000_000;
+const NOISE_KINDS = new Set<NoiseKind>(['domino', 'drop', 'squawk', 'crash']);
 
 export interface PlayerConn {
   id: string;
@@ -573,14 +587,13 @@ export class RoomManager {
     let room: Room | null = null;
     let player: PlayerConn | null = null;
 
-    ws.on('message', (data) => {
-      let msg: ClientMsg | null = null;
-      try {
-        msg = JSON.parse(data.toString());
-      } catch {
+    ws.on('message', (data, isBinary) => {
+      const withinLimit = rawDataByteLength(data) <= MAX_MESSAGE_BYTES;
+      const msg = !isBinary && withinLimit ? normalizeClientMsg(rawDataToString(data)) : null;
+      if (!msg) {
+        send(ws, { t: 'error', msg: '잘못된 WebSocket 메시지입니다.' });
         return;
       }
-      if (!msg) return;
 
       if (msg.t === 'create' && !room) {
         const r = new Room((empty) => this.rooms.delete(empty.code));
@@ -592,8 +605,11 @@ export class RoomManager {
         return;
       }
       if (msg.t === 'join' && !room) {
-        const r = this.rooms.get(msg.code.toUpperCase());
+        const r = this.rooms.get(msg.code);
         if (!r) return send(ws, { t: 'error', msg: '방을 찾을 수 없습니다: ' + msg.code });
+        if (r.phase === 'running') {
+          return send(ws, { t: 'error', msg: '이미 게임이 진행 중입니다. 다음 판에 참가해주세요.' });
+        }
         const p = r.addPlayer(ws, sanitizeName(msg.name));
         if (!p) return send(ws, { t: 'error', msg: '방이 가득 찼습니다 (최대 4인)' });
         room = r;
@@ -614,6 +630,148 @@ export class RoomManager {
 function sanitizeName(name: string): string {
   const n = String(name).trim().slice(0, 12);
   return n.length > 0 ? n : '플레이어';
+}
+
+// Public WebSocket input is untrusted. Rebuild each supported message from validated primitives so
+// malformed JSON, non-finite numbers, and partial config objects never reach the room tick.
+function normalizeClientMsg(raw: string): ClientMsg | null {
+  let value: unknown;
+  try {
+    value = JSON.parse(raw);
+  } catch {
+    return null;
+  }
+  if (!isRecord(value) || typeof value.t !== 'string') return null;
+
+  switch (value.t) {
+    case 'create':
+      return typeof value.name === 'string' ? { t: 'create', name: value.name } : null;
+    case 'join': {
+      if (typeof value.code !== 'string' || typeof value.name !== 'string') return null;
+      const code = value.code.trim().toUpperCase();
+      return /^[A-HJ-NP-Z]{4}$/.test(code) ? { t: 'join', code, name: value.name } : null;
+    }
+    case 'addBot':
+      return { t: 'addBot' };
+    case 'botsShout':
+      return typeof value.on === 'boolean' ? { t: 'botsShout', on: value.on } : null;
+    case 'start':
+      return { t: 'start' };
+    case 'state': {
+      const { x, y, vx, vy, v } = value;
+      if (!isFiniteNumber(x) || !isFiniteNumber(y) || !isFiniteNumber(vx) || !isFiniteNumber(vy) || !isFiniteNumber(v)) {
+        return null;
+      }
+      return {
+        t: 'state',
+        // The arrest throw briefly travels outside the map, so retain a generous finite margin.
+        x: clamp(x, -MAP_W, MAP_W * 2),
+        y: clamp(y, -MAP_H, MAP_H * 2),
+        vx: clamp(vx, -MAX_STATE_SPEED, MAX_STATE_SPEED),
+        vy: clamp(vy, -MAX_STATE_SPEED, MAX_STATE_SPEED),
+        v: clamp(v, 0, 1),
+      };
+    }
+    case 'noise': {
+      const { x, y, loudness } = value;
+      if (!isFiniteNumber(x) || !isFiniteNumber(y) || !isFiniteNumber(loudness)) return null;
+      if (typeof value.kind !== 'string' || !NOISE_KINDS.has(value.kind as NoiseKind)) return null;
+      return {
+        t: 'noise',
+        x: clamp(x, -MAP_W, MAP_W * 2),
+        y: clamp(y, -MAP_H, MAP_H * 2),
+        loudness: clamp(loudness, 0, 1),
+        kind: value.kind as NoiseKind,
+      };
+    }
+    case 'domino': {
+      if (typeof value.rowId !== 'string' || !isIntegerNumber(value.index) || !isFiniteNumber(value.dir)) return null;
+      const row = dominoRows.find((r) => r.id === value.rowId);
+      if (!row || value.index < 0 || value.index >= row.count || value.dir === 0) return null;
+      return { t: 'domino', rowId: row.id, index: value.index, dir: Math.sign(value.dir) };
+    }
+    case 'config': {
+      const config = normalizeConfig(value.config);
+      return config ? { t: 'config', config } : null;
+    }
+    case 'respawned':
+      return { t: 'respawned' };
+    default:
+      return null;
+  }
+}
+
+function normalizeConfig(value: unknown): GameConfig | null {
+  const copied = copyConfigShape(value, defaultConfig);
+  if (copied === INVALID) return null;
+  const cfg = copied as GameConfig;
+  const numbers = collectNumbers(cfg);
+  if (numbers.some((n) => n < 0 || n > MAX_CONFIG_NUMBER)) return null;
+
+  if (cfg.mic.attackTauMs <= 0 || cfg.mic.releaseTauMs <= 0) return null;
+  if (!(cfg.band.whisper >= 0 && cfg.band.whisper < cfg.band.talk && cfg.band.talk < cfg.band.shout && cfg.band.shout <= 1)) {
+    return null;
+  }
+  if (cfg.move.deadzone >= 1 || cfg.move.gamma <= 0 || cfg.move.dashDecaySec <= 0) return null;
+  if (!(cfg.noise.rangeWhisper <= cfg.noise.rangeTalk && cfg.noise.rangeTalk <= cfg.noise.rangeShout)) return null;
+  if (!Number.isInteger(cfg.lift.players) || cfg.lift.players < 1 || cfg.lift.players > MAX_PLAYERS) return null;
+  if (cfg.lift.holdSec <= 0 || cfg.lift.dropCrashLoudness > 1) return null;
+  if (cfg.parrot.bufferSec <= 0) return null;
+  if (cfg.spike.windowSec <= 0 || cfg.spike.threshold > 1) return null;
+  if (!Number.isInteger(cfg.spike.minPlayersCap) || cfg.spike.minPlayersCap < 1 || cfg.spike.minPlayersCap > MAX_PLAYERS) {
+    return null;
+  }
+  if (cfg.run.timerSec <= 0 || cfg.net.sendHz <= 0 || cfg.net.sendHz > 60) return null;
+  if (cfg.world.playerRadius <= 0 || cfg.world.mapW <= 0 || cfg.world.mapH <= 0) return null;
+  return cfg;
+}
+
+const INVALID = Symbol('invalid-config');
+
+function copyConfigShape(value: unknown, template: unknown): unknown | typeof INVALID {
+  if (typeof template === 'number') return isFiniteNumber(value) ? value : INVALID;
+  if (typeof template === 'boolean') return typeof value === 'boolean' ? value : INVALID;
+  if (!isRecord(template) || !isRecord(value)) return INVALID;
+
+  const out: Record<string, unknown> = {};
+  for (const [key, expected] of Object.entries(template)) {
+    const copied = copyConfigShape(value[key], expected);
+    if (copied === INVALID) return INVALID;
+    out[key] = copied;
+  }
+  return out;
+}
+
+function collectNumbers(value: unknown): number[] {
+  if (typeof value === 'number') return [value];
+  if (!isRecord(value)) return [];
+  return Object.values(value).flatMap(collectNumbers);
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+function isFiniteNumber(value: unknown): value is number {
+  return typeof value === 'number' && Number.isFinite(value);
+}
+
+function isIntegerNumber(value: unknown): value is number {
+  return isFiniteNumber(value) && Number.isInteger(value);
+}
+
+function clamp(value: number, min: number, max: number): number {
+  return Math.min(max, Math.max(min, value));
+}
+
+function rawDataByteLength(data: RawData): number {
+  return Array.isArray(data) ? data.reduce((sum, chunk) => sum + chunk.byteLength, 0) : data.byteLength;
+}
+
+function rawDataToString(data: RawData): string {
+  if (Array.isArray(data)) return Buffer.concat(data).toString('utf8');
+  if (data instanceof ArrayBuffer) return Buffer.from(data).toString('utf8');
+  return data.toString('utf8');
 }
 
 function send(ws: WebSocket, msg: ServerMsg): void {

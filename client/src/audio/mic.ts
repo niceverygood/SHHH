@@ -37,21 +37,30 @@ export class RealMic implements MicSource {
   // Must be called from a user gesture (button click) so the AudioContext can start.
   async start(): Promise<void> {
     if (this.ctx) return;
-    const stream = await navigator.mediaDevices.getUserMedia({
-      audio: {
-        echoCancellation: true,
-        noiseSuppression: false,
-        // autoGainControl MUST stay false: browser AGC would flatten the whisper/shout
-        // dynamic range that the entire game design depends on.
-        autoGainControl: false,
-      },
-    });
-    this.ctx = new AudioContext();
-    await this.ctx.resume();
-    this.source = this.ctx.createMediaStreamSource(stream);
-    this.analyser = this.ctx.createAnalyser();
-    this.analyser.fftSize = 2048;
-    this.source.connect(this.analyser);
+    // Create and resume synchronously inside the click gesture. Waiting for the permission prompt
+    // first can consume Chrome's transient user activation and leave the context suspended.
+    const ctx = new AudioContext();
+    this.ctx = ctx;
+    try {
+      await ctx.resume();
+      const stream = await navigator.mediaDevices.getUserMedia({
+        audio: {
+          echoCancellation: true,
+          noiseSuppression: false,
+          // autoGainControl MUST stay false: browser AGC would flatten the whisper/shout
+          // dynamic range that the entire game design depends on.
+          autoGainControl: false,
+        },
+      });
+      this.source = ctx.createMediaStreamSource(stream);
+      this.analyser = ctx.createAnalyser();
+      this.analyser.fftSize = 2048;
+      this.source.connect(this.analyser);
+    } catch (error) {
+      await ctx.close();
+      this.ctx = null;
+      throw error;
+    }
   }
 
   update(dtMs: number, cfg: GameConfig): number {

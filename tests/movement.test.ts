@@ -67,6 +67,25 @@ describe('voice propulsion (headless)', () => {
     expect(dashes).toBe(2);
   });
 
+  it('does not dash on shout-band entry without a WASD direction', () => {
+    const cfg = cloneConfig(defaultConfig);
+    const world = new World();
+    const p = new LocalPlayer(cfg, { x: 1200, y: 800 });
+    world.add(p.body);
+    const start = { x: p.pos.x, y: p.pos.y };
+
+    let dashes = 0;
+    run(5, world, () => (dashes += p.update(1 / 60, { dx: 0, dy: 0, anchor: false }, 0.9, cfg) ? 1 : 0));
+
+    expect(dashes).toBe(0);
+    expect(Math.hypot(p.pos.x - start.x, p.pos.y - start.y)).toBeLessThan(1);
+
+    // A direction-bearing shout entry still works afterward; the ignored entry did not spend cooldown.
+    run(5, world, () => p.update(1 / 60, { dx: 0, dy: 0, anchor: false }, 0.2, cfg));
+    run(5, world, () => (dashes += p.update(1 / 60, { dx: 1, dy: 0, anchor: false }, 0.9, cfg) ? 1 : 0));
+    expect(dashes).toBe(1);
+  });
+
   it('walls block movement (map border)', () => {
     const cfg = cloneConfig(defaultConfig);
     const world = new World();
@@ -74,5 +93,15 @@ describe('voice propulsion (headless)', () => {
     world.add(p.body);
     run(240, world, () => p.update(1 / 60, { dx: -1, dy: 0, anchor: false }, 0.9, cfg));
     expect(p.pos.x).toBeGreaterThan(40); // stopped by west wall, not through it
+  });
+
+  it('updates collision geometry when player radius is tuned live', () => {
+    const cfg = cloneConfig(defaultConfig);
+    const p = new LocalPlayer(cfg, { x: 1200, y: 800 });
+    const before = p.body.bounds.max.x - p.body.bounds.min.x;
+
+    p.setRadius(cfg.world.playerRadius * 1.5);
+
+    expect(p.body.bounds.max.x - p.body.bounds.min.x).toBeCloseTo(before * 1.5, 3);
   });
 });

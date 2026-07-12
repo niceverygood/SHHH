@@ -20,16 +20,26 @@ export class LocalPlayer {
   private dashVy = 0;
   private dashCooldown = 0;
   private lastDir = { dx: 0, dy: -1 };
+  private radius: number;
   frozen = false; // arrest sequence freeze
   carrying: 'book' | 'globe' | null = null;
 
   constructor(cfg: GameConfig, spawn = entrance) {
+    this.radius = cfg.world.playerRadius;
     this.body = Matter.Bodies.circle(spawn.x, spawn.y, cfg.world.playerRadius, {
       frictionAir: 0.12,
       friction: 0,
       restitution: 0.2,
       label: 'player',
     });
+  }
+
+  // Keep local collision geometry aligned with the host's live player-radius tuning.
+  setRadius(radius: number): void {
+    if (!Number.isFinite(radius) || radius <= 0 || radius === this.radius) return;
+    const factor = radius / this.radius;
+    Matter.Body.scale(this.body, factor, factor);
+    this.radius = radius;
   }
 
   get pos() {
@@ -42,7 +52,8 @@ export class LocalPlayer {
     const prevBand = this.band;
     this.band = bandOf(v, cfg.band);
     this.dashCooldown = Math.max(0, this.dashCooldown - dtSec);
-    if (input.dx !== 0 || input.dy !== 0) this.lastDir = { dx: input.dx, dy: input.dy };
+    const hasDirection = input.dx !== 0 || input.dy !== 0;
+    if (hasDirection) this.lastDir = { dx: input.dx, dy: input.dy };
 
     if (this.frozen) {
       Matter.Body.setVelocity(this.body, { x: 0, y: 0 });
@@ -50,7 +61,7 @@ export class LocalPlayer {
     }
 
     let dashed = false;
-    if (enteredShout(prevBand, this.band) && this.dashCooldown <= 0) {
+    if (hasDirection && enteredShout(prevBand, this.band) && this.dashCooldown <= 0) {
       this.dashVx = this.lastDir.dx * cfg.move.dashImpulse;
       this.dashVy = this.lastDir.dy * cfg.move.dashImpulse;
       this.dashCooldown = cfg.move.dashCooldownSec;
