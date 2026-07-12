@@ -586,6 +586,29 @@
       text-align: center;
     }
 
+    .mode-guidance[data-fit] {
+      padding: 7px 10px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      background: rgba(8, 15, 28, 0.38);
+    }
+
+    .mode-guidance[data-badge]::before {
+      content: attr(data-badge);
+      display: inline-block;
+      margin-right: 7px;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.09);
+      font-size: 8px;
+      font-weight: 950;
+      letter-spacing: .04em;
+    }
+
+    .mode-guidance[data-fit='duel'] { border-color: rgba(255, 209, 102, 0.22); color: #efd99f; }
+    .mode-guidance[data-fit='good'] { border-color: rgba(112, 223, 178, 0.24); color: #b8e8d7; }
+    .mode-guidance[data-fit='best'] { border-color: rgba(255, 113, 128, 0.34); background: rgba(255, 75, 96, 0.08); color: #ffc0c7; }
+
     /* In-game DOM HUD. Canvas remains the renderer; these layers only clarify game state. */
     .game-hud { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
 
@@ -821,6 +844,8 @@
     .shift-ledger-row span:not(:first-child) { text-align: right; }
     .shift-ledger-row.is-uncovered { background: rgba(255, 107, 107, 0.07); color: #ffb0b0; }
     .shift-ledger-head { color: #77849a; font-size: 9px; font-weight: 900; letter-spacing: .06em; }
+    .shift-coverage { padding: 9px 12px; border-top: 1px solid rgba(255,255,255,.07); background: rgba(255, 209, 102, 0.06); color: #f0d99d; font-size: 10px; font-weight: 850; text-align: center; }
+    .shift-coverage.is-complete { background: rgba(112, 223, 178, 0.07); color: #aee7d2; }
 
     .spark-card {
       padding: 10px 12px 7px;

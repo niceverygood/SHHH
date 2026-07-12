@@ -1,7 +1,12 @@
 // Unit tests for the adaptive 2p/3p/4p seeker speed, grace, duration, and post-run density targets.
 import { describe, expect, it } from 'vitest';
 import { cloneConfig, defaultConfig } from '../config';
-import { shiftBalanceProfile, shiftTagTargetRange } from './shift-balance';
+import {
+  shiftBalanceProfile,
+  shiftPartyGuidance,
+  shiftRoleCoverage,
+  shiftTagTargetRange,
+} from './shift-balance';
 
 describe('shift player-count balance', () => {
   it('uses the designed 2p, 3p, and 4p profiles', () => {
@@ -75,5 +80,80 @@ describe('shift player-count balance', () => {
     expect(shiftTagTargetRange(2)).toEqual({ min: 3, max: 6 });
     expect(shiftTagTargetRange(3)).toEqual({ min: 5, max: 8 });
     expect(shiftTagTargetRange(4)).toEqual({ min: 6, max: 10 });
+  });
+
+  it('recommends four actual people without blocking supported smaller or bot sessions', () => {
+    expect(shiftPartyGuidance(1)).toMatchObject({
+      canStart: false,
+      recommended: false,
+      status: 'waiting',
+    });
+    expect(shiftPartyGuidance(2)).toMatchObject({
+      canStart: true,
+      recommended: false,
+      status: 'duel',
+      seekerCount: 1,
+      runnerCount: 1,
+      carrierCount: 1,
+      baitCount: 0,
+    });
+    expect(shiftPartyGuidance(3)).toMatchObject({
+      canStart: true,
+      recommended: false,
+      status: 'good',
+      carrierCount: 1,
+      baitCount: 1,
+    });
+    expect(shiftPartyGuidance(4)).toMatchObject({
+      canStart: true,
+      recommended: true,
+      status: 'best',
+      badge: '최고 추천',
+      seekerCount: 1,
+      runnerCount: 3,
+      carrierCount: 2,
+      baitCount: 1,
+    });
+    expect(shiftPartyGuidance(4, 3)).toMatchObject({
+      canStart: true,
+      recommended: false,
+      humanPlayers: 1,
+      botPlayers: 3,
+      status: 'waiting',
+    });
+    expect(shiftPartyGuidance(4, 0, 4)).toMatchObject({
+      carrierCount: 3,
+      baitCount: 0,
+    });
+  });
+
+  it('reports whether everybody experienced the seeker role', () => {
+    expect(shiftRoleCoverage({ a: 60, b: 60, c: 60, d: 60 }, ['a', 'b', 'c', 'd'])).toEqual({
+      status: 'complete',
+      allCovered: true,
+      playerCount: 4,
+      coveredCount: 4,
+      idealSharePct: 25,
+      uncoveredIds: [],
+    });
+    expect(shiftRoleCoverage({ a: 100, b: 80, c: 60, d: 0 }, ['a', 'b', 'c', 'd'])).toMatchObject({
+      status: 'uncovered',
+      allCovered: false,
+      coveredCount: 3,
+      idealSharePct: 25,
+      uncoveredIds: ['d'],
+    });
+    expect(
+      shiftRoleCoverage(
+        { human: 80, bot: 0 },
+        ['human', 'bot'],
+        { human: false, bot: true },
+      ),
+    ).toMatchObject({
+      allCovered: true,
+      playerCount: 1,
+      coveredCount: 1,
+      uncoveredIds: [],
+    });
   });
 });

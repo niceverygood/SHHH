@@ -19,7 +19,7 @@ import { parrotPerch } from '../../../shared/map';
 import { readGameSettings, subscribeGameSettings } from '../ui/settings';
 import { SeekerHearing } from '../audio/seeker-hearing';
 import { carrySpeedFactorForMode } from '../../../shared/logic/lift';
-import { shiftBalanceProfile } from '../../../shared/logic/shift-balance';
+import { shiftBalanceProfile, shiftPartyGuidance } from '../../../shared/logic/shift-balance';
 
 export class GameScene {
   world: World;
@@ -121,6 +121,7 @@ export class GameScene {
       this.player.setRadius(config.world.playerRadius);
       this.parrot.setBufferSec(config.parrot.bufferSec);
       this.panel.refresh();
+      if (this.runEnded) this.endScreen.setLiftPlayers(config.lift.players);
     };
     this.net.handlers.onEnded = (summary) => {
       this.runEnded = true;
@@ -145,13 +146,18 @@ export class GameScene {
         () => this.net.start(),
         (mode) => this.net.setMode(mode),
         summary.runPlayerCount || Object.keys(summary.playerNames).length,
+        this.net.players.filter((player) => !player.bot).length,
+        this.cfg.lift.players,
       );
     };
     this.net.handlers.onLobby = (players, _hostId, mode) => {
       if (!this.runEnded) return;
       this.lastEndMode = mode;
       this.endScreen.setHost(this.net.isHost);
-      this.endScreen.setPlayerCount(players.length);
+      this.endScreen.setPlayerCount(
+        players.length,
+        players.filter((player) => !player.bot).length,
+      );
       this.endScreen.setNextMode(mode);
       this.endScreen.showStatus('');
     };
@@ -189,9 +195,19 @@ export class GameScene {
       const shift = this.net.mode === 'shift';
       const runPlayerCount = this.net.runPlayerCount || this.net.players.length;
       const shiftBalance = shiftBalanceProfile(this.cfg, runPlayerCount);
+      const shiftParty = shiftPartyGuidance(
+        runPlayerCount,
+        this.net.players.filter((player) => player.bot).length,
+        this.cfg.lift.players,
+      );
+      const partyLabel = shiftParty.recommended
+        ? '4인 베스트'
+        : shiftParty.botPlayers > 0
+          ? '테스트 봇 포함'
+          : '4인 베스트 권장';
       const shiftStartCopy = runPlayerCount === 2
-        ? `${shiftBalance.timerSec}초 태그 릴레이 · 책 점수 중심, 지구본은 도전 보너스`
-        : `${shiftBalance.timerSec}초 · 필요 인원만 운반하고 남는 러너는 미끼`;
+        ? `${shiftBalance.timerSec}초 태그 릴레이 · 책 중심 · ${partyLabel}`
+        : `${shiftBalance.timerSec}초 · 운반 ${shiftParty.carrierCount} + 미끼 ${shiftParty.baitCount} · ${partyLabel}`;
       this.hud.showToast(
         shift ? `사서 교대 근무 시작 · ${shiftStartCopy}` : '새 원정 시작 · 조용히 움직이세요',
         2800,

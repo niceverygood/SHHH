@@ -1,6 +1,14 @@
 // End-of-run results UI: score telemetry, high-DPI spike timeline, survey delivery, and restart controls.
 import type { EndSummary, GameMode } from '../../../shared/protocol';
-import { shiftTagTargetRange } from '../../../shared/logic/shift-balance';
+import {
+  shiftPartyGuidance,
+  shiftRoleCoverage,
+  shiftTagTargetRange,
+} from '../../../shared/logic/shift-balance';
+import {
+  shiftPartyGuidanceCopy,
+  shiftRestartButtonCopy,
+} from './party-guidance';
 
 function escapeHtml(value: string): string {
   return value.replace(/[&<>'"]/g, (char) => ({
@@ -18,6 +26,8 @@ export class EndScreen {
   private modeButtons: HTMLButtonElement[] = [];
   private nextModeNote: HTMLElement | null = null;
   private playerCount = 0;
+  private humanPlayerCount = 0;
+  private configuredLiftPlayers = 3;
   private isHost = false;
   private restartButton: HTMLButtonElement | null = null;
   private waitCopy: HTMLElement | null = null;
@@ -32,10 +42,14 @@ export class EndScreen {
     onRestart: () => void,
     onModeChange?: (mode: GameMode) => void,
     playerCount = 4,
+    humanPlayerCount = playerCount,
+    configuredLiftPlayers = 3,
   ): void {
     this.hide();
     this.nextMode = summary.mode;
     this.playerCount = playerCount;
+    this.humanPlayerCount = humanPlayerCount;
+    this.configuredLiftPlayers = configuredLiftPlayers;
     this.isHost = isHost;
     const success = summary.reason === 'globe-banked';
     const insufficientPlayers = summary.reason === 'insufficient-players';
@@ -44,6 +58,14 @@ export class EndScreen {
     const shiftPlayerCount = Math.max(2, summary.runPlayerCount || Object.keys(summary.playerNames).length);
     const tagTarget = shiftTagTargetRange(shiftPlayerCount);
     const idealSeekerShare = 100 / shiftPlayerCount;
+    const runPlayerIds = Object.keys(summary.playerNames);
+    const roleCoverage = shiftRoleCoverage(summary.seekerTimesSec, runPlayerIds, summary.playerBots);
+    const missingNames = roleCoverage.uncoveredIds
+      .map((id) => escapeHtml(summary.playerNames[id] ?? '알 수 없음'))
+      .join(', ');
+    const coverageFeedback = roleCoverage.allCovered
+      ? '<div class="shift-coverage is-complete">✓ 실제 유저 전원이 술래를 경험했습니다 · 가장 재미있는 역할 순환 완료</div>'
+      : `<div class="shift-coverage">다음 판 목표 · ${missingNames}도 술래를 경험시키기 (${roleCoverage.coveredCount}/${roleCoverage.playerCount})</div>`;
     const shiftLedger = summary.mode === 'shift'
       ? `<section class="shift-ledger" aria-label="전원 역할 기록">
           <div class="shift-ledger-title"><strong>전원 역할 기록</strong><span>균등 술래 점유율 ${idealSeekerShare.toFixed(0)}%</span></div>
@@ -51,11 +73,13 @@ export class EndScreen {
           ${Object.entries(summary.playerNames).map(([id, name]) => {
             const tags = summary.tagCounts[id] ?? 0;
             const seekerSec = summary.seekerTimesSec[id] ?? 0;
+            const isBot = summary.playerBots[id] ?? false;
             const share = summary.durationSec > 0 ? (seekerSec / summary.durationSec) * 100 : 0;
-            return `<div class="shift-ledger-row${seekerSec <= 0 ? ' is-uncovered' : ''}">
-              <strong>${escapeHtml(name)}</strong><span>${tags}회</span><span>${seekerSec.toFixed(1)}초</span><span>${share.toFixed(0)}%</span>
+            return `<div class="shift-ledger-row${!isBot && seekerSec <= 0 ? ' is-uncovered' : ''}">
+              <strong>${escapeHtml(name)}${isBot ? ' · 테스트 봇' : ''}</strong><span>${tags}회</span><span>${seekerSec.toFixed(1)}초</span><span>${share.toFixed(0)}%</span>
             </div>`;
           }).join('')}
+          ${coverageFeedback}
         </section>`
       : '';
     const stats = summary.mode === 'shift'
@@ -89,7 +113,7 @@ export class EndScreen {
           <strong style="display:block;margin-bottom:9px;color:#f1f5f7;font-size:13px;">다음 판 모드</strong>
           <div role="radiogroup" aria-label="다음 판 모드 선택" style="display:flex;justify-content:center;gap:8px;">
             <button class="ui-button ui-button--secondary" type="button" role="radio" data-mode="coop">🤝 미스 쉿 협동</button>
-            <button class="ui-button ui-button--secondary" type="button" role="radio" data-mode="shift">🔴 사서 교대 근무 · 추천</button>
+            <button class="ui-button ui-button--secondary" type="button" role="radio" data-mode="shift">🔴 사서 교대 근무</button>
           </div>
           <span data-r="next-mode-note" style="display:block;margin-top:8px;color:#8d99ad;font-size:11px;"></span>
           <span data-r="next-mode-status" role="alert" style="display:block;min-height:17px;margin-top:4px;color:#ff9b9b;font-size:11px;font-weight:800;"></span>
@@ -109,7 +133,7 @@ export class EndScreen {
     this.statusEl = el.querySelector('[data-r=next-mode-status]');
     this.bindModeSelector(onModeChange);
     this.setHost(isHost);
-    this.setPlayerCount(playerCount);
+    this.setPlayerCount(playerCount, humanPlayerCount);
     this.setNextMode(summary.mode);
 
     this.drawSparkline(el.querySelector('[data-r=spark]') as HTMLCanvasElement, summary);
@@ -132,15 +156,16 @@ export class EndScreen {
     this.isHost = isHost;
     if (this.restartButton) this.restartButton.hidden = !isHost;
     if (this.waitCopy) this.waitCopy.hidden = isHost;
-    this.setPlayerCount(this.playerCount);
+    this.setPlayerCount(this.playerCount, this.humanPlayerCount);
   }
 
   showStatus(message: string): void {
     if (this.statusEl) this.statusEl.textContent = message;
   }
 
-  setPlayerCount(playerCount: number): void {
+  setPlayerCount(playerCount: number, humanPlayerCount = playerCount): void {
     this.playerCount = Math.max(0, playerCount);
+    this.humanPlayerCount = Math.max(0, Math.min(this.playerCount, humanPlayerCount));
     for (const button of this.modeButtons) {
       const shiftUnavailable = button.dataset.mode === 'shift' && this.playerCount < 2;
       button.disabled = !this.isHost || shiftUnavailable;
@@ -151,8 +176,18 @@ export class EndScreen {
     this.setNextMode(this.nextMode);
   }
 
+  setLiftPlayers(configuredLiftPlayers: number): void {
+    this.configuredLiftPlayers = configuredLiftPlayers;
+    this.setNextMode(this.nextMode);
+  }
+
   setNextMode(mode: GameMode): void {
     this.nextMode = mode;
+    const party = shiftPartyGuidance(
+      this.playerCount,
+      this.playerCount - this.humanPlayerCount,
+      this.configuredLiftPlayers,
+    );
     for (const button of this.modeButtons) {
       const selected = button.dataset.mode === mode;
       button.setAttribute('aria-checked', String(selected));
@@ -170,13 +205,13 @@ export class EndScreen {
         : this.playerCount < 2
           ? '사서 교대 근무는 2명부터 시작할 수 있습니다 · 친구를 기다리거나 협동 원정을 선택하세요'
           : mode === 'shift'
-            ? '다음 판: 사서 교대 근무 · 잡히면 역할이 넘어갑니다'
+            ? `다음 판 · ${shiftPartyGuidanceCopy(party)}`
             : '다음 판: 미스 쉿 협동 원정';
     }
     if (this.restartButton) {
       const unavailable = !this.isHost || (mode === 'shift' && this.playerCount < 2);
       this.restartButton.disabled = unavailable;
-      this.restartButton.textContent = mode === 'shift' && this.playerCount < 2 ? '협동 모드를 선택하세요' : '한 판 더!';
+      this.restartButton.textContent = mode === 'shift' ? shiftRestartButtonCopy(party) : '한 판 더!';
     }
   }
 

@@ -168,6 +168,10 @@ describe('사서 교대 근무 server authority', () => {
       [host.selfId]: 'HOST',
       [guest.selfId]: 'GUEST',
     });
+    expect(ended.summary.playerBots).toMatchObject({
+      [host.selfId]: false,
+      [guest.selfId]: false,
+    });
 
     // The result screen may select the next run's mode; only an active run is immutable.
     const lobbiesBefore = host.messages.filter((m) => m.t === 'lobby').length;

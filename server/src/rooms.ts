@@ -103,6 +103,7 @@ export class Room {
   // permanently leaves after the reconnect window, the run ends instead of mixing 4p and 3p rules.
   private runPlayerCount = 0;
   private runPlayerNames = new Map<string, string>();
+  private runPlayerBots = new Map<string, boolean>();
   lastSummary: EndSummary | null = null;
   private spikes = new SpikeDetector();
   private log: SessionLog | null = null;
@@ -345,6 +346,7 @@ export class Room {
     this.tagCounts = new Map(runPlayers.map((player) => [player.id, 0]));
     this.seekerTimesMs = new Map(runPlayers.map((player) => [player.id, 0]));
     this.runPlayerNames = new Map(runPlayers.map((player) => [player.id, player.name]));
+    this.runPlayerBots = new Map(runPlayers.map((player) => [player.id, player.bot]));
     this.seekerId = null;
     this.seekerSinceMs = 0;
     this.seekerDisconnectedAt = 0;
@@ -826,6 +828,7 @@ export class Room {
         [...seekerTimesMs].map(([id, ms]) => [id, Math.round((ms / 1000) * 10) / 10]),
       ),
       playerNames: Object.fromEntries(this.runPlayerNames),
+      playerBots: Object.fromEntries(this.runPlayerBots),
     };
   }
 

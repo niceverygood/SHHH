@@ -1,7 +1,7 @@
 // First-run four-step onboarding and replayable How to Play dialog.
 
 // Bump when a material rule changes so returning players see the new mode exactly once.
-const ONBOARDING_STORAGE_KEY = 'shhh:onboarding:v2';
+const ONBOARDING_STORAGE_KEY = 'shhh:onboarding:v3';
 
 interface HowToStep {
   kicker: string;
@@ -61,7 +61,7 @@ const STEPS: HowToStep[] = [
   {
     kicker: '04 · 두 가지 플레이',
     title: '협동하거나, 사서를 서로 넘기거나',
-    copy: '기본 협동에서는 미스 쉿을 피해 전리품을 함께 반출합니다. 사서 교대 근무에서는 한 명이 술래가 되어 도둑을 잡고, 잡힌 플레이어가 다음 술래가 됩니다. 술래는 헤드폰으로 도둑들의 목소리 방향을 듣고 추격하며 팀 점수는 모두 공유합니다.',
+    copy: '사서 교대 근무는 실제 사람 4명이 베스트입니다. 술래 1명, 지구본 운반 2명, 미끼 1명의 역할이 동시에 완성됩니다. 3인은 좋은 축약판이고 2인은 빠른 연습전이며, 잡힌 플레이어가 다음 술래가 됩니다.',
     visual: `
       <div class="howto-modes" aria-hidden="true">
         <div class="howto-mode-side howto-mode-side--coop">
@@ -69,13 +69,13 @@ const STEPS: HowToStep[] = [
         </div>
         <span class="howto-mode-divider">또는</span>
         <div class="howto-mode-side howto-mode-side--shift">
-          <strong>사서 교대 근무</strong><span>📕 ⇄ 🎤</span><small>잡히는 순간 술래 교대</small>
+          <strong>사서 교대 근무 · 4인 베스트</strong><span>📕 + 🎤🎤🎤</span><small>술래 1 · 운반 2 · 미끼 1</small>
         </div>
       </div>`,
     tips: [
-      { key: '협동', text: '1~4명 원정과 AI 미스 쉿' },
-      { key: '교대 근무', text: '2명 이상, 플레이어 술래' },
-      { key: '팀 점수', text: '역할이 바뀌어도 목표는 공유' },
+      { key: '4인 베스트', text: '운반 2 + 미끼 1 + 술래 1' },
+      { key: '3인 지원', text: '운반 1 + 미끼 1 + 술래 1' },
+      { key: '2인 연습', text: '빠른 1대1 태그 릴레이' },
     ],
   },
 ];

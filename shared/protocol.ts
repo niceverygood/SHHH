@@ -92,6 +92,7 @@ export interface EndSummary {
   tagCounts: Record<string, number>;
   seekerTimesSec: Record<string, number>;
   playerNames: Record<string, string>;
+  playerBots: Record<string, boolean>; // role-coverage feedback evaluates actual people only
 }
 
 export type ServerMsg =

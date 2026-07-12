@@ -9,6 +9,8 @@ import { SettingsDialog } from './ui/settings';
 import { GameMenu } from './ui/game-menu';
 import { SessionStatus } from './ui/session-status';
 import { planLobbyAutomation } from './ui/lobby-automation';
+import { shiftPartyGuidance } from '../../shared/logic/shift-balance';
+import { shiftPartyGuidanceCopy, shiftStartButtonCopy } from './ui/party-guidance';
 import type { GameMode } from '../../shared/protocol';
 
 const app = document.getElementById('app')!;
@@ -44,7 +46,7 @@ async function titleScreen(howTo: HowToDialog, settings: SettingsDialog): Promis
       <main class="flow-screen" aria-label="쉿 게임 시작 화면">
         <section class="flow-card flow-card--hero">
           <header class="flow-header">
-            <p class="eyebrow">최대 4인 목소리 잠입 파티 게임</p>
+            <p class="eyebrow">실제 사람 4인 권장 목소리 잠입 파티 게임</p>
             <h1 class="brand-title">쉿!</h1>
             <span class="brand-en">SHHH!</span>
             <p class="flow-copy">
@@ -362,7 +364,7 @@ async function lobbyScreen(net: NetClient, howTo: HowToDialog, settings: Setting
                 <span class="mode-card-copy">
                   <strong>사서 교대 근무</strong>
                   <small>술래는 목소리 방향을 듣고 추격하며, 잡힌 사람이 다음 술래가 됩니다.</small>
-                  <em>2~4명 · 팀 점수 공유</em>
+                  <em>실제 사람 4명 베스트 · 2~3명 지원</em>
                 </span>
                 <span class="mode-card-check" aria-hidden="true">✓</span>
               </button>
@@ -431,6 +433,12 @@ async function lobbyScreen(net: NetClient, howTo: HowToDialog, settings: Setting
     };
 
     const renderLobby = () => {
+      const botCount = net.players.filter((player) => player.bot).length;
+      const shiftParty = shiftPartyGuidance(
+        net.players.length,
+        botCount,
+        net.config?.lift.players ?? defaultConfig.lift.players,
+      );
       const cards = net.players.map((player) => {
         const hostBadge = player.id === net.hostId ? '<span class="player-badge">호스트</span>' : '';
         const selfBadge = player.id === net.selfId ? '<span class="player-badge player-badge--self">나</span>' : '';
@@ -439,7 +447,9 @@ async function lobbyScreen(net: NetClient, howTo: HowToDialog, settings: Setting
           <span class="player-name">${escapeHtml(player.name)}</span>${hostBadge}${selfBadge}
         </div>`;
       });
-      while (cards.length < 4) cards.push('<div class="player-slot">빈 자리</div>');
+      while (cards.length < 4) {
+        cards.push(`<div class="player-slot">${net.mode === 'shift' ? '친구 자리 · 4인 베스트' : '빈 자리'}</div>`);
+      }
       listEl.innerHTML = cards.join('');
 
       for (const button of modeButtons) {
@@ -451,15 +461,16 @@ async function lobbyScreen(net: NetClient, howTo: HowToDialog, settings: Setting
       }
       modeOwner.textContent = net.isHost ? '호스트인 내가 선택' : '호스트가 선택합니다';
       if (net.mode === 'shift') {
-        const needed = Math.max(0, 2 - net.players.length);
-        modeHelp.textContent = needed > 0
-          ? '사서 교대 근무는 최소 2명이 필요합니다. 친구를 기다리거나 봇을 추가하세요.'
-          : '한 명이 사서로 시작합니다. 도둑을 잡으면 역할이 즉시 교대되고 점수는 모두 공유합니다.';
+        modeHelp.dataset.fit = shiftParty.status;
+        modeHelp.dataset.badge = shiftParty.badge;
+        modeHelp.textContent = shiftPartyGuidanceCopy(shiftParty);
       } else {
+        delete modeHelp.dataset.fit;
+        delete modeHelp.dataset.badge;
         modeHelp.textContent = '기존 미스 쉿 AI를 피해 힘을 합쳐 전리품을 반출하는 협동 모드입니다.';
       }
 
-      const hasEnoughPlayers = net.mode !== 'shift' || net.players.length >= 2;
+      const hasEnoughPlayers = net.mode !== 'shift' || shiftParty.canStart;
       startButton.disabled = !net.isHost || !hasEnoughPlayers || automationStartSent;
       startButton.textContent = !net.isHost
         ? '호스트를 기다리는 중'
@@ -468,10 +479,10 @@ async function lobbyScreen(net: NetClient, howTo: HowToDialog, settings: Setting
           : automationStartSent
             ? '도서관 여는 중…'
             : net.mode === 'shift'
-              ? '교대 근무 시작'
+              ? shiftStartButtonCopy(shiftParty)
               : '협동 원정 시작';
       botButton.disabled = !net.isHost || net.players.length >= 4;
-      botButton.textContent = net.players.length >= 4 ? '원정대 정원 완료' : '봇 한 명 추가';
+      botButton.textContent = net.players.length >= 4 ? '원정대 정원 완료' : '테스트 봇 추가';
       advanceAutomation();
     };
 
