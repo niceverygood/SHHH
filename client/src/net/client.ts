@@ -7,138 +7,245 @@ import type {
   PlayerSnap,
   EndSummary,
   NoiseKind,
-  GameMode,
+  LibMode,
+  GameEvent,
 } from '../../../shared/protocol';
+import { WS_CLOSE } from '../../../shared/protocol';
 import type { GameConfig } from '../../../shared/config';
+import type { MapId } from '../../../shared/map';
 
 export interface InterpolatedState {
   players: Map<string, PlayerSnap>;
-  lib: { x: number; y: number; mode: 'PATROL' | 'INVESTIGATE' } | null;
+  lib: { x: number; y: number; mode: LibMode; heat: number; chaseTargetId: string | null } | null;
   snap: Snapshot | null; // latest raw snapshot (books/globe/timer/score read directly)
 }
 
-export type ConnectionState = 'connected' | 'reconnecting' | 'failed';
+export type ConnectionState = 'connected' | 'reconnecting' | 'offline';
 
-const RECONNECT_WINDOW_MS = 15_000;
-const RECONNECT_ATTEMPT_TIMEOUT_MS = 3_000;
-const RECONNECT_STORAGE_KEY = 'shhh.reconnect.v1';
+export interface ConnectionStats {
+  state: ConnectionState;
+  reconnectAttempt: number;
+  nextReconnectDelayMs: number;
+  lastSnapshotAgeMs: number | null;
+  rttMs: number | null;
+  avgRttMs: number | null;
+  sentPings: number;
+  lostPings: number;
+  recentPingLossPct: number;
+  pendingPings: number;
+  bufferedSnapshots: number;
+}
+
+export interface ServerEndpointInfo {
+  input: string;
+  ws: string;
+  http: string;
+  label: string;
+}
 
 export interface NetHandlers {
-  onLobby?(players: PlayerInfo[], hostId: string, mode: GameMode): void;
+  onLobby?(players: PlayerInfo[], hostId: string, mapId: MapId, phase: Snapshot['phase']): void;
   onStarted?(): void;
   onNoise?(x: number, y: number, loudness: number, kind: NoiseKind, by: string): void;
   onDomino?(rowId: string, index: number, dir: number, by: string): void;
   onArrest?(playerId: string, x: number, y: number): void;
-  onTag?(fromId: string, toId: string, x: number, y: number, at: number, freezeUntil: number): void;
+  onGameEvent?(ev: GameEvent): void;
   onConfig?(config: GameConfig): void;
   onEnded?(summary: EndSummary): void;
   onError?(msg: string): void;
-  onConnectionState?(state: ConnectionState): void;
+  onConnection?(state: ConnectionState): void;
+}
+
+// Normalize a user-entered server address ("play.example.com", "wss://x", "http://ip:8787", "")
+// into { ws, http } endpoints. Empty input = the origin that served this page (web default).
+export function resolveServer(input: string): { ws: string; http: string; label: string } {
+  const raw = input.trim();
+  if (!raw) {
+    const proto = location.protocol === 'https:' ? 'wss' : 'ws';
+    return { ws: `${proto}://${location.host}/ws`, http: '', label: location.host };
+  }
+  let host = raw.replace(/\/+$/, '');
+  let secure = !/^(ws|http):\/\//i.test(host); // bare host defaults to secure (public deployments)
+  host = host.replace(/^(wss?|https?):\/\//i, (m) => {
+    secure = m.toLowerCase().startsWith('wss') || m.toLowerCase().startsWith('https');
+    return '';
+  });
+  if (/^(localhost|127\.|192\.168\.|10\.)/.test(host)) secure = false; // local nets are plain ws
+  return {
+    ws: `${secure ? 'wss' : 'ws'}://${host}/ws`,
+    http: `${secure ? 'https' : 'http'}://${host}`,
+    label: host,
+  };
 }
 
 export class NetClient {
-  ws!: WebSocket;
+  ws: WebSocket | null = null;
   selfId = '';
   code = '';
   hostId = '';
-  mode: GameMode = 'coop';
-  seekerId: string | null = null;
-  transferFreezeUntil = 0;
-  runPlayerCount = 0;
+  mapId: MapId = 'library';
   players: PlayerInfo[] = [];
   config: GameConfig | null = null;
+  phase: Snapshot['phase'] = 'lobby';
+  endedSummary: EndSummary | null = null;
   handlers: NetHandlers = {};
-  connectionState: ConnectionState = 'failed';
   private buffer: Array<{ rxAt: number; snap: Snapshot }> = [];
   private lastSend = 0;
-  private reconnectToken = '';
-  private reconnectActive = false;
-  private reconnectStartedAt = 0;
+  private httpBase = ''; // REST base for the connected game server ('' = same origin)
+  private serverInput = '';
+  private clientId = stableClientId();
+  private currentName = '';
+  private reconnectTimer: number | null = null;
   private reconnectAttempt = 0;
-  private reconnectTimer: ReturnType<typeof setTimeout> | null = null;
-  private reconnectAttemptTimer: ReturnType<typeof setTimeout> | null = null;
-  private reconnectDeadlineTimer: ReturnType<typeof setTimeout> | null = null;
-  private reconnectAllowed = true;
-  private runActive = false;
-  private runStartedAt = 0;
-  private awaitingResumeSnapshot = false;
+  private reconnectDelayMs = 0;
+  private intentionalClose = false;
+  private connectionState: ConnectionState = 'offline';
+  private lastSnapshotRxAt = 0;
+  private socketSeq = 0;
+  private pingSeq = 0;
+  private lastPingAt = 0;
+  private pendingPings = new Map<number, number>();
+  private rttMs: number | null = null;
+  private avgRttMs: number | null = null;
+  private sentPings = 0;
+  private lostPings = 0;
+  private recentPingResults: boolean[] = [];
 
-  connect(): Promise<void> {
-    this.reconnectAllowed = true;
-    const proto = location.protocol === 'https:' ? 'wss' : 'ws';
-    const socket = new WebSocket(`${proto}://${location.host}/ws`);
-    this.ws = socket;
-    return new Promise((resolve, reject) => {
-      let settled = false;
-      socket.addEventListener('open', () => {
-        settled = true;
-        this.setConnectionState('connected');
-        resolve();
-      });
-      socket.addEventListener('error', (e) => {
-        if (!settled) {
-          settled = true;
-          reject(e);
-        }
-      });
-      socket.addEventListener('message', (ev) => this.onMessage(ev.data as string));
-      socket.addEventListener('close', () => {
-        if (!settled) {
-          settled = true;
-          reject(new Error('WebSocket 연결이 종료되었습니다.'));
-        }
-        this.onSocketClosed(socket);
-      });
-    });
-  }
-
-  private send(msg: ClientMsg): void {
-    if (this.ws.readyState === WebSocket.OPEN) this.ws.send(JSON.stringify(msg));
-  }
-
-  disconnect(): void {
-    this.reconnectAllowed = false;
-    this.reconnectActive = false;
-    this.awaitingResumeSnapshot = false;
-    if (this.reconnectTimer) clearTimeout(this.reconnectTimer);
-    this.reconnectTimer = null;
-    this.clearReconnectAttemptTimer();
-    this.clearReconnectDeadlineTimer();
-    this.clearReconnectCredentials();
+  connect(server = ''): Promise<void> {
+    this.serverInput = server;
+    const r = resolveServer(server);
+    this.httpBase = r.http;
+    this.intentionalClose = false;
+    this.resetLatencyStats();
+    this.socketSeq++;
+    const socketId = this.socketSeq;
+    if (this.reconnectTimer !== null) {
+      window.clearTimeout(this.reconnectTimer);
+      this.reconnectTimer = null;
+    }
     if (this.ws && (this.ws.readyState === WebSocket.OPEN || this.ws.readyState === WebSocket.CONNECTING)) {
       this.ws.close();
     }
-    this.setConnectionState('failed');
+    const ws = new WebSocket(r.ws);
+    this.ws = ws;
+    return new Promise((resolve, reject) => {
+      let opened = false;
+      let settled = false;
+      const fail = () => {
+        if (socketId !== this.socketSeq) return;
+        if (settled) return;
+        settled = true;
+        reject(new Error(`서버에 연결할 수 없습니다: ${r.label}`));
+      };
+      ws.addEventListener('open', () => {
+        if (socketId !== this.socketSeq) return;
+        if (settled) return;
+        settled = true;
+        opened = true;
+        this.reconnectAttempt = 0;
+        this.reconnectDelayMs = 0;
+        this.resetLatencyStats();
+        this.setConnectionState('connected');
+        resolve();
+      });
+      ws.addEventListener('error', () => {
+        if (socketId !== this.socketSeq) return;
+        if (!opened) fail();
+      });
+      ws.addEventListener('close', (ev) => {
+        if (socketId !== this.socketSeq) return;
+        if (!opened) fail();
+        this.onClose(opened, socketId, ev.code);
+      });
+      ws.addEventListener('message', (ev) => {
+        if (socketId === this.socketSeq) this.onMessage(ev.data as string);
+      });
+    });
+  }
+
+  // REST endpoints (survey/telemetry) must follow the GAME server, not the page origin.
+  apiUrl(path: string): string {
+    return this.httpBase + path;
+  }
+
+  endpointInfo(): ServerEndpointInfo {
+    const resolved = resolveServer(this.serverInput);
+    return {
+      input: this.serverInput,
+      ws: resolved.ws,
+      http: resolved.http || location.origin,
+      label: resolved.label,
+    };
+  }
+
+  private send(msg: ClientMsg): boolean {
+    if (this.ws?.readyState !== WebSocket.OPEN) return false;
+    this.ws.send(JSON.stringify(msg));
+    return true;
   }
 
   createRoom(name: string): Promise<void> {
-    this.send({ t: 'create', name });
-    return this.waitJoined();
+    this.currentName = name;
+    const p = this.waitJoined();
+    if (!this.send({ t: 'create', name, clientId: this.clientId })) {
+      this.rejectPendingJoin(new Error('서버에 연결되어 있지 않습니다.'));
+    }
+    return p;
   }
 
   joinRoom(code: string, name: string): Promise<void> {
-    this.send({ t: 'join', code, name });
-    return this.waitJoined();
+    this.currentName = name;
+    this.code = code.toUpperCase();
+    const p = this.waitJoined();
+    if (!this.send({ t: 'join', code: this.code, name, clientId: this.clientId })) {
+      this.rejectPendingJoin(new Error('서버에 연결되어 있지 않습니다.'));
+    }
+    return p;
   }
 
   private waitJoined(): Promise<void> {
+    if (this.pendingJoin) this.rejectPendingJoin(new Error('이전 방 요청이 취소되었습니다.'));
     return new Promise((resolve, reject) => {
-      this.pendingJoin = { resolve, reject };
+      const timer = window.setTimeout(() => {
+        this.rejectPendingJoin(new Error('방 요청 시간이 초과되었습니다. 서버 상태와 방 코드를 확인하세요.'));
+      }, 8000);
+      this.pendingJoin = { resolve, reject, timer };
     });
   }
-  private pendingJoin: { resolve: () => void; reject: (e: Error) => void } | null = null;
+  private pendingJoin: { resolve: () => void; reject: (e: Error) => void; timer: number } | null = null;
+
+  private resolvePendingJoin(): void {
+    if (!this.pendingJoin) return;
+    window.clearTimeout(this.pendingJoin.timer);
+    this.pendingJoin.resolve();
+    this.pendingJoin = null;
+  }
+
+  private rejectPendingJoin(error: Error): void {
+    if (!this.pendingJoin) return;
+    window.clearTimeout(this.pendingJoin.timer);
+    this.pendingJoin.reject(error);
+    this.pendingJoin = null;
+  }
 
   start(): void {
     this.send({ t: 'start' });
   }
+  backToLobby(): void {
+    this.send({ t: 'backToLobby' });
+  }
   addBot(): void {
     this.send({ t: 'addBot' });
   }
-  setMode(mode: GameMode): void {
-    this.send({ t: 'setMode', mode });
+  setReady(on: boolean): void {
+    this.send({ t: 'ready', on });
   }
   botsShout(on: boolean): void {
     this.send({ t: 'botsShout', on });
+  }
+  selectMap(mapId: MapId): void {
+    this.mapId = mapId;
+    this.send({ t: 'selectMap', mapId });
   }
   sendConfig(config: GameConfig): void {
     this.send({ t: 'config', config });
@@ -148,6 +255,15 @@ export class NetClient {
   }
   sendDomino(rowId: string, index: number, dir: number): void {
     this.send({ t: 'domino', rowId, index, dir });
+  }
+  sendVase(id: number): void {
+    this.send({ t: 'vase', id });
+  }
+  sendThrowBook(tx: number, ty: number): void {
+    this.send({ t: 'throwBook', tx, ty });
+  }
+  sendMarkClip(): void {
+    this.send({ t: 'markClip' });
   }
   sendRespawned(): void {
     this.send({ t: 'respawned' });
@@ -173,64 +289,31 @@ export class NetClient {
         this.code = msg.code;
         this.players = msg.players;
         this.hostId = msg.hostId;
-        this.mode = msg.mode;
-        if (msg.mode === 'coop') {
-          this.seekerId = null;
-          this.transferFreezeUntil = 0;
-        }
         this.config = msg.config;
-        this.reconnectToken = msg.reconnectToken;
-        this.storeReconnectCredentials(msg.code, msg.reconnectToken);
-        if (msg.resumed) {
-          this.awaitingResumeSnapshot = true;
-          this.handlers.onConfig?.(msg.config);
-        }
-        if (this.reconnectActive) this.finishReconnect();
-        this.pendingJoin?.resolve();
-        this.pendingJoin = null;
+        this.mapId = msg.mapId;
+        this.phase = msg.phase;
+        this.reconnectAttempt = 0;
+        this.reconnectDelayMs = 0;
+        this.setConnectionState('connected');
+        this.resolvePendingJoin();
         break;
       case 'lobby':
         this.players = msg.players;
         this.hostId = msg.hostId;
-        this.mode = msg.mode;
-        if (msg.mode === 'coop') {
-          this.seekerId = null;
-          this.transferFreezeUntil = 0;
-        }
-        this.handlers.onLobby?.(msg.players, msg.hostId, msg.mode);
+        this.mapId = msg.mapId;
+        this.phase = msg.phase;
+        this.handlers.onLobby?.(msg.players, msg.hostId, msg.mapId, msg.phase);
         break;
       case 'started':
         this.buffer = [];
-        this.runActive = true;
-        this.runStartedAt = msg.at;
-        this.runPlayerCount = msg.runPlayerCount;
+        this.phase = 'running';
+        this.endedSummary = null;
         this.handlers.onStarted?.();
         break;
       case 'snap':
-        this.mode = msg.mode;
-        this.seekerId = msg.seekerId;
-        this.transferFreezeUntil = msg.transferFreezeUntil;
-        this.runPlayerCount = msg.runPlayerCount;
-        if (this.awaitingResumeSnapshot) {
-          this.awaitingResumeSnapshot = false;
-          // Keep the last authoritative frame visible while offline, then atomically replace it
-          // with the fresh resume snapshot so entities/HUD never disappear between attempts.
-          this.buffer = [];
-          // If the run began while this tab was offline, advance its lobby flow exactly once.
-          // A client that was already playing keeps its local scene intact.
-          const missedNewRun =
-            msg.phase === 'running' &&
-            msg.runStartedAt !== null &&
-            msg.runStartedAt !== this.runStartedAt;
-          if (msg.phase === 'running' && (!this.runActive || missedNewRun)) {
-            this.runActive = true;
-            this.runStartedAt = msg.runStartedAt ?? this.runStartedAt;
-            this.handlers.onStarted?.();
-          } else if (msg.phase !== 'running') {
-            this.runActive = false;
-          }
-        }
-        this.buffer.push({ rxAt: performance.now(), snap: msg });
+        this.phase = msg.phase;
+        this.lastSnapshotRxAt = performance.now();
+        this.buffer.push({ rxAt: this.lastSnapshotRxAt, snap: msg });
         if (this.buffer.length > 40) this.buffer.shift();
         break;
       case 'noise':
@@ -242,187 +325,148 @@ export class NetClient {
       case 'arrest':
         this.handlers.onArrest?.(msg.playerId, msg.x, msg.y);
         break;
-      case 'tag':
-        this.seekerId = msg.toId;
-        this.transferFreezeUntil = msg.freezeUntil;
-        this.handlers.onTag?.(msg.fromId, msg.toId, msg.x, msg.y, msg.at, msg.freezeUntil);
+      case 'gevent':
+        this.handlers.onGameEvent?.(msg);
         break;
       case 'config':
         this.config = msg.config;
         this.handlers.onConfig?.(msg.config);
         break;
       case 'ended':
-        this.runActive = false;
+        this.phase = 'ended';
+        this.endedSummary = msg.summary;
         this.handlers.onEnded?.(msg.summary);
         break;
+      case 'pong':
+        this.onPong(msg.id, msg.at);
+        break;
       case 'error':
-        if (this.reconnectActive) {
-          this.clearReconnectCredentials();
-          this.failReconnect();
-          this.ws.close();
-        }
-        this.pendingJoin?.reject(new Error(msg.msg));
-        this.pendingJoin = null;
+        this.rejectPendingJoin(new Error(msg.msg));
         this.handlers.onError?.(msg.msg);
         break;
     }
   }
 
-  private onSocketClosed(socket: WebSocket): void {
-    if (socket !== this.ws) return;
-    if (!this.reconnectAllowed) {
-      this.setConnectionState('failed');
-      return;
-    }
-    if (this.reconnectActive) {
-      this.clearReconnectAttemptTimer();
-      this.scheduleReconnect();
-      return;
-    }
-    if (this.getReconnectCredentials()) {
-      this.reconnectActive = true;
-      this.reconnectStartedAt = Date.now();
-      this.reconnectAttempt = 0;
-      this.setConnectionState('reconnecting');
-      this.reconnectDeadlineTimer = setTimeout(() => {
-        if (!this.reconnectActive) return;
-        const activeSocket = this.ws;
-        this.failReconnect();
-        if (activeSocket.readyState === WebSocket.OPEN || activeSocket.readyState === WebSocket.CONNECTING) {
-          activeSocket.close();
-        }
-      }, RECONNECT_WINDOW_MS);
-      this.scheduleReconnect(0);
-      return;
-    }
-    this.pendingJoin?.reject(new Error('서버 연결이 종료되었습니다.'));
-    this.pendingJoin = null;
-    this.setConnectionState('failed');
-  }
-
-  private scheduleReconnect(delayMs?: number): void {
-    if (!this.reconnectActive) return;
-    const elapsed = Date.now() - this.reconnectStartedAt;
-    if (elapsed >= RECONNECT_WINDOW_MS) {
-      this.failReconnect();
-      return;
-    }
-    if (this.reconnectTimer) clearTimeout(this.reconnectTimer);
-    const backoff = delayMs ?? Math.min(2_000, 250 * 2 ** Math.min(this.reconnectAttempt, 3));
-    this.reconnectTimer = setTimeout(() => this.openReconnectSocket(), Math.min(backoff, RECONNECT_WINDOW_MS - elapsed));
-  }
-
-  private openReconnectSocket(): void {
-    this.reconnectTimer = null;
-    if (!this.reconnectActive || Date.now() - this.reconnectStartedAt >= RECONNECT_WINDOW_MS) {
-      this.failReconnect();
-      return;
-    }
-    const credentials = this.getReconnectCredentials();
-    if (!credentials) {
-      this.failReconnect();
-      return;
-    }
-
-    this.reconnectAttempt++;
-    const proto = location.protocol === 'https:' ? 'wss' : 'ws';
-    const socket = new WebSocket(`${proto}://${location.host}/ws`);
-    this.ws = socket;
-    socket.addEventListener('open', () => {
-      if (!this.reconnectActive || socket !== this.ws) return;
-      socket.send(JSON.stringify({ t: 'reconnect', code: credentials.code, token: credentials.token } satisfies ClientMsg));
-    });
-    socket.addEventListener('message', (ev) => this.onMessage(ev.data as string));
-    socket.addEventListener('error', () => {
-      // Browsers follow connection errors with close; that single path schedules the retry.
-    });
-    socket.addEventListener('close', () => this.onSocketClosed(socket));
-    this.clearReconnectAttemptTimer();
-    this.reconnectAttemptTimer = setTimeout(() => {
-      if (socket === this.ws && this.reconnectActive) socket.close();
-    }, RECONNECT_ATTEMPT_TIMEOUT_MS);
-  }
-
-  private finishReconnect(): void {
-    this.reconnectActive = false;
-    this.reconnectAllowed = true;
-    this.reconnectStartedAt = 0;
-    if (this.reconnectTimer) clearTimeout(this.reconnectTimer);
-    this.reconnectTimer = null;
-    this.clearReconnectAttemptTimer();
-    this.clearReconnectDeadlineTimer();
-    this.setConnectionState('connected');
-  }
-
-  private failReconnect(): void {
-    this.reconnectActive = false;
-    this.reconnectAllowed = false;
-    this.awaitingResumeSnapshot = false;
-    this.reconnectStartedAt = 0;
-    if (this.reconnectTimer) clearTimeout(this.reconnectTimer);
-    this.reconnectTimer = null;
-    this.clearReconnectAttemptTimer();
-    this.clearReconnectDeadlineTimer();
-    this.clearReconnectCredentials();
-    this.setConnectionState('failed');
-  }
-
-  private clearReconnectAttemptTimer(): void {
-    if (this.reconnectAttemptTimer) clearTimeout(this.reconnectAttemptTimer);
-    this.reconnectAttemptTimer = null;
-  }
-
-  private clearReconnectDeadlineTimer(): void {
-    if (this.reconnectDeadlineTimer) clearTimeout(this.reconnectDeadlineTimer);
-    this.reconnectDeadlineTimer = null;
-  }
-
-  private setConnectionState(state: ConnectionState): void {
-    if (this.connectionState === state) return;
-    this.connectionState = state;
-    this.handlers.onConnectionState?.(state);
-  }
-
-  private getReconnectCredentials(): { code: string; token: string } | null {
-    if (this.code && this.reconnectToken) return { code: this.code, token: this.reconnectToken };
-    if (!this.code) return null;
-    try {
-      const raw = sessionStorage.getItem(RECONNECT_STORAGE_KEY);
-      if (!raw) return null;
-      const value = JSON.parse(raw) as { code?: unknown; token?: unknown };
-      return value.code === this.code && typeof value.token === 'string'
-        ? { code: this.code, token: value.token }
-        : null;
-    } catch {
-      return null;
-    }
-  }
-
-  private storeReconnectCredentials(code: string, token: string): void {
-    try {
-      sessionStorage.setItem(RECONNECT_STORAGE_KEY, JSON.stringify({ code, token }));
-    } catch {
-      // Storage can be disabled; in-memory credentials still cover the active game tab.
-    }
-  }
-
-  private clearReconnectCredentials(): void {
-    this.reconnectToken = '';
-    try {
-      sessionStorage.removeItem(RECONNECT_STORAGE_KEY);
-    } catch {
-      // Ignore disabled storage.
-    }
+  private onPong(id: number, sentAt: number): void {
+    const startedAt = this.pendingPings.get(id);
+    this.pendingPings.delete(id);
+    if (startedAt === undefined || !Number.isFinite(startedAt) || Math.abs(startedAt - sentAt) > 2) return;
+    this.recordPingResult(true);
+    const rtt = Math.max(0, performance.now() - startedAt);
+    this.rttMs = rtt;
+    this.avgRttMs = this.avgRttMs === null ? rtt : this.avgRttMs * 0.82 + rtt * 0.18;
   }
 
   get isHost(): boolean {
     return this.selfId === this.hostId;
   }
 
-  // During an in-place reconnect, `joined(resumed)` arrives before the first fresh snapshot.
-  // Consumers that reveal authoritative spatial information must wait for this to become true.
-  get hasFreshSnapshot(): boolean {
-    return !this.awaitingResumeSnapshot && this.buffer.length > 0;
+  private onClose(hadOpened: boolean, socketId: number, closeCode: number): void {
+    if (socketId !== this.socketSeq) return;
+    this.expireAllPendingPings();
+    this.setConnectionState('offline');
+    if (this.pendingJoin) {
+      this.rejectPendingJoin(new Error('서버 연결이 끊겼습니다.'));
+    }
+    if (closeCode === WS_CLOSE.superseded) {
+      this.intentionalClose = true;
+      this.handlers.onError?.('다른 창에서 같은 플레이어로 접속해 이 창의 연결을 종료했습니다.');
+      return;
+    }
+    if (!hadOpened || this.intentionalClose || !this.code || !this.currentName) return;
+    this.scheduleReconnect();
+  }
+
+  private scheduleReconnect(): void {
+    if (this.reconnectTimer !== null) return;
+    const delay = Math.min(5000, 400 * 2 ** this.reconnectAttempt);
+    this.reconnectDelayMs = delay;
+    this.setConnectionState('reconnecting');
+    this.reconnectAttempt++;
+    this.reconnectTimer = window.setTimeout(() => {
+      this.reconnectTimer = null;
+      this.connect(this.serverInput)
+        .then(() => {
+          this.send({ t: 'join', code: this.code, name: this.currentName, clientId: this.clientId });
+        })
+        .catch(() => this.scheduleReconnect());
+    }, delay);
+  }
+
+  private setConnectionState(state: ConnectionState): void {
+    if (this.connectionState === state) return;
+    this.connectionState = state;
+    this.handlers.onConnection?.(state);
+  }
+
+  connectionStats(): ConnectionStats {
+    return {
+      state: this.connectionState,
+      reconnectAttempt: this.reconnectAttempt,
+      nextReconnectDelayMs: this.reconnectTimer === null ? 0 : this.reconnectDelayMs,
+      lastSnapshotAgeMs: this.lastSnapshotRxAt > 0 ? performance.now() - this.lastSnapshotRxAt : null,
+      rttMs: this.rttMs,
+      avgRttMs: this.avgRttMs,
+      sentPings: this.sentPings,
+      lostPings: this.lostPings,
+      recentPingLossPct: this.recentPingLossPct(),
+      pendingPings: this.pendingPings.size,
+      bufferedSnapshots: this.buffer.length,
+    };
+  }
+
+  pollLatency(nowMs: number): void {
+    if (this.ws?.readyState !== WebSocket.OPEN) return;
+    this.expireOldPings(nowMs);
+    if (nowMs - this.lastPingAt < 2000) return;
+    this.lastPingAt = nowMs;
+    const id = ++this.pingSeq;
+    this.pendingPings.set(id, nowMs);
+    this.sentPings++;
+    if (this.pendingPings.size > 6) {
+      const oldest = this.pendingPings.keys().next().value;
+      if (typeof oldest === 'number') {
+        this.pendingPings.delete(oldest);
+        this.recordPingResult(false);
+      }
+    }
+    this.send({ t: 'ping', id, at: nowMs });
+  }
+
+  private resetLatencyStats(): void {
+    this.pendingPings.clear();
+    this.sentPings = 0;
+    this.lostPings = 0;
+    this.recentPingResults = [];
+    this.rttMs = null;
+    this.avgRttMs = null;
+    this.lastPingAt = 0;
+  }
+
+  private expireOldPings(nowMs: number): void {
+    for (const [id, startedAt] of this.pendingPings) {
+      if (nowMs - startedAt <= 6500) continue;
+      this.pendingPings.delete(id);
+      this.recordPingResult(false);
+    }
+  }
+
+  private expireAllPendingPings(): void {
+    const pending = this.pendingPings.size;
+    this.pendingPings.clear();
+    for (let i = 0; i < pending; i++) this.recordPingResult(false);
+  }
+
+  private recordPingResult(ok: boolean): void {
+    if (!ok) this.lostPings++;
+    this.recentPingResults.push(ok);
+    if (this.recentPingResults.length > 20) this.recentPingResults.shift();
+  }
+
+  private recentPingLossPct(): number {
+    if (this.recentPingResults.length === 0) return 0;
+    const lost = this.recentPingResults.filter((ok) => !ok).length;
+    return (lost / this.recentPingResults.length) * 100;
   }
 
   // Render remote entities interpBufferMs in the past, lerped between surrounding snapshots.
@@ -458,9 +502,22 @@ export class NetClient {
           x: la.x + (b.snap.lib.x - la.x) * k,
           y: la.y + (b.snap.lib.y - la.y) * k,
           mode: b.snap.lib.mode,
+          heat: b.snap.lib.heat,
+          chaseTargetId: b.snap.lib.chaseTargetId,
         };
       }
     }
     return { players, lib, snap: latest };
   }
+}
+
+function stableClientId(): string {
+  const key = 'shhh-client-id';
+  const hit = localStorage.getItem(key);
+  if (hit) return hit;
+  const id =
+    globalThis.crypto?.randomUUID?.().replace(/-/g, '') ??
+    Math.random().toString(36).slice(2) + Date.now().toString(36);
+  localStorage.setItem(key, id);
+  return id;
 }

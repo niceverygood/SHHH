@@ -40,6 +40,35 @@ export function listSessions(): Array<{ id: string; bytes: number; mtime: string
     .sort((a, b) => b.mtime.localeCompare(a.mtime));
 }
 
+export type TelemetryHealthStatus = {
+  writable: boolean;
+  sessionCount: number;
+  latestSession: { bytes: number; mtime: string } | null;
+  error: string | null;
+};
+
+export function telemetryStatus(): TelemetryHealthStatus {
+  try {
+    fs.mkdirSync(sessionsDir(), { recursive: true });
+    fs.accessSync(sessionsDir(), fs.constants.W_OK);
+    const sessions = listSessions();
+    const latest = sessions[0];
+    return {
+      writable: true,
+      sessionCount: sessions.length,
+      latestSession: latest ? { bytes: latest.bytes, mtime: latest.mtime } : null,
+      error: null,
+    };
+  } catch (e) {
+    return {
+      writable: false,
+      sessionCount: 0,
+      latestSession: null,
+      error: e instanceof Error ? e.message : String(e),
+    };
+  }
+}
+
 export function sessionFilePath(id: string): string | null {
   const file = path.join(sessionsDir(), sanitizeId(id) + '.jsonl');
   return fs.existsSync(file) ? file : null;

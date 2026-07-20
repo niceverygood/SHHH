@@ -1,0 +1,7442 @@
+[
+  {
+    "file": "brand/logo/logo-256x256-00.png",
+    "kind": "brand-logo",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "(256, 256)",
+      "0"
+    ]
+  },
+  {
+    "file": "brand/logo/logo-256x256-01.png",
+    "kind": "brand-logo",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "(256, 256)",
+      "1"
+    ]
+  },
+  {
+    "file": "brand/logo/logo-256x256-02.png",
+    "kind": "brand-logo",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "(256, 256)",
+      "2"
+    ]
+  },
+  {
+    "file": "brand/logo/logo-256x256-03.png",
+    "kind": "brand-logo",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "(256, 256)",
+      "3"
+    ]
+  },
+  {
+    "file": "brand/logo/logo-256x256-04.png",
+    "kind": "brand-logo",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "(256, 256)",
+      "4"
+    ]
+  },
+  {
+    "file": "brand/logo/logo-256x256-05.png",
+    "kind": "brand-logo",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "(256, 256)",
+      "5"
+    ]
+  },
+  {
+    "file": "brand/logo/logo-512x512-00.png",
+    "kind": "brand-logo",
+    "size": [
+      512,
+      512
+    ],
+    "tags": [
+      "(512, 512)",
+      "0"
+    ]
+  },
+  {
+    "file": "brand/logo/logo-512x512-01.png",
+    "kind": "brand-logo",
+    "size": [
+      512,
+      512
+    ],
+    "tags": [
+      "(512, 512)",
+      "1"
+    ]
+  },
+  {
+    "file": "brand/logo/logo-512x512-02.png",
+    "kind": "brand-logo",
+    "size": [
+      512,
+      512
+    ],
+    "tags": [
+      "(512, 512)",
+      "2"
+    ]
+  },
+  {
+    "file": "brand/logo/logo-512x512-03.png",
+    "kind": "brand-logo",
+    "size": [
+      512,
+      512
+    ],
+    "tags": [
+      "(512, 512)",
+      "3"
+    ]
+  },
+  {
+    "file": "brand/logo/logo-512x512-04.png",
+    "kind": "brand-logo",
+    "size": [
+      512,
+      512
+    ],
+    "tags": [
+      "(512, 512)",
+      "4"
+    ]
+  },
+  {
+    "file": "brand/logo/logo-512x512-05.png",
+    "kind": "brand-logo",
+    "size": [
+      512,
+      512
+    ],
+    "tags": [
+      "(512, 512)",
+      "5"
+    ]
+  },
+  {
+    "file": "brand/logo/logo-1024x512-00.png",
+    "kind": "brand-logo",
+    "size": [
+      1024,
+      512
+    ],
+    "tags": [
+      "(1024, 512)",
+      "0"
+    ]
+  },
+  {
+    "file": "brand/logo/logo-1024x512-01.png",
+    "kind": "brand-logo",
+    "size": [
+      1024,
+      512
+    ],
+    "tags": [
+      "(1024, 512)",
+      "1"
+    ]
+  },
+  {
+    "file": "brand/logo/logo-1024x512-02.png",
+    "kind": "brand-logo",
+    "size": [
+      1024,
+      512
+    ],
+    "tags": [
+      "(1024, 512)",
+      "2"
+    ]
+  },
+  {
+    "file": "brand/logo/logo-1024x512-03.png",
+    "kind": "brand-logo",
+    "size": [
+      1024,
+      512
+    ],
+    "tags": [
+      "(1024, 512)",
+      "3"
+    ]
+  },
+  {
+    "file": "brand/logo/logo-1024x512-04.png",
+    "kind": "brand-logo",
+    "size": [
+      1024,
+      512
+    ],
+    "tags": [
+      "(1024, 512)",
+      "4"
+    ]
+  },
+  {
+    "file": "brand/logo/logo-1024x512-05.png",
+    "kind": "brand-logo",
+    "size": [
+      1024,
+      512
+    ],
+    "tags": [
+      "(1024, 512)",
+      "5"
+    ]
+  },
+  {
+    "file": "brand/logo/logo-1920x1080-00.png",
+    "kind": "brand-logo",
+    "size": [
+      1920,
+      1080
+    ],
+    "tags": [
+      "(1920, 1080)",
+      "0"
+    ]
+  },
+  {
+    "file": "brand/logo/logo-1920x1080-01.png",
+    "kind": "brand-logo",
+    "size": [
+      1920,
+      1080
+    ],
+    "tags": [
+      "(1920, 1080)",
+      "1"
+    ]
+  },
+  {
+    "file": "brand/logo/logo-1920x1080-02.png",
+    "kind": "brand-logo",
+    "size": [
+      1920,
+      1080
+    ],
+    "tags": [
+      "(1920, 1080)",
+      "2"
+    ]
+  },
+  {
+    "file": "brand/logo/logo-1920x1080-03.png",
+    "kind": "brand-logo",
+    "size": [
+      1920,
+      1080
+    ],
+    "tags": [
+      "(1920, 1080)",
+      "3"
+    ]
+  },
+  {
+    "file": "brand/logo/logo-1920x1080-04.png",
+    "kind": "brand-logo",
+    "size": [
+      1920,
+      1080
+    ],
+    "tags": [
+      "(1920, 1080)",
+      "4"
+    ]
+  },
+  {
+    "file": "brand/logo/logo-1920x1080-05.png",
+    "kind": "brand-logo",
+    "size": [
+      1920,
+      1080
+    ],
+    "tags": [
+      "(1920, 1080)",
+      "5"
+    ]
+  },
+  {
+    "file": "brand/logo/logo-1200x630-00.png",
+    "kind": "brand-logo",
+    "size": [
+      1200,
+      630
+    ],
+    "tags": [
+      "(1200, 630)",
+      "0"
+    ]
+  },
+  {
+    "file": "brand/logo/logo-1200x630-01.png",
+    "kind": "brand-logo",
+    "size": [
+      1200,
+      630
+    ],
+    "tags": [
+      "(1200, 630)",
+      "1"
+    ]
+  },
+  {
+    "file": "brand/logo/logo-1200x630-02.png",
+    "kind": "brand-logo",
+    "size": [
+      1200,
+      630
+    ],
+    "tags": [
+      "(1200, 630)",
+      "2"
+    ]
+  },
+  {
+    "file": "brand/logo/logo-1200x630-03.png",
+    "kind": "brand-logo",
+    "size": [
+      1200,
+      630
+    ],
+    "tags": [
+      "(1200, 630)",
+      "3"
+    ]
+  },
+  {
+    "file": "brand/logo/logo-1200x630-04.png",
+    "kind": "brand-logo",
+    "size": [
+      1200,
+      630
+    ],
+    "tags": [
+      "(1200, 630)",
+      "4"
+    ]
+  },
+  {
+    "file": "brand/logo/logo-1200x630-05.png",
+    "kind": "brand-logo",
+    "size": [
+      1200,
+      630
+    ],
+    "tags": [
+      "(1200, 630)",
+      "5"
+    ]
+  },
+  {
+    "file": "brand/logo/logo-800x450-00.png",
+    "kind": "brand-logo",
+    "size": [
+      800,
+      450
+    ],
+    "tags": [
+      "(800, 450)",
+      "0"
+    ]
+  },
+  {
+    "file": "brand/logo/logo-800x450-01.png",
+    "kind": "brand-logo",
+    "size": [
+      800,
+      450
+    ],
+    "tags": [
+      "(800, 450)",
+      "1"
+    ]
+  },
+  {
+    "file": "brand/logo/logo-800x450-02.png",
+    "kind": "brand-logo",
+    "size": [
+      800,
+      450
+    ],
+    "tags": [
+      "(800, 450)",
+      "2"
+    ]
+  },
+  {
+    "file": "brand/logo/logo-800x450-03.png",
+    "kind": "brand-logo",
+    "size": [
+      800,
+      450
+    ],
+    "tags": [
+      "(800, 450)",
+      "3"
+    ]
+  },
+  {
+    "file": "brand/logo/logo-800x450-04.png",
+    "kind": "brand-logo",
+    "size": [
+      800,
+      450
+    ],
+    "tags": [
+      "(800, 450)",
+      "4"
+    ]
+  },
+  {
+    "file": "brand/logo/logo-800x450-05.png",
+    "kind": "brand-logo",
+    "size": [
+      800,
+      450
+    ],
+    "tags": [
+      "(800, 450)",
+      "5"
+    ]
+  },
+  {
+    "file": "brand/app-icons/app-icon-16-00.png",
+    "kind": "app-icon",
+    "size": [
+      16,
+      16
+    ],
+    "tags": [
+      "16",
+      "0"
+    ]
+  },
+  {
+    "file": "brand/app-icons/app-icon-16-01.png",
+    "kind": "app-icon",
+    "size": [
+      16,
+      16
+    ],
+    "tags": [
+      "16",
+      "1"
+    ]
+  },
+  {
+    "file": "brand/app-icons/app-icon-16-02.png",
+    "kind": "app-icon",
+    "size": [
+      16,
+      16
+    ],
+    "tags": [
+      "16",
+      "2"
+    ]
+  },
+  {
+    "file": "brand/app-icons/app-icon-16-03.png",
+    "kind": "app-icon",
+    "size": [
+      16,
+      16
+    ],
+    "tags": [
+      "16",
+      "3"
+    ]
+  },
+  {
+    "file": "brand/app-icons/app-icon-32-00.png",
+    "kind": "app-icon",
+    "size": [
+      32,
+      32
+    ],
+    "tags": [
+      "32",
+      "0"
+    ]
+  },
+  {
+    "file": "brand/app-icons/app-icon-32-01.png",
+    "kind": "app-icon",
+    "size": [
+      32,
+      32
+    ],
+    "tags": [
+      "32",
+      "1"
+    ]
+  },
+  {
+    "file": "brand/app-icons/app-icon-32-02.png",
+    "kind": "app-icon",
+    "size": [
+      32,
+      32
+    ],
+    "tags": [
+      "32",
+      "2"
+    ]
+  },
+  {
+    "file": "brand/app-icons/app-icon-32-03.png",
+    "kind": "app-icon",
+    "size": [
+      32,
+      32
+    ],
+    "tags": [
+      "32",
+      "3"
+    ]
+  },
+  {
+    "file": "brand/app-icons/app-icon-48-00.png",
+    "kind": "app-icon",
+    "size": [
+      48,
+      48
+    ],
+    "tags": [
+      "48",
+      "0"
+    ]
+  },
+  {
+    "file": "brand/app-icons/app-icon-48-01.png",
+    "kind": "app-icon",
+    "size": [
+      48,
+      48
+    ],
+    "tags": [
+      "48",
+      "1"
+    ]
+  },
+  {
+    "file": "brand/app-icons/app-icon-48-02.png",
+    "kind": "app-icon",
+    "size": [
+      48,
+      48
+    ],
+    "tags": [
+      "48",
+      "2"
+    ]
+  },
+  {
+    "file": "brand/app-icons/app-icon-48-03.png",
+    "kind": "app-icon",
+    "size": [
+      48,
+      48
+    ],
+    "tags": [
+      "48",
+      "3"
+    ]
+  },
+  {
+    "file": "brand/app-icons/app-icon-64-00.png",
+    "kind": "app-icon",
+    "size": [
+      64,
+      64
+    ],
+    "tags": [
+      "64",
+      "0"
+    ]
+  },
+  {
+    "file": "brand/app-icons/app-icon-64-01.png",
+    "kind": "app-icon",
+    "size": [
+      64,
+      64
+    ],
+    "tags": [
+      "64",
+      "1"
+    ]
+  },
+  {
+    "file": "brand/app-icons/app-icon-64-02.png",
+    "kind": "app-icon",
+    "size": [
+      64,
+      64
+    ],
+    "tags": [
+      "64",
+      "2"
+    ]
+  },
+  {
+    "file": "brand/app-icons/app-icon-64-03.png",
+    "kind": "app-icon",
+    "size": [
+      64,
+      64
+    ],
+    "tags": [
+      "64",
+      "3"
+    ]
+  },
+  {
+    "file": "brand/app-icons/app-icon-128-00.png",
+    "kind": "app-icon",
+    "size": [
+      128,
+      128
+    ],
+    "tags": [
+      "128",
+      "0"
+    ]
+  },
+  {
+    "file": "brand/app-icons/app-icon-128-01.png",
+    "kind": "app-icon",
+    "size": [
+      128,
+      128
+    ],
+    "tags": [
+      "128",
+      "1"
+    ]
+  },
+  {
+    "file": "brand/app-icons/app-icon-128-02.png",
+    "kind": "app-icon",
+    "size": [
+      128,
+      128
+    ],
+    "tags": [
+      "128",
+      "2"
+    ]
+  },
+  {
+    "file": "brand/app-icons/app-icon-128-03.png",
+    "kind": "app-icon",
+    "size": [
+      128,
+      128
+    ],
+    "tags": [
+      "128",
+      "3"
+    ]
+  },
+  {
+    "file": "brand/app-icons/app-icon-180-00.png",
+    "kind": "app-icon",
+    "size": [
+      180,
+      180
+    ],
+    "tags": [
+      "180",
+      "0"
+    ]
+  },
+  {
+    "file": "brand/app-icons/app-icon-180-01.png",
+    "kind": "app-icon",
+    "size": [
+      180,
+      180
+    ],
+    "tags": [
+      "180",
+      "1"
+    ]
+  },
+  {
+    "file": "brand/app-icons/app-icon-180-02.png",
+    "kind": "app-icon",
+    "size": [
+      180,
+      180
+    ],
+    "tags": [
+      "180",
+      "2"
+    ]
+  },
+  {
+    "file": "brand/app-icons/app-icon-180-03.png",
+    "kind": "app-icon",
+    "size": [
+      180,
+      180
+    ],
+    "tags": [
+      "180",
+      "3"
+    ]
+  },
+  {
+    "file": "brand/app-icons/app-icon-192-00.png",
+    "kind": "app-icon",
+    "size": [
+      192,
+      192
+    ],
+    "tags": [
+      "192",
+      "0"
+    ]
+  },
+  {
+    "file": "brand/app-icons/app-icon-192-01.png",
+    "kind": "app-icon",
+    "size": [
+      192,
+      192
+    ],
+    "tags": [
+      "192",
+      "1"
+    ]
+  },
+  {
+    "file": "brand/app-icons/app-icon-192-02.png",
+    "kind": "app-icon",
+    "size": [
+      192,
+      192
+    ],
+    "tags": [
+      "192",
+      "2"
+    ]
+  },
+  {
+    "file": "brand/app-icons/app-icon-192-03.png",
+    "kind": "app-icon",
+    "size": [
+      192,
+      192
+    ],
+    "tags": [
+      "192",
+      "3"
+    ]
+  },
+  {
+    "file": "brand/app-icons/app-icon-256-00.png",
+    "kind": "app-icon",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "256",
+      "0"
+    ]
+  },
+  {
+    "file": "brand/app-icons/app-icon-256-01.png",
+    "kind": "app-icon",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "256",
+      "1"
+    ]
+  },
+  {
+    "file": "brand/app-icons/app-icon-256-02.png",
+    "kind": "app-icon",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "256",
+      "2"
+    ]
+  },
+  {
+    "file": "brand/app-icons/app-icon-256-03.png",
+    "kind": "app-icon",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "256",
+      "3"
+    ]
+  },
+  {
+    "file": "brand/app-icons/app-icon-512-00.png",
+    "kind": "app-icon",
+    "size": [
+      512,
+      512
+    ],
+    "tags": [
+      "512",
+      "0"
+    ]
+  },
+  {
+    "file": "brand/app-icons/app-icon-512-01.png",
+    "kind": "app-icon",
+    "size": [
+      512,
+      512
+    ],
+    "tags": [
+      "512",
+      "1"
+    ]
+  },
+  {
+    "file": "brand/app-icons/app-icon-512-02.png",
+    "kind": "app-icon",
+    "size": [
+      512,
+      512
+    ],
+    "tags": [
+      "512",
+      "2"
+    ]
+  },
+  {
+    "file": "brand/app-icons/app-icon-512-03.png",
+    "kind": "app-icon",
+    "size": [
+      512,
+      512
+    ],
+    "tags": [
+      "512",
+      "3"
+    ]
+  },
+  {
+    "file": "brand/app-icons/app-icon-1024-00.png",
+    "kind": "app-icon",
+    "size": [
+      1024,
+      1024
+    ],
+    "tags": [
+      "1024",
+      "0"
+    ]
+  },
+  {
+    "file": "brand/app-icons/app-icon-1024-01.png",
+    "kind": "app-icon",
+    "size": [
+      1024,
+      1024
+    ],
+    "tags": [
+      "1024",
+      "1"
+    ]
+  },
+  {
+    "file": "brand/app-icons/app-icon-1024-02.png",
+    "kind": "app-icon",
+    "size": [
+      1024,
+      1024
+    ],
+    "tags": [
+      "1024",
+      "2"
+    ]
+  },
+  {
+    "file": "brand/app-icons/app-icon-1024-03.png",
+    "kind": "app-icon",
+    "size": [
+      1024,
+      1024
+    ],
+    "tags": [
+      "1024",
+      "3"
+    ]
+  },
+  {
+    "file": "brand/splash/splash-1920x1080.png",
+    "kind": "splash",
+    "size": [
+      1920,
+      1080
+    ],
+    "tags": [
+      "(1920, 1080)"
+    ]
+  },
+  {
+    "file": "brand/splash/splash-2560x1440.png",
+    "kind": "splash",
+    "size": [
+      2560,
+      1440
+    ],
+    "tags": [
+      "(2560, 1440)"
+    ]
+  },
+  {
+    "file": "brand/splash/splash-3840x2160.png",
+    "kind": "splash",
+    "size": [
+      3840,
+      2160
+    ],
+    "tags": [
+      "(3840, 2160)"
+    ]
+  },
+  {
+    "file": "cursors/pointer/cursor-pointer-default.png",
+    "kind": "cursor",
+    "size": [
+      64,
+      64
+    ],
+    "tags": [
+      "pointer",
+      "default"
+    ]
+  },
+  {
+    "file": "cursors/pointer/cursor-pointer-danger.png",
+    "kind": "cursor",
+    "size": [
+      64,
+      64
+    ],
+    "tags": [
+      "pointer",
+      "danger"
+    ]
+  },
+  {
+    "file": "cursors/pointer/cursor-pointer-loot.png",
+    "kind": "cursor",
+    "size": [
+      64,
+      64
+    ],
+    "tags": [
+      "pointer",
+      "loot"
+    ]
+  },
+  {
+    "file": "cursors/pointer/cursor-pointer-safe.png",
+    "kind": "cursor",
+    "size": [
+      64,
+      64
+    ],
+    "tags": [
+      "pointer",
+      "safe"
+    ]
+  },
+  {
+    "file": "cursors/grab/cursor-grab-default.png",
+    "kind": "cursor",
+    "size": [
+      64,
+      64
+    ],
+    "tags": [
+      "grab",
+      "default"
+    ]
+  },
+  {
+    "file": "cursors/grab/cursor-grab-danger.png",
+    "kind": "cursor",
+    "size": [
+      64,
+      64
+    ],
+    "tags": [
+      "grab",
+      "danger"
+    ]
+  },
+  {
+    "file": "cursors/grab/cursor-grab-loot.png",
+    "kind": "cursor",
+    "size": [
+      64,
+      64
+    ],
+    "tags": [
+      "grab",
+      "loot"
+    ]
+  },
+  {
+    "file": "cursors/grab/cursor-grab-safe.png",
+    "kind": "cursor",
+    "size": [
+      64,
+      64
+    ],
+    "tags": [
+      "grab",
+      "safe"
+    ]
+  },
+  {
+    "file": "cursors/noise/cursor-noise-default.png",
+    "kind": "cursor",
+    "size": [
+      64,
+      64
+    ],
+    "tags": [
+      "noise",
+      "default"
+    ]
+  },
+  {
+    "file": "cursors/noise/cursor-noise-danger.png",
+    "kind": "cursor",
+    "size": [
+      64,
+      64
+    ],
+    "tags": [
+      "noise",
+      "danger"
+    ]
+  },
+  {
+    "file": "cursors/noise/cursor-noise-loot.png",
+    "kind": "cursor",
+    "size": [
+      64,
+      64
+    ],
+    "tags": [
+      "noise",
+      "loot"
+    ]
+  },
+  {
+    "file": "cursors/noise/cursor-noise-safe.png",
+    "kind": "cursor",
+    "size": [
+      64,
+      64
+    ],
+    "tags": [
+      "noise",
+      "safe"
+    ]
+  },
+  {
+    "file": "cursors/anchor/cursor-anchor-default.png",
+    "kind": "cursor",
+    "size": [
+      64,
+      64
+    ],
+    "tags": [
+      "anchor",
+      "default"
+    ]
+  },
+  {
+    "file": "cursors/anchor/cursor-anchor-danger.png",
+    "kind": "cursor",
+    "size": [
+      64,
+      64
+    ],
+    "tags": [
+      "anchor",
+      "danger"
+    ]
+  },
+  {
+    "file": "cursors/anchor/cursor-anchor-loot.png",
+    "kind": "cursor",
+    "size": [
+      64,
+      64
+    ],
+    "tags": [
+      "anchor",
+      "loot"
+    ]
+  },
+  {
+    "file": "cursors/anchor/cursor-anchor-safe.png",
+    "kind": "cursor",
+    "size": [
+      64,
+      64
+    ],
+    "tags": [
+      "anchor",
+      "safe"
+    ]
+  },
+  {
+    "file": "cursors/forbidden/cursor-forbidden-default.png",
+    "kind": "cursor",
+    "size": [
+      64,
+      64
+    ],
+    "tags": [
+      "forbidden",
+      "default"
+    ]
+  },
+  {
+    "file": "cursors/forbidden/cursor-forbidden-danger.png",
+    "kind": "cursor",
+    "size": [
+      64,
+      64
+    ],
+    "tags": [
+      "forbidden",
+      "danger"
+    ]
+  },
+  {
+    "file": "cursors/forbidden/cursor-forbidden-loot.png",
+    "kind": "cursor",
+    "size": [
+      64,
+      64
+    ],
+    "tags": [
+      "forbidden",
+      "loot"
+    ]
+  },
+  {
+    "file": "cursors/forbidden/cursor-forbidden-safe.png",
+    "kind": "cursor",
+    "size": [
+      64,
+      64
+    ],
+    "tags": [
+      "forbidden",
+      "safe"
+    ]
+  },
+  {
+    "file": "tutorial/cards/mic-privacy/tutorial-mic-privacy-00.png",
+    "kind": "tutorial-card",
+    "size": [
+      640,
+      360
+    ],
+    "tags": [
+      "mic-privacy",
+      "0"
+    ]
+  },
+  {
+    "file": "tutorial/cards/mic-privacy/tutorial-mic-privacy-01.png",
+    "kind": "tutorial-card",
+    "size": [
+      640,
+      360
+    ],
+    "tags": [
+      "mic-privacy",
+      "1"
+    ]
+  },
+  {
+    "file": "tutorial/cards/mic-privacy/tutorial-mic-privacy-02.png",
+    "kind": "tutorial-card",
+    "size": [
+      640,
+      360
+    ],
+    "tags": [
+      "mic-privacy",
+      "2"
+    ]
+  },
+  {
+    "file": "tutorial/cards/mic-privacy/tutorial-mic-privacy-03.png",
+    "kind": "tutorial-card",
+    "size": [
+      640,
+      360
+    ],
+    "tags": [
+      "mic-privacy",
+      "3"
+    ]
+  },
+  {
+    "file": "tutorial/cards/quiet-calibration/tutorial-quiet-calibration-00.png",
+    "kind": "tutorial-card",
+    "size": [
+      640,
+      360
+    ],
+    "tags": [
+      "quiet-calibration",
+      "0"
+    ]
+  },
+  {
+    "file": "tutorial/cards/quiet-calibration/tutorial-quiet-calibration-01.png",
+    "kind": "tutorial-card",
+    "size": [
+      640,
+      360
+    ],
+    "tags": [
+      "quiet-calibration",
+      "1"
+    ]
+  },
+  {
+    "file": "tutorial/cards/quiet-calibration/tutorial-quiet-calibration-02.png",
+    "kind": "tutorial-card",
+    "size": [
+      640,
+      360
+    ],
+    "tags": [
+      "quiet-calibration",
+      "2"
+    ]
+  },
+  {
+    "file": "tutorial/cards/quiet-calibration/tutorial-quiet-calibration-03.png",
+    "kind": "tutorial-card",
+    "size": [
+      640,
+      360
+    ],
+    "tags": [
+      "quiet-calibration",
+      "3"
+    ]
+  },
+  {
+    "file": "tutorial/cards/speak-calibration/tutorial-speak-calibration-00.png",
+    "kind": "tutorial-card",
+    "size": [
+      640,
+      360
+    ],
+    "tags": [
+      "speak-calibration",
+      "0"
+    ]
+  },
+  {
+    "file": "tutorial/cards/speak-calibration/tutorial-speak-calibration-01.png",
+    "kind": "tutorial-card",
+    "size": [
+      640,
+      360
+    ],
+    "tags": [
+      "speak-calibration",
+      "1"
+    ]
+  },
+  {
+    "file": "tutorial/cards/speak-calibration/tutorial-speak-calibration-02.png",
+    "kind": "tutorial-card",
+    "size": [
+      640,
+      360
+    ],
+    "tags": [
+      "speak-calibration",
+      "2"
+    ]
+  },
+  {
+    "file": "tutorial/cards/speak-calibration/tutorial-speak-calibration-03.png",
+    "kind": "tutorial-card",
+    "size": [
+      640,
+      360
+    ],
+    "tags": [
+      "speak-calibration",
+      "3"
+    ]
+  },
+  {
+    "file": "tutorial/cards/wasd/tutorial-wasd-00.png",
+    "kind": "tutorial-card",
+    "size": [
+      640,
+      360
+    ],
+    "tags": [
+      "wasd",
+      "0"
+    ]
+  },
+  {
+    "file": "tutorial/cards/wasd/tutorial-wasd-01.png",
+    "kind": "tutorial-card",
+    "size": [
+      640,
+      360
+    ],
+    "tags": [
+      "wasd",
+      "1"
+    ]
+  },
+  {
+    "file": "tutorial/cards/wasd/tutorial-wasd-02.png",
+    "kind": "tutorial-card",
+    "size": [
+      640,
+      360
+    ],
+    "tags": [
+      "wasd",
+      "2"
+    ]
+  },
+  {
+    "file": "tutorial/cards/wasd/tutorial-wasd-03.png",
+    "kind": "tutorial-card",
+    "size": [
+      640,
+      360
+    ],
+    "tags": [
+      "wasd",
+      "3"
+    ]
+  },
+  {
+    "file": "tutorial/cards/anchor/tutorial-anchor-00.png",
+    "kind": "tutorial-card",
+    "size": [
+      640,
+      360
+    ],
+    "tags": [
+      "anchor",
+      "0"
+    ]
+  },
+  {
+    "file": "tutorial/cards/anchor/tutorial-anchor-01.png",
+    "kind": "tutorial-card",
+    "size": [
+      640,
+      360
+    ],
+    "tags": [
+      "anchor",
+      "1"
+    ]
+  },
+  {
+    "file": "tutorial/cards/anchor/tutorial-anchor-02.png",
+    "kind": "tutorial-card",
+    "size": [
+      640,
+      360
+    ],
+    "tags": [
+      "anchor",
+      "2"
+    ]
+  },
+  {
+    "file": "tutorial/cards/anchor/tutorial-anchor-03.png",
+    "kind": "tutorial-card",
+    "size": [
+      640,
+      360
+    ],
+    "tags": [
+      "anchor",
+      "3"
+    ]
+  },
+  {
+    "file": "tutorial/cards/fakemic/tutorial-fakemic-00.png",
+    "kind": "tutorial-card",
+    "size": [
+      640,
+      360
+    ],
+    "tags": [
+      "fakemic",
+      "0"
+    ]
+  },
+  {
+    "file": "tutorial/cards/fakemic/tutorial-fakemic-01.png",
+    "kind": "tutorial-card",
+    "size": [
+      640,
+      360
+    ],
+    "tags": [
+      "fakemic",
+      "1"
+    ]
+  },
+  {
+    "file": "tutorial/cards/fakemic/tutorial-fakemic-02.png",
+    "kind": "tutorial-card",
+    "size": [
+      640,
+      360
+    ],
+    "tags": [
+      "fakemic",
+      "2"
+    ]
+  },
+  {
+    "file": "tutorial/cards/fakemic/tutorial-fakemic-03.png",
+    "kind": "tutorial-card",
+    "size": [
+      640,
+      360
+    ],
+    "tags": [
+      "fakemic",
+      "3"
+    ]
+  },
+  {
+    "file": "tutorial/cards/discord/tutorial-discord-00.png",
+    "kind": "tutorial-card",
+    "size": [
+      640,
+      360
+    ],
+    "tags": [
+      "discord",
+      "0"
+    ]
+  },
+  {
+    "file": "tutorial/cards/discord/tutorial-discord-01.png",
+    "kind": "tutorial-card",
+    "size": [
+      640,
+      360
+    ],
+    "tags": [
+      "discord",
+      "1"
+    ]
+  },
+  {
+    "file": "tutorial/cards/discord/tutorial-discord-02.png",
+    "kind": "tutorial-card",
+    "size": [
+      640,
+      360
+    ],
+    "tags": [
+      "discord",
+      "2"
+    ]
+  },
+  {
+    "file": "tutorial/cards/discord/tutorial-discord-03.png",
+    "kind": "tutorial-card",
+    "size": [
+      640,
+      360
+    ],
+    "tags": [
+      "discord",
+      "3"
+    ]
+  },
+  {
+    "file": "tutorial/cards/lift/tutorial-lift-00.png",
+    "kind": "tutorial-card",
+    "size": [
+      640,
+      360
+    ],
+    "tags": [
+      "lift",
+      "0"
+    ]
+  },
+  {
+    "file": "tutorial/cards/lift/tutorial-lift-01.png",
+    "kind": "tutorial-card",
+    "size": [
+      640,
+      360
+    ],
+    "tags": [
+      "lift",
+      "1"
+    ]
+  },
+  {
+    "file": "tutorial/cards/lift/tutorial-lift-02.png",
+    "kind": "tutorial-card",
+    "size": [
+      640,
+      360
+    ],
+    "tags": [
+      "lift",
+      "2"
+    ]
+  },
+  {
+    "file": "tutorial/cards/lift/tutorial-lift-03.png",
+    "kind": "tutorial-card",
+    "size": [
+      640,
+      360
+    ],
+    "tags": [
+      "lift",
+      "3"
+    ]
+  },
+  {
+    "file": "tutorial/cards/parrot/tutorial-parrot-00.png",
+    "kind": "tutorial-card",
+    "size": [
+      640,
+      360
+    ],
+    "tags": [
+      "parrot",
+      "0"
+    ]
+  },
+  {
+    "file": "tutorial/cards/parrot/tutorial-parrot-01.png",
+    "kind": "tutorial-card",
+    "size": [
+      640,
+      360
+    ],
+    "tags": [
+      "parrot",
+      "1"
+    ]
+  },
+  {
+    "file": "tutorial/cards/parrot/tutorial-parrot-02.png",
+    "kind": "tutorial-card",
+    "size": [
+      640,
+      360
+    ],
+    "tags": [
+      "parrot",
+      "2"
+    ]
+  },
+  {
+    "file": "tutorial/cards/parrot/tutorial-parrot-03.png",
+    "kind": "tutorial-card",
+    "size": [
+      640,
+      360
+    ],
+    "tags": [
+      "parrot",
+      "3"
+    ]
+  },
+  {
+    "file": "tutorial/cards/domino/tutorial-domino-00.png",
+    "kind": "tutorial-card",
+    "size": [
+      640,
+      360
+    ],
+    "tags": [
+      "domino",
+      "0"
+    ]
+  },
+  {
+    "file": "tutorial/cards/domino/tutorial-domino-01.png",
+    "kind": "tutorial-card",
+    "size": [
+      640,
+      360
+    ],
+    "tags": [
+      "domino",
+      "1"
+    ]
+  },
+  {
+    "file": "tutorial/cards/domino/tutorial-domino-02.png",
+    "kind": "tutorial-card",
+    "size": [
+      640,
+      360
+    ],
+    "tags": [
+      "domino",
+      "2"
+    ]
+  },
+  {
+    "file": "tutorial/cards/domino/tutorial-domino-03.png",
+    "kind": "tutorial-card",
+    "size": [
+      640,
+      360
+    ],
+    "tags": [
+      "domino",
+      "3"
+    ]
+  },
+  {
+    "file": "tutorial/cards/return-stamp/tutorial-return-stamp-00.png",
+    "kind": "tutorial-card",
+    "size": [
+      640,
+      360
+    ],
+    "tags": [
+      "return-stamp",
+      "0"
+    ]
+  },
+  {
+    "file": "tutorial/cards/return-stamp/tutorial-return-stamp-01.png",
+    "kind": "tutorial-card",
+    "size": [
+      640,
+      360
+    ],
+    "tags": [
+      "return-stamp",
+      "1"
+    ]
+  },
+  {
+    "file": "tutorial/cards/return-stamp/tutorial-return-stamp-02.png",
+    "kind": "tutorial-card",
+    "size": [
+      640,
+      360
+    ],
+    "tags": [
+      "return-stamp",
+      "2"
+    ]
+  },
+  {
+    "file": "tutorial/cards/return-stamp/tutorial-return-stamp-03.png",
+    "kind": "tutorial-card",
+    "size": [
+      640,
+      360
+    ],
+    "tags": [
+      "return-stamp",
+      "3"
+    ]
+  },
+  {
+    "file": "tutorial/cards/exit/tutorial-exit-00.png",
+    "kind": "tutorial-card",
+    "size": [
+      640,
+      360
+    ],
+    "tags": [
+      "exit",
+      "0"
+    ]
+  },
+  {
+    "file": "tutorial/cards/exit/tutorial-exit-01.png",
+    "kind": "tutorial-card",
+    "size": [
+      640,
+      360
+    ],
+    "tags": [
+      "exit",
+      "1"
+    ]
+  },
+  {
+    "file": "tutorial/cards/exit/tutorial-exit-02.png",
+    "kind": "tutorial-card",
+    "size": [
+      640,
+      360
+    ],
+    "tags": [
+      "exit",
+      "2"
+    ]
+  },
+  {
+    "file": "tutorial/cards/exit/tutorial-exit-03.png",
+    "kind": "tutorial-card",
+    "size": [
+      640,
+      360
+    ],
+    "tags": [
+      "exit",
+      "3"
+    ]
+  },
+  {
+    "file": "countdown/cyan/count-cyan-0.png",
+    "kind": "countdown-number",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "cyan",
+      "0"
+    ]
+  },
+  {
+    "file": "countdown/cyan/count-cyan-1.png",
+    "kind": "countdown-number",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "cyan",
+      "1"
+    ]
+  },
+  {
+    "file": "countdown/cyan/count-cyan-2.png",
+    "kind": "countdown-number",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "cyan",
+      "2"
+    ]
+  },
+  {
+    "file": "countdown/cyan/count-cyan-3.png",
+    "kind": "countdown-number",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "cyan",
+      "3"
+    ]
+  },
+  {
+    "file": "countdown/cyan/count-cyan-4.png",
+    "kind": "countdown-number",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "cyan",
+      "4"
+    ]
+  },
+  {
+    "file": "countdown/cyan/count-cyan-5.png",
+    "kind": "countdown-number",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "cyan",
+      "5"
+    ]
+  },
+  {
+    "file": "countdown/cyan/count-cyan-6.png",
+    "kind": "countdown-number",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "cyan",
+      "6"
+    ]
+  },
+  {
+    "file": "countdown/cyan/count-cyan-7.png",
+    "kind": "countdown-number",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "cyan",
+      "7"
+    ]
+  },
+  {
+    "file": "countdown/cyan/count-cyan-8.png",
+    "kind": "countdown-number",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "cyan",
+      "8"
+    ]
+  },
+  {
+    "file": "countdown/cyan/count-cyan-9.png",
+    "kind": "countdown-number",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "cyan",
+      "9"
+    ]
+  },
+  {
+    "file": "countdown/cyan/count-cyan-30.png",
+    "kind": "countdown-number",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "cyan",
+      "30"
+    ]
+  },
+  {
+    "file": "countdown/cyan/count-cyan-60.png",
+    "kind": "countdown-number",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "cyan",
+      "60"
+    ]
+  },
+  {
+    "file": "countdown/cyan/count-cyan-90.png",
+    "kind": "countdown-number",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "cyan",
+      "90"
+    ]
+  },
+  {
+    "file": "countdown/cyan/count-cyan-120.png",
+    "kind": "countdown-number",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "cyan",
+      "120"
+    ]
+  },
+  {
+    "file": "countdown/cyan/count-cyan-180.png",
+    "kind": "countdown-number",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "cyan",
+      "180"
+    ]
+  },
+  {
+    "file": "countdown/cyan/count-cyan-300.png",
+    "kind": "countdown-number",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "cyan",
+      "300"
+    ]
+  },
+  {
+    "file": "countdown/amber/count-amber-0.png",
+    "kind": "countdown-number",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "amber",
+      "0"
+    ]
+  },
+  {
+    "file": "countdown/amber/count-amber-1.png",
+    "kind": "countdown-number",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "amber",
+      "1"
+    ]
+  },
+  {
+    "file": "countdown/amber/count-amber-2.png",
+    "kind": "countdown-number",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "amber",
+      "2"
+    ]
+  },
+  {
+    "file": "countdown/amber/count-amber-3.png",
+    "kind": "countdown-number",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "amber",
+      "3"
+    ]
+  },
+  {
+    "file": "countdown/amber/count-amber-4.png",
+    "kind": "countdown-number",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "amber",
+      "4"
+    ]
+  },
+  {
+    "file": "countdown/amber/count-amber-5.png",
+    "kind": "countdown-number",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "amber",
+      "5"
+    ]
+  },
+  {
+    "file": "countdown/amber/count-amber-6.png",
+    "kind": "countdown-number",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "amber",
+      "6"
+    ]
+  },
+  {
+    "file": "countdown/amber/count-amber-7.png",
+    "kind": "countdown-number",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "amber",
+      "7"
+    ]
+  },
+  {
+    "file": "countdown/amber/count-amber-8.png",
+    "kind": "countdown-number",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "amber",
+      "8"
+    ]
+  },
+  {
+    "file": "countdown/amber/count-amber-9.png",
+    "kind": "countdown-number",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "amber",
+      "9"
+    ]
+  },
+  {
+    "file": "countdown/amber/count-amber-30.png",
+    "kind": "countdown-number",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "amber",
+      "30"
+    ]
+  },
+  {
+    "file": "countdown/amber/count-amber-60.png",
+    "kind": "countdown-number",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "amber",
+      "60"
+    ]
+  },
+  {
+    "file": "countdown/amber/count-amber-90.png",
+    "kind": "countdown-number",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "amber",
+      "90"
+    ]
+  },
+  {
+    "file": "countdown/amber/count-amber-120.png",
+    "kind": "countdown-number",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "amber",
+      "120"
+    ]
+  },
+  {
+    "file": "countdown/amber/count-amber-180.png",
+    "kind": "countdown-number",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "amber",
+      "180"
+    ]
+  },
+  {
+    "file": "countdown/amber/count-amber-300.png",
+    "kind": "countdown-number",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "amber",
+      "300"
+    ]
+  },
+  {
+    "file": "countdown/red/count-red-0.png",
+    "kind": "countdown-number",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "red",
+      "0"
+    ]
+  },
+  {
+    "file": "countdown/red/count-red-1.png",
+    "kind": "countdown-number",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "red",
+      "1"
+    ]
+  },
+  {
+    "file": "countdown/red/count-red-2.png",
+    "kind": "countdown-number",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "red",
+      "2"
+    ]
+  },
+  {
+    "file": "countdown/red/count-red-3.png",
+    "kind": "countdown-number",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "red",
+      "3"
+    ]
+  },
+  {
+    "file": "countdown/red/count-red-4.png",
+    "kind": "countdown-number",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "red",
+      "4"
+    ]
+  },
+  {
+    "file": "countdown/red/count-red-5.png",
+    "kind": "countdown-number",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "red",
+      "5"
+    ]
+  },
+  {
+    "file": "countdown/red/count-red-6.png",
+    "kind": "countdown-number",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "red",
+      "6"
+    ]
+  },
+  {
+    "file": "countdown/red/count-red-7.png",
+    "kind": "countdown-number",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "red",
+      "7"
+    ]
+  },
+  {
+    "file": "countdown/red/count-red-8.png",
+    "kind": "countdown-number",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "red",
+      "8"
+    ]
+  },
+  {
+    "file": "countdown/red/count-red-9.png",
+    "kind": "countdown-number",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "red",
+      "9"
+    ]
+  },
+  {
+    "file": "countdown/red/count-red-30.png",
+    "kind": "countdown-number",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "red",
+      "30"
+    ]
+  },
+  {
+    "file": "countdown/red/count-red-60.png",
+    "kind": "countdown-number",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "red",
+      "60"
+    ]
+  },
+  {
+    "file": "countdown/red/count-red-90.png",
+    "kind": "countdown-number",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "red",
+      "90"
+    ]
+  },
+  {
+    "file": "countdown/red/count-red-120.png",
+    "kind": "countdown-number",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "red",
+      "120"
+    ]
+  },
+  {
+    "file": "countdown/red/count-red-180.png",
+    "kind": "countdown-number",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "red",
+      "180"
+    ]
+  },
+  {
+    "file": "countdown/red/count-red-300.png",
+    "kind": "countdown-number",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "red",
+      "300"
+    ]
+  },
+  {
+    "file": "countdown/white/count-white-0.png",
+    "kind": "countdown-number",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "white",
+      "0"
+    ]
+  },
+  {
+    "file": "countdown/white/count-white-1.png",
+    "kind": "countdown-number",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "white",
+      "1"
+    ]
+  },
+  {
+    "file": "countdown/white/count-white-2.png",
+    "kind": "countdown-number",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "white",
+      "2"
+    ]
+  },
+  {
+    "file": "countdown/white/count-white-3.png",
+    "kind": "countdown-number",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "white",
+      "3"
+    ]
+  },
+  {
+    "file": "countdown/white/count-white-4.png",
+    "kind": "countdown-number",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "white",
+      "4"
+    ]
+  },
+  {
+    "file": "countdown/white/count-white-5.png",
+    "kind": "countdown-number",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "white",
+      "5"
+    ]
+  },
+  {
+    "file": "countdown/white/count-white-6.png",
+    "kind": "countdown-number",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "white",
+      "6"
+    ]
+  },
+  {
+    "file": "countdown/white/count-white-7.png",
+    "kind": "countdown-number",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "white",
+      "7"
+    ]
+  },
+  {
+    "file": "countdown/white/count-white-8.png",
+    "kind": "countdown-number",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "white",
+      "8"
+    ]
+  },
+  {
+    "file": "countdown/white/count-white-9.png",
+    "kind": "countdown-number",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "white",
+      "9"
+    ]
+  },
+  {
+    "file": "countdown/white/count-white-30.png",
+    "kind": "countdown-number",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "white",
+      "30"
+    ]
+  },
+  {
+    "file": "countdown/white/count-white-60.png",
+    "kind": "countdown-number",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "white",
+      "60"
+    ]
+  },
+  {
+    "file": "countdown/white/count-white-90.png",
+    "kind": "countdown-number",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "white",
+      "90"
+    ]
+  },
+  {
+    "file": "countdown/white/count-white-120.png",
+    "kind": "countdown-number",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "white",
+      "120"
+    ]
+  },
+  {
+    "file": "countdown/white/count-white-180.png",
+    "kind": "countdown-number",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "white",
+      "180"
+    ]
+  },
+  {
+    "file": "countdown/white/count-white-300.png",
+    "kind": "countdown-number",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "white",
+      "300"
+    ]
+  },
+  {
+    "file": "labels/status/silence/label-silence-00.png",
+    "kind": "status-label",
+    "size": [
+      260,
+      58
+    ],
+    "tags": [
+      "SILENCE",
+      "0"
+    ]
+  },
+  {
+    "file": "labels/status/silence/label-silence-01.png",
+    "kind": "status-label",
+    "size": [
+      260,
+      58
+    ],
+    "tags": [
+      "SILENCE",
+      "1"
+    ]
+  },
+  {
+    "file": "labels/status/silence/label-silence-02.png",
+    "kind": "status-label",
+    "size": [
+      260,
+      58
+    ],
+    "tags": [
+      "SILENCE",
+      "2"
+    ]
+  },
+  {
+    "file": "labels/status/silence/label-silence-03.png",
+    "kind": "status-label",
+    "size": [
+      260,
+      58
+    ],
+    "tags": [
+      "SILENCE",
+      "3"
+    ]
+  },
+  {
+    "file": "labels/status/silence/label-silence-04.png",
+    "kind": "status-label",
+    "size": [
+      260,
+      58
+    ],
+    "tags": [
+      "SILENCE",
+      "4"
+    ]
+  },
+  {
+    "file": "labels/status/silence/label-silence-05.png",
+    "kind": "status-label",
+    "size": [
+      260,
+      58
+    ],
+    "tags": [
+      "SILENCE",
+      "5"
+    ]
+  },
+  {
+    "file": "labels/status/whisper/label-whisper-00.png",
+    "kind": "status-label",
+    "size": [
+      260,
+      58
+    ],
+    "tags": [
+      "WHISPER",
+      "0"
+    ]
+  },
+  {
+    "file": "labels/status/whisper/label-whisper-01.png",
+    "kind": "status-label",
+    "size": [
+      260,
+      58
+    ],
+    "tags": [
+      "WHISPER",
+      "1"
+    ]
+  },
+  {
+    "file": "labels/status/whisper/label-whisper-02.png",
+    "kind": "status-label",
+    "size": [
+      260,
+      58
+    ],
+    "tags": [
+      "WHISPER",
+      "2"
+    ]
+  },
+  {
+    "file": "labels/status/whisper/label-whisper-03.png",
+    "kind": "status-label",
+    "size": [
+      260,
+      58
+    ],
+    "tags": [
+      "WHISPER",
+      "3"
+    ]
+  },
+  {
+    "file": "labels/status/whisper/label-whisper-04.png",
+    "kind": "status-label",
+    "size": [
+      260,
+      58
+    ],
+    "tags": [
+      "WHISPER",
+      "4"
+    ]
+  },
+  {
+    "file": "labels/status/whisper/label-whisper-05.png",
+    "kind": "status-label",
+    "size": [
+      260,
+      58
+    ],
+    "tags": [
+      "WHISPER",
+      "5"
+    ]
+  },
+  {
+    "file": "labels/status/talk/label-talk-00.png",
+    "kind": "status-label",
+    "size": [
+      260,
+      58
+    ],
+    "tags": [
+      "TALK",
+      "0"
+    ]
+  },
+  {
+    "file": "labels/status/talk/label-talk-01.png",
+    "kind": "status-label",
+    "size": [
+      260,
+      58
+    ],
+    "tags": [
+      "TALK",
+      "1"
+    ]
+  },
+  {
+    "file": "labels/status/talk/label-talk-02.png",
+    "kind": "status-label",
+    "size": [
+      260,
+      58
+    ],
+    "tags": [
+      "TALK",
+      "2"
+    ]
+  },
+  {
+    "file": "labels/status/talk/label-talk-03.png",
+    "kind": "status-label",
+    "size": [
+      260,
+      58
+    ],
+    "tags": [
+      "TALK",
+      "3"
+    ]
+  },
+  {
+    "file": "labels/status/talk/label-talk-04.png",
+    "kind": "status-label",
+    "size": [
+      260,
+      58
+    ],
+    "tags": [
+      "TALK",
+      "4"
+    ]
+  },
+  {
+    "file": "labels/status/talk/label-talk-05.png",
+    "kind": "status-label",
+    "size": [
+      260,
+      58
+    ],
+    "tags": [
+      "TALK",
+      "5"
+    ]
+  },
+  {
+    "file": "labels/status/shout/label-shout-00.png",
+    "kind": "status-label",
+    "size": [
+      260,
+      58
+    ],
+    "tags": [
+      "SHOUT",
+      "0"
+    ]
+  },
+  {
+    "file": "labels/status/shout/label-shout-01.png",
+    "kind": "status-label",
+    "size": [
+      260,
+      58
+    ],
+    "tags": [
+      "SHOUT",
+      "1"
+    ]
+  },
+  {
+    "file": "labels/status/shout/label-shout-02.png",
+    "kind": "status-label",
+    "size": [
+      260,
+      58
+    ],
+    "tags": [
+      "SHOUT",
+      "2"
+    ]
+  },
+  {
+    "file": "labels/status/shout/label-shout-03.png",
+    "kind": "status-label",
+    "size": [
+      260,
+      58
+    ],
+    "tags": [
+      "SHOUT",
+      "3"
+    ]
+  },
+  {
+    "file": "labels/status/shout/label-shout-04.png",
+    "kind": "status-label",
+    "size": [
+      260,
+      58
+    ],
+    "tags": [
+      "SHOUT",
+      "4"
+    ]
+  },
+  {
+    "file": "labels/status/shout/label-shout-05.png",
+    "kind": "status-label",
+    "size": [
+      260,
+      58
+    ],
+    "tags": [
+      "SHOUT",
+      "5"
+    ]
+  },
+  {
+    "file": "labels/status/anchor/label-anchor-00.png",
+    "kind": "status-label",
+    "size": [
+      260,
+      58
+    ],
+    "tags": [
+      "ANCHOR",
+      "0"
+    ]
+  },
+  {
+    "file": "labels/status/anchor/label-anchor-01.png",
+    "kind": "status-label",
+    "size": [
+      260,
+      58
+    ],
+    "tags": [
+      "ANCHOR",
+      "1"
+    ]
+  },
+  {
+    "file": "labels/status/anchor/label-anchor-02.png",
+    "kind": "status-label",
+    "size": [
+      260,
+      58
+    ],
+    "tags": [
+      "ANCHOR",
+      "2"
+    ]
+  },
+  {
+    "file": "labels/status/anchor/label-anchor-03.png",
+    "kind": "status-label",
+    "size": [
+      260,
+      58
+    ],
+    "tags": [
+      "ANCHOR",
+      "3"
+    ]
+  },
+  {
+    "file": "labels/status/anchor/label-anchor-04.png",
+    "kind": "status-label",
+    "size": [
+      260,
+      58
+    ],
+    "tags": [
+      "ANCHOR",
+      "4"
+    ]
+  },
+  {
+    "file": "labels/status/anchor/label-anchor-05.png",
+    "kind": "status-label",
+    "size": [
+      260,
+      58
+    ],
+    "tags": [
+      "ANCHOR",
+      "5"
+    ]
+  },
+  {
+    "file": "labels/status/grace/label-grace-00.png",
+    "kind": "status-label",
+    "size": [
+      260,
+      58
+    ],
+    "tags": [
+      "GRACE",
+      "0"
+    ]
+  },
+  {
+    "file": "labels/status/grace/label-grace-01.png",
+    "kind": "status-label",
+    "size": [
+      260,
+      58
+    ],
+    "tags": [
+      "GRACE",
+      "1"
+    ]
+  },
+  {
+    "file": "labels/status/grace/label-grace-02.png",
+    "kind": "status-label",
+    "size": [
+      260,
+      58
+    ],
+    "tags": [
+      "GRACE",
+      "2"
+    ]
+  },
+  {
+    "file": "labels/status/grace/label-grace-03.png",
+    "kind": "status-label",
+    "size": [
+      260,
+      58
+    ],
+    "tags": [
+      "GRACE",
+      "3"
+    ]
+  },
+  {
+    "file": "labels/status/grace/label-grace-04.png",
+    "kind": "status-label",
+    "size": [
+      260,
+      58
+    ],
+    "tags": [
+      "GRACE",
+      "4"
+    ]
+  },
+  {
+    "file": "labels/status/grace/label-grace-05.png",
+    "kind": "status-label",
+    "size": [
+      260,
+      58
+    ],
+    "tags": [
+      "GRACE",
+      "5"
+    ]
+  },
+  {
+    "file": "labels/status/carry/label-carry-00.png",
+    "kind": "status-label",
+    "size": [
+      260,
+      58
+    ],
+    "tags": [
+      "CARRY",
+      "0"
+    ]
+  },
+  {
+    "file": "labels/status/carry/label-carry-01.png",
+    "kind": "status-label",
+    "size": [
+      260,
+      58
+    ],
+    "tags": [
+      "CARRY",
+      "1"
+    ]
+  },
+  {
+    "file": "labels/status/carry/label-carry-02.png",
+    "kind": "status-label",
+    "size": [
+      260,
+      58
+    ],
+    "tags": [
+      "CARRY",
+      "2"
+    ]
+  },
+  {
+    "file": "labels/status/carry/label-carry-03.png",
+    "kind": "status-label",
+    "size": [
+      260,
+      58
+    ],
+    "tags": [
+      "CARRY",
+      "3"
+    ]
+  },
+  {
+    "file": "labels/status/carry/label-carry-04.png",
+    "kind": "status-label",
+    "size": [
+      260,
+      58
+    ],
+    "tags": [
+      "CARRY",
+      "4"
+    ]
+  },
+  {
+    "file": "labels/status/carry/label-carry-05.png",
+    "kind": "status-label",
+    "size": [
+      260,
+      58
+    ],
+    "tags": [
+      "CARRY",
+      "5"
+    ]
+  },
+  {
+    "file": "labels/status/arrested/label-arrested-00.png",
+    "kind": "status-label",
+    "size": [
+      260,
+      58
+    ],
+    "tags": [
+      "ARRESTED",
+      "0"
+    ]
+  },
+  {
+    "file": "labels/status/arrested/label-arrested-01.png",
+    "kind": "status-label",
+    "size": [
+      260,
+      58
+    ],
+    "tags": [
+      "ARRESTED",
+      "1"
+    ]
+  },
+  {
+    "file": "labels/status/arrested/label-arrested-02.png",
+    "kind": "status-label",
+    "size": [
+      260,
+      58
+    ],
+    "tags": [
+      "ARRESTED",
+      "2"
+    ]
+  },
+  {
+    "file": "labels/status/arrested/label-arrested-03.png",
+    "kind": "status-label",
+    "size": [
+      260,
+      58
+    ],
+    "tags": [
+      "ARRESTED",
+      "3"
+    ]
+  },
+  {
+    "file": "labels/status/arrested/label-arrested-04.png",
+    "kind": "status-label",
+    "size": [
+      260,
+      58
+    ],
+    "tags": [
+      "ARRESTED",
+      "4"
+    ]
+  },
+  {
+    "file": "labels/status/arrested/label-arrested-05.png",
+    "kind": "status-label",
+    "size": [
+      260,
+      58
+    ],
+    "tags": [
+      "ARRESTED",
+      "5"
+    ]
+  },
+  {
+    "file": "minimap/wall/16/minimap-wall-16-00.png",
+    "kind": "minimap-asset",
+    "size": [
+      16,
+      16
+    ],
+    "tags": [
+      "wall",
+      "16",
+      "0"
+    ]
+  },
+  {
+    "file": "minimap/wall/16/minimap-wall-16-01.png",
+    "kind": "minimap-asset",
+    "size": [
+      16,
+      16
+    ],
+    "tags": [
+      "wall",
+      "16",
+      "1"
+    ]
+  },
+  {
+    "file": "minimap/wall/16/minimap-wall-16-02.png",
+    "kind": "minimap-asset",
+    "size": [
+      16,
+      16
+    ],
+    "tags": [
+      "wall",
+      "16",
+      "2"
+    ]
+  },
+  {
+    "file": "minimap/wall/16/minimap-wall-16-03.png",
+    "kind": "minimap-asset",
+    "size": [
+      16,
+      16
+    ],
+    "tags": [
+      "wall",
+      "16",
+      "3"
+    ]
+  },
+  {
+    "file": "minimap/wall/16/minimap-wall-16-04.png",
+    "kind": "minimap-asset",
+    "size": [
+      16,
+      16
+    ],
+    "tags": [
+      "wall",
+      "16",
+      "4"
+    ]
+  },
+  {
+    "file": "minimap/wall/16/minimap-wall-16-05.png",
+    "kind": "minimap-asset",
+    "size": [
+      16,
+      16
+    ],
+    "tags": [
+      "wall",
+      "16",
+      "5"
+    ]
+  },
+  {
+    "file": "minimap/wall/16/minimap-wall-16-06.png",
+    "kind": "minimap-asset",
+    "size": [
+      16,
+      16
+    ],
+    "tags": [
+      "wall",
+      "16",
+      "6"
+    ]
+  },
+  {
+    "file": "minimap/wall/16/minimap-wall-16-07.png",
+    "kind": "minimap-asset",
+    "size": [
+      16,
+      16
+    ],
+    "tags": [
+      "wall",
+      "16",
+      "7"
+    ]
+  },
+  {
+    "file": "minimap/wall/24/minimap-wall-24-00.png",
+    "kind": "minimap-asset",
+    "size": [
+      24,
+      24
+    ],
+    "tags": [
+      "wall",
+      "24",
+      "0"
+    ]
+  },
+  {
+    "file": "minimap/wall/24/minimap-wall-24-01.png",
+    "kind": "minimap-asset",
+    "size": [
+      24,
+      24
+    ],
+    "tags": [
+      "wall",
+      "24",
+      "1"
+    ]
+  },
+  {
+    "file": "minimap/wall/24/minimap-wall-24-02.png",
+    "kind": "minimap-asset",
+    "size": [
+      24,
+      24
+    ],
+    "tags": [
+      "wall",
+      "24",
+      "2"
+    ]
+  },
+  {
+    "file": "minimap/wall/24/minimap-wall-24-03.png",
+    "kind": "minimap-asset",
+    "size": [
+      24,
+      24
+    ],
+    "tags": [
+      "wall",
+      "24",
+      "3"
+    ]
+  },
+  {
+    "file": "minimap/wall/24/minimap-wall-24-04.png",
+    "kind": "minimap-asset",
+    "size": [
+      24,
+      24
+    ],
+    "tags": [
+      "wall",
+      "24",
+      "4"
+    ]
+  },
+  {
+    "file": "minimap/wall/24/minimap-wall-24-05.png",
+    "kind": "minimap-asset",
+    "size": [
+      24,
+      24
+    ],
+    "tags": [
+      "wall",
+      "24",
+      "5"
+    ]
+  },
+  {
+    "file": "minimap/wall/24/minimap-wall-24-06.png",
+    "kind": "minimap-asset",
+    "size": [
+      24,
+      24
+    ],
+    "tags": [
+      "wall",
+      "24",
+      "6"
+    ]
+  },
+  {
+    "file": "minimap/wall/24/minimap-wall-24-07.png",
+    "kind": "minimap-asset",
+    "size": [
+      24,
+      24
+    ],
+    "tags": [
+      "wall",
+      "24",
+      "7"
+    ]
+  },
+  {
+    "file": "minimap/wall/32/minimap-wall-32-00.png",
+    "kind": "minimap-asset",
+    "size": [
+      32,
+      32
+    ],
+    "tags": [
+      "wall",
+      "32",
+      "0"
+    ]
+  },
+  {
+    "file": "minimap/wall/32/minimap-wall-32-01.png",
+    "kind": "minimap-asset",
+    "size": [
+      32,
+      32
+    ],
+    "tags": [
+      "wall",
+      "32",
+      "1"
+    ]
+  },
+  {
+    "file": "minimap/wall/32/minimap-wall-32-02.png",
+    "kind": "minimap-asset",
+    "size": [
+      32,
+      32
+    ],
+    "tags": [
+      "wall",
+      "32",
+      "2"
+    ]
+  },
+  {
+    "file": "minimap/wall/32/minimap-wall-32-03.png",
+    "kind": "minimap-asset",
+    "size": [
+      32,
+      32
+    ],
+    "tags": [
+      "wall",
+      "32",
+      "3"
+    ]
+  },
+  {
+    "file": "minimap/wall/32/minimap-wall-32-04.png",
+    "kind": "minimap-asset",
+    "size": [
+      32,
+      32
+    ],
+    "tags": [
+      "wall",
+      "32",
+      "4"
+    ]
+  },
+  {
+    "file": "minimap/wall/32/minimap-wall-32-05.png",
+    "kind": "minimap-asset",
+    "size": [
+      32,
+      32
+    ],
+    "tags": [
+      "wall",
+      "32",
+      "5"
+    ]
+  },
+  {
+    "file": "minimap/wall/32/minimap-wall-32-06.png",
+    "kind": "minimap-asset",
+    "size": [
+      32,
+      32
+    ],
+    "tags": [
+      "wall",
+      "32",
+      "6"
+    ]
+  },
+  {
+    "file": "minimap/wall/32/minimap-wall-32-07.png",
+    "kind": "minimap-asset",
+    "size": [
+      32,
+      32
+    ],
+    "tags": [
+      "wall",
+      "32",
+      "7"
+    ]
+  },
+  {
+    "file": "minimap/wall/48/minimap-wall-48-00.png",
+    "kind": "minimap-asset",
+    "size": [
+      48,
+      48
+    ],
+    "tags": [
+      "wall",
+      "48",
+      "0"
+    ]
+  },
+  {
+    "file": "minimap/wall/48/minimap-wall-48-01.png",
+    "kind": "minimap-asset",
+    "size": [
+      48,
+      48
+    ],
+    "tags": [
+      "wall",
+      "48",
+      "1"
+    ]
+  },
+  {
+    "file": "minimap/wall/48/minimap-wall-48-02.png",
+    "kind": "minimap-asset",
+    "size": [
+      48,
+      48
+    ],
+    "tags": [
+      "wall",
+      "48",
+      "2"
+    ]
+  },
+  {
+    "file": "minimap/wall/48/minimap-wall-48-03.png",
+    "kind": "minimap-asset",
+    "size": [
+      48,
+      48
+    ],
+    "tags": [
+      "wall",
+      "48",
+      "3"
+    ]
+  },
+  {
+    "file": "minimap/wall/48/minimap-wall-48-04.png",
+    "kind": "minimap-asset",
+    "size": [
+      48,
+      48
+    ],
+    "tags": [
+      "wall",
+      "48",
+      "4"
+    ]
+  },
+  {
+    "file": "minimap/wall/48/minimap-wall-48-05.png",
+    "kind": "minimap-asset",
+    "size": [
+      48,
+      48
+    ],
+    "tags": [
+      "wall",
+      "48",
+      "5"
+    ]
+  },
+  {
+    "file": "minimap/wall/48/minimap-wall-48-06.png",
+    "kind": "minimap-asset",
+    "size": [
+      48,
+      48
+    ],
+    "tags": [
+      "wall",
+      "48",
+      "6"
+    ]
+  },
+  {
+    "file": "minimap/wall/48/minimap-wall-48-07.png",
+    "kind": "minimap-asset",
+    "size": [
+      48,
+      48
+    ],
+    "tags": [
+      "wall",
+      "48",
+      "7"
+    ]
+  },
+  {
+    "file": "minimap/floor/16/minimap-floor-16-00.png",
+    "kind": "minimap-asset",
+    "size": [
+      16,
+      16
+    ],
+    "tags": [
+      "floor",
+      "16",
+      "0"
+    ]
+  },
+  {
+    "file": "minimap/floor/16/minimap-floor-16-01.png",
+    "kind": "minimap-asset",
+    "size": [
+      16,
+      16
+    ],
+    "tags": [
+      "floor",
+      "16",
+      "1"
+    ]
+  },
+  {
+    "file": "minimap/floor/16/minimap-floor-16-02.png",
+    "kind": "minimap-asset",
+    "size": [
+      16,
+      16
+    ],
+    "tags": [
+      "floor",
+      "16",
+      "2"
+    ]
+  },
+  {
+    "file": "minimap/floor/16/minimap-floor-16-03.png",
+    "kind": "minimap-asset",
+    "size": [
+      16,
+      16
+    ],
+    "tags": [
+      "floor",
+      "16",
+      "3"
+    ]
+  },
+  {
+    "file": "minimap/floor/16/minimap-floor-16-04.png",
+    "kind": "minimap-asset",
+    "size": [
+      16,
+      16
+    ],
+    "tags": [
+      "floor",
+      "16",
+      "4"
+    ]
+  },
+  {
+    "file": "minimap/floor/16/minimap-floor-16-05.png",
+    "kind": "minimap-asset",
+    "size": [
+      16,
+      16
+    ],
+    "tags": [
+      "floor",
+      "16",
+      "5"
+    ]
+  },
+  {
+    "file": "minimap/floor/16/minimap-floor-16-06.png",
+    "kind": "minimap-asset",
+    "size": [
+      16,
+      16
+    ],
+    "tags": [
+      "floor",
+      "16",
+      "6"
+    ]
+  },
+  {
+    "file": "minimap/floor/16/minimap-floor-16-07.png",
+    "kind": "minimap-asset",
+    "size": [
+      16,
+      16
+    ],
+    "tags": [
+      "floor",
+      "16",
+      "7"
+    ]
+  },
+  {
+    "file": "minimap/floor/24/minimap-floor-24-00.png",
+    "kind": "minimap-asset",
+    "size": [
+      24,
+      24
+    ],
+    "tags": [
+      "floor",
+      "24",
+      "0"
+    ]
+  },
+  {
+    "file": "minimap/floor/24/minimap-floor-24-01.png",
+    "kind": "minimap-asset",
+    "size": [
+      24,
+      24
+    ],
+    "tags": [
+      "floor",
+      "24",
+      "1"
+    ]
+  },
+  {
+    "file": "minimap/floor/24/minimap-floor-24-02.png",
+    "kind": "minimap-asset",
+    "size": [
+      24,
+      24
+    ],
+    "tags": [
+      "floor",
+      "24",
+      "2"
+    ]
+  },
+  {
+    "file": "minimap/floor/24/minimap-floor-24-03.png",
+    "kind": "minimap-asset",
+    "size": [
+      24,
+      24
+    ],
+    "tags": [
+      "floor",
+      "24",
+      "3"
+    ]
+  },
+  {
+    "file": "minimap/floor/24/minimap-floor-24-04.png",
+    "kind": "minimap-asset",
+    "size": [
+      24,
+      24
+    ],
+    "tags": [
+      "floor",
+      "24",
+      "4"
+    ]
+  },
+  {
+    "file": "minimap/floor/24/minimap-floor-24-05.png",
+    "kind": "minimap-asset",
+    "size": [
+      24,
+      24
+    ],
+    "tags": [
+      "floor",
+      "24",
+      "5"
+    ]
+  },
+  {
+    "file": "minimap/floor/24/minimap-floor-24-06.png",
+    "kind": "minimap-asset",
+    "size": [
+      24,
+      24
+    ],
+    "tags": [
+      "floor",
+      "24",
+      "6"
+    ]
+  },
+  {
+    "file": "minimap/floor/24/minimap-floor-24-07.png",
+    "kind": "minimap-asset",
+    "size": [
+      24,
+      24
+    ],
+    "tags": [
+      "floor",
+      "24",
+      "7"
+    ]
+  },
+  {
+    "file": "minimap/floor/32/minimap-floor-32-00.png",
+    "kind": "minimap-asset",
+    "size": [
+      32,
+      32
+    ],
+    "tags": [
+      "floor",
+      "32",
+      "0"
+    ]
+  },
+  {
+    "file": "minimap/floor/32/minimap-floor-32-01.png",
+    "kind": "minimap-asset",
+    "size": [
+      32,
+      32
+    ],
+    "tags": [
+      "floor",
+      "32",
+      "1"
+    ]
+  },
+  {
+    "file": "minimap/floor/32/minimap-floor-32-02.png",
+    "kind": "minimap-asset",
+    "size": [
+      32,
+      32
+    ],
+    "tags": [
+      "floor",
+      "32",
+      "2"
+    ]
+  },
+  {
+    "file": "minimap/floor/32/minimap-floor-32-03.png",
+    "kind": "minimap-asset",
+    "size": [
+      32,
+      32
+    ],
+    "tags": [
+      "floor",
+      "32",
+      "3"
+    ]
+  },
+  {
+    "file": "minimap/floor/32/minimap-floor-32-04.png",
+    "kind": "minimap-asset",
+    "size": [
+      32,
+      32
+    ],
+    "tags": [
+      "floor",
+      "32",
+      "4"
+    ]
+  },
+  {
+    "file": "minimap/floor/32/minimap-floor-32-05.png",
+    "kind": "minimap-asset",
+    "size": [
+      32,
+      32
+    ],
+    "tags": [
+      "floor",
+      "32",
+      "5"
+    ]
+  },
+  {
+    "file": "minimap/floor/32/minimap-floor-32-06.png",
+    "kind": "minimap-asset",
+    "size": [
+      32,
+      32
+    ],
+    "tags": [
+      "floor",
+      "32",
+      "6"
+    ]
+  },
+  {
+    "file": "minimap/floor/32/minimap-floor-32-07.png",
+    "kind": "minimap-asset",
+    "size": [
+      32,
+      32
+    ],
+    "tags": [
+      "floor",
+      "32",
+      "7"
+    ]
+  },
+  {
+    "file": "minimap/floor/48/minimap-floor-48-00.png",
+    "kind": "minimap-asset",
+    "size": [
+      48,
+      48
+    ],
+    "tags": [
+      "floor",
+      "48",
+      "0"
+    ]
+  },
+  {
+    "file": "minimap/floor/48/minimap-floor-48-01.png",
+    "kind": "minimap-asset",
+    "size": [
+      48,
+      48
+    ],
+    "tags": [
+      "floor",
+      "48",
+      "1"
+    ]
+  },
+  {
+    "file": "minimap/floor/48/minimap-floor-48-02.png",
+    "kind": "minimap-asset",
+    "size": [
+      48,
+      48
+    ],
+    "tags": [
+      "floor",
+      "48",
+      "2"
+    ]
+  },
+  {
+    "file": "minimap/floor/48/minimap-floor-48-03.png",
+    "kind": "minimap-asset",
+    "size": [
+      48,
+      48
+    ],
+    "tags": [
+      "floor",
+      "48",
+      "3"
+    ]
+  },
+  {
+    "file": "minimap/floor/48/minimap-floor-48-04.png",
+    "kind": "minimap-asset",
+    "size": [
+      48,
+      48
+    ],
+    "tags": [
+      "floor",
+      "48",
+      "4"
+    ]
+  },
+  {
+    "file": "minimap/floor/48/minimap-floor-48-05.png",
+    "kind": "minimap-asset",
+    "size": [
+      48,
+      48
+    ],
+    "tags": [
+      "floor",
+      "48",
+      "5"
+    ]
+  },
+  {
+    "file": "minimap/floor/48/minimap-floor-48-06.png",
+    "kind": "minimap-asset",
+    "size": [
+      48,
+      48
+    ],
+    "tags": [
+      "floor",
+      "48",
+      "6"
+    ]
+  },
+  {
+    "file": "minimap/floor/48/minimap-floor-48-07.png",
+    "kind": "minimap-asset",
+    "size": [
+      48,
+      48
+    ],
+    "tags": [
+      "floor",
+      "48",
+      "7"
+    ]
+  },
+  {
+    "file": "minimap/player/16/minimap-player-16-00.png",
+    "kind": "minimap-asset",
+    "size": [
+      16,
+      16
+    ],
+    "tags": [
+      "player",
+      "16",
+      "0"
+    ]
+  },
+  {
+    "file": "minimap/player/16/minimap-player-16-01.png",
+    "kind": "minimap-asset",
+    "size": [
+      16,
+      16
+    ],
+    "tags": [
+      "player",
+      "16",
+      "1"
+    ]
+  },
+  {
+    "file": "minimap/player/16/minimap-player-16-02.png",
+    "kind": "minimap-asset",
+    "size": [
+      16,
+      16
+    ],
+    "tags": [
+      "player",
+      "16",
+      "2"
+    ]
+  },
+  {
+    "file": "minimap/player/16/minimap-player-16-03.png",
+    "kind": "minimap-asset",
+    "size": [
+      16,
+      16
+    ],
+    "tags": [
+      "player",
+      "16",
+      "3"
+    ]
+  },
+  {
+    "file": "minimap/player/16/minimap-player-16-04.png",
+    "kind": "minimap-asset",
+    "size": [
+      16,
+      16
+    ],
+    "tags": [
+      "player",
+      "16",
+      "4"
+    ]
+  },
+  {
+    "file": "minimap/player/16/minimap-player-16-05.png",
+    "kind": "minimap-asset",
+    "size": [
+      16,
+      16
+    ],
+    "tags": [
+      "player",
+      "16",
+      "5"
+    ]
+  },
+  {
+    "file": "minimap/player/16/minimap-player-16-06.png",
+    "kind": "minimap-asset",
+    "size": [
+      16,
+      16
+    ],
+    "tags": [
+      "player",
+      "16",
+      "6"
+    ]
+  },
+  {
+    "file": "minimap/player/16/minimap-player-16-07.png",
+    "kind": "minimap-asset",
+    "size": [
+      16,
+      16
+    ],
+    "tags": [
+      "player",
+      "16",
+      "7"
+    ]
+  },
+  {
+    "file": "minimap/player/24/minimap-player-24-00.png",
+    "kind": "minimap-asset",
+    "size": [
+      24,
+      24
+    ],
+    "tags": [
+      "player",
+      "24",
+      "0"
+    ]
+  },
+  {
+    "file": "minimap/player/24/minimap-player-24-01.png",
+    "kind": "minimap-asset",
+    "size": [
+      24,
+      24
+    ],
+    "tags": [
+      "player",
+      "24",
+      "1"
+    ]
+  },
+  {
+    "file": "minimap/player/24/minimap-player-24-02.png",
+    "kind": "minimap-asset",
+    "size": [
+      24,
+      24
+    ],
+    "tags": [
+      "player",
+      "24",
+      "2"
+    ]
+  },
+  {
+    "file": "minimap/player/24/minimap-player-24-03.png",
+    "kind": "minimap-asset",
+    "size": [
+      24,
+      24
+    ],
+    "tags": [
+      "player",
+      "24",
+      "3"
+    ]
+  },
+  {
+    "file": "minimap/player/24/minimap-player-24-04.png",
+    "kind": "minimap-asset",
+    "size": [
+      24,
+      24
+    ],
+    "tags": [
+      "player",
+      "24",
+      "4"
+    ]
+  },
+  {
+    "file": "minimap/player/24/minimap-player-24-05.png",
+    "kind": "minimap-asset",
+    "size": [
+      24,
+      24
+    ],
+    "tags": [
+      "player",
+      "24",
+      "5"
+    ]
+  },
+  {
+    "file": "minimap/player/24/minimap-player-24-06.png",
+    "kind": "minimap-asset",
+    "size": [
+      24,
+      24
+    ],
+    "tags": [
+      "player",
+      "24",
+      "6"
+    ]
+  },
+  {
+    "file": "minimap/player/24/minimap-player-24-07.png",
+    "kind": "minimap-asset",
+    "size": [
+      24,
+      24
+    ],
+    "tags": [
+      "player",
+      "24",
+      "7"
+    ]
+  },
+  {
+    "file": "minimap/player/32/minimap-player-32-00.png",
+    "kind": "minimap-asset",
+    "size": [
+      32,
+      32
+    ],
+    "tags": [
+      "player",
+      "32",
+      "0"
+    ]
+  },
+  {
+    "file": "minimap/player/32/minimap-player-32-01.png",
+    "kind": "minimap-asset",
+    "size": [
+      32,
+      32
+    ],
+    "tags": [
+      "player",
+      "32",
+      "1"
+    ]
+  },
+  {
+    "file": "minimap/player/32/minimap-player-32-02.png",
+    "kind": "minimap-asset",
+    "size": [
+      32,
+      32
+    ],
+    "tags": [
+      "player",
+      "32",
+      "2"
+    ]
+  },
+  {
+    "file": "minimap/player/32/minimap-player-32-03.png",
+    "kind": "minimap-asset",
+    "size": [
+      32,
+      32
+    ],
+    "tags": [
+      "player",
+      "32",
+      "3"
+    ]
+  },
+  {
+    "file": "minimap/player/32/minimap-player-32-04.png",
+    "kind": "minimap-asset",
+    "size": [
+      32,
+      32
+    ],
+    "tags": [
+      "player",
+      "32",
+      "4"
+    ]
+  },
+  {
+    "file": "minimap/player/32/minimap-player-32-05.png",
+    "kind": "minimap-asset",
+    "size": [
+      32,
+      32
+    ],
+    "tags": [
+      "player",
+      "32",
+      "5"
+    ]
+  },
+  {
+    "file": "minimap/player/32/minimap-player-32-06.png",
+    "kind": "minimap-asset",
+    "size": [
+      32,
+      32
+    ],
+    "tags": [
+      "player",
+      "32",
+      "6"
+    ]
+  },
+  {
+    "file": "minimap/player/32/minimap-player-32-07.png",
+    "kind": "minimap-asset",
+    "size": [
+      32,
+      32
+    ],
+    "tags": [
+      "player",
+      "32",
+      "7"
+    ]
+  },
+  {
+    "file": "minimap/player/48/minimap-player-48-00.png",
+    "kind": "minimap-asset",
+    "size": [
+      48,
+      48
+    ],
+    "tags": [
+      "player",
+      "48",
+      "0"
+    ]
+  },
+  {
+    "file": "minimap/player/48/minimap-player-48-01.png",
+    "kind": "minimap-asset",
+    "size": [
+      48,
+      48
+    ],
+    "tags": [
+      "player",
+      "48",
+      "1"
+    ]
+  },
+  {
+    "file": "minimap/player/48/minimap-player-48-02.png",
+    "kind": "minimap-asset",
+    "size": [
+      48,
+      48
+    ],
+    "tags": [
+      "player",
+      "48",
+      "2"
+    ]
+  },
+  {
+    "file": "minimap/player/48/minimap-player-48-03.png",
+    "kind": "minimap-asset",
+    "size": [
+      48,
+      48
+    ],
+    "tags": [
+      "player",
+      "48",
+      "3"
+    ]
+  },
+  {
+    "file": "minimap/player/48/minimap-player-48-04.png",
+    "kind": "minimap-asset",
+    "size": [
+      48,
+      48
+    ],
+    "tags": [
+      "player",
+      "48",
+      "4"
+    ]
+  },
+  {
+    "file": "minimap/player/48/minimap-player-48-05.png",
+    "kind": "minimap-asset",
+    "size": [
+      48,
+      48
+    ],
+    "tags": [
+      "player",
+      "48",
+      "5"
+    ]
+  },
+  {
+    "file": "minimap/player/48/minimap-player-48-06.png",
+    "kind": "minimap-asset",
+    "size": [
+      48,
+      48
+    ],
+    "tags": [
+      "player",
+      "48",
+      "6"
+    ]
+  },
+  {
+    "file": "minimap/player/48/minimap-player-48-07.png",
+    "kind": "minimap-asset",
+    "size": [
+      48,
+      48
+    ],
+    "tags": [
+      "player",
+      "48",
+      "7"
+    ]
+  },
+  {
+    "file": "minimap/librarian/16/minimap-librarian-16-00.png",
+    "kind": "minimap-asset",
+    "size": [
+      16,
+      16
+    ],
+    "tags": [
+      "librarian",
+      "16",
+      "0"
+    ]
+  },
+  {
+    "file": "minimap/librarian/16/minimap-librarian-16-01.png",
+    "kind": "minimap-asset",
+    "size": [
+      16,
+      16
+    ],
+    "tags": [
+      "librarian",
+      "16",
+      "1"
+    ]
+  },
+  {
+    "file": "minimap/librarian/16/minimap-librarian-16-02.png",
+    "kind": "minimap-asset",
+    "size": [
+      16,
+      16
+    ],
+    "tags": [
+      "librarian",
+      "16",
+      "2"
+    ]
+  },
+  {
+    "file": "minimap/librarian/16/minimap-librarian-16-03.png",
+    "kind": "minimap-asset",
+    "size": [
+      16,
+      16
+    ],
+    "tags": [
+      "librarian",
+      "16",
+      "3"
+    ]
+  },
+  {
+    "file": "minimap/librarian/16/minimap-librarian-16-04.png",
+    "kind": "minimap-asset",
+    "size": [
+      16,
+      16
+    ],
+    "tags": [
+      "librarian",
+      "16",
+      "4"
+    ]
+  },
+  {
+    "file": "minimap/librarian/16/minimap-librarian-16-05.png",
+    "kind": "minimap-asset",
+    "size": [
+      16,
+      16
+    ],
+    "tags": [
+      "librarian",
+      "16",
+      "5"
+    ]
+  },
+  {
+    "file": "minimap/librarian/16/minimap-librarian-16-06.png",
+    "kind": "minimap-asset",
+    "size": [
+      16,
+      16
+    ],
+    "tags": [
+      "librarian",
+      "16",
+      "6"
+    ]
+  },
+  {
+    "file": "minimap/librarian/16/minimap-librarian-16-07.png",
+    "kind": "minimap-asset",
+    "size": [
+      16,
+      16
+    ],
+    "tags": [
+      "librarian",
+      "16",
+      "7"
+    ]
+  },
+  {
+    "file": "minimap/librarian/24/minimap-librarian-24-00.png",
+    "kind": "minimap-asset",
+    "size": [
+      24,
+      24
+    ],
+    "tags": [
+      "librarian",
+      "24",
+      "0"
+    ]
+  },
+  {
+    "file": "minimap/librarian/24/minimap-librarian-24-01.png",
+    "kind": "minimap-asset",
+    "size": [
+      24,
+      24
+    ],
+    "tags": [
+      "librarian",
+      "24",
+      "1"
+    ]
+  },
+  {
+    "file": "minimap/librarian/24/minimap-librarian-24-02.png",
+    "kind": "minimap-asset",
+    "size": [
+      24,
+      24
+    ],
+    "tags": [
+      "librarian",
+      "24",
+      "2"
+    ]
+  },
+  {
+    "file": "minimap/librarian/24/minimap-librarian-24-03.png",
+    "kind": "minimap-asset",
+    "size": [
+      24,
+      24
+    ],
+    "tags": [
+      "librarian",
+      "24",
+      "3"
+    ]
+  },
+  {
+    "file": "minimap/librarian/24/minimap-librarian-24-04.png",
+    "kind": "minimap-asset",
+    "size": [
+      24,
+      24
+    ],
+    "tags": [
+      "librarian",
+      "24",
+      "4"
+    ]
+  },
+  {
+    "file": "minimap/librarian/24/minimap-librarian-24-05.png",
+    "kind": "minimap-asset",
+    "size": [
+      24,
+      24
+    ],
+    "tags": [
+      "librarian",
+      "24",
+      "5"
+    ]
+  },
+  {
+    "file": "minimap/librarian/24/minimap-librarian-24-06.png",
+    "kind": "minimap-asset",
+    "size": [
+      24,
+      24
+    ],
+    "tags": [
+      "librarian",
+      "24",
+      "6"
+    ]
+  },
+  {
+    "file": "minimap/librarian/24/minimap-librarian-24-07.png",
+    "kind": "minimap-asset",
+    "size": [
+      24,
+      24
+    ],
+    "tags": [
+      "librarian",
+      "24",
+      "7"
+    ]
+  },
+  {
+    "file": "minimap/librarian/32/minimap-librarian-32-00.png",
+    "kind": "minimap-asset",
+    "size": [
+      32,
+      32
+    ],
+    "tags": [
+      "librarian",
+      "32",
+      "0"
+    ]
+  },
+  {
+    "file": "minimap/librarian/32/minimap-librarian-32-01.png",
+    "kind": "minimap-asset",
+    "size": [
+      32,
+      32
+    ],
+    "tags": [
+      "librarian",
+      "32",
+      "1"
+    ]
+  },
+  {
+    "file": "minimap/librarian/32/minimap-librarian-32-02.png",
+    "kind": "minimap-asset",
+    "size": [
+      32,
+      32
+    ],
+    "tags": [
+      "librarian",
+      "32",
+      "2"
+    ]
+  },
+  {
+    "file": "minimap/librarian/32/minimap-librarian-32-03.png",
+    "kind": "minimap-asset",
+    "size": [
+      32,
+      32
+    ],
+    "tags": [
+      "librarian",
+      "32",
+      "3"
+    ]
+  },
+  {
+    "file": "minimap/librarian/32/minimap-librarian-32-04.png",
+    "kind": "minimap-asset",
+    "size": [
+      32,
+      32
+    ],
+    "tags": [
+      "librarian",
+      "32",
+      "4"
+    ]
+  },
+  {
+    "file": "minimap/librarian/32/minimap-librarian-32-05.png",
+    "kind": "minimap-asset",
+    "size": [
+      32,
+      32
+    ],
+    "tags": [
+      "librarian",
+      "32",
+      "5"
+    ]
+  },
+  {
+    "file": "minimap/librarian/32/minimap-librarian-32-06.png",
+    "kind": "minimap-asset",
+    "size": [
+      32,
+      32
+    ],
+    "tags": [
+      "librarian",
+      "32",
+      "6"
+    ]
+  },
+  {
+    "file": "minimap/librarian/32/minimap-librarian-32-07.png",
+    "kind": "minimap-asset",
+    "size": [
+      32,
+      32
+    ],
+    "tags": [
+      "librarian",
+      "32",
+      "7"
+    ]
+  },
+  {
+    "file": "minimap/librarian/48/minimap-librarian-48-00.png",
+    "kind": "minimap-asset",
+    "size": [
+      48,
+      48
+    ],
+    "tags": [
+      "librarian",
+      "48",
+      "0"
+    ]
+  },
+  {
+    "file": "minimap/librarian/48/minimap-librarian-48-01.png",
+    "kind": "minimap-asset",
+    "size": [
+      48,
+      48
+    ],
+    "tags": [
+      "librarian",
+      "48",
+      "1"
+    ]
+  },
+  {
+    "file": "minimap/librarian/48/minimap-librarian-48-02.png",
+    "kind": "minimap-asset",
+    "size": [
+      48,
+      48
+    ],
+    "tags": [
+      "librarian",
+      "48",
+      "2"
+    ]
+  },
+  {
+    "file": "minimap/librarian/48/minimap-librarian-48-03.png",
+    "kind": "minimap-asset",
+    "size": [
+      48,
+      48
+    ],
+    "tags": [
+      "librarian",
+      "48",
+      "3"
+    ]
+  },
+  {
+    "file": "minimap/librarian/48/minimap-librarian-48-04.png",
+    "kind": "minimap-asset",
+    "size": [
+      48,
+      48
+    ],
+    "tags": [
+      "librarian",
+      "48",
+      "4"
+    ]
+  },
+  {
+    "file": "minimap/librarian/48/minimap-librarian-48-05.png",
+    "kind": "minimap-asset",
+    "size": [
+      48,
+      48
+    ],
+    "tags": [
+      "librarian",
+      "48",
+      "5"
+    ]
+  },
+  {
+    "file": "minimap/librarian/48/minimap-librarian-48-06.png",
+    "kind": "minimap-asset",
+    "size": [
+      48,
+      48
+    ],
+    "tags": [
+      "librarian",
+      "48",
+      "6"
+    ]
+  },
+  {
+    "file": "minimap/librarian/48/minimap-librarian-48-07.png",
+    "kind": "minimap-asset",
+    "size": [
+      48,
+      48
+    ],
+    "tags": [
+      "librarian",
+      "48",
+      "7"
+    ]
+  },
+  {
+    "file": "minimap/loot/16/minimap-loot-16-00.png",
+    "kind": "minimap-asset",
+    "size": [
+      16,
+      16
+    ],
+    "tags": [
+      "loot",
+      "16",
+      "0"
+    ]
+  },
+  {
+    "file": "minimap/loot/16/minimap-loot-16-01.png",
+    "kind": "minimap-asset",
+    "size": [
+      16,
+      16
+    ],
+    "tags": [
+      "loot",
+      "16",
+      "1"
+    ]
+  },
+  {
+    "file": "minimap/loot/16/minimap-loot-16-02.png",
+    "kind": "minimap-asset",
+    "size": [
+      16,
+      16
+    ],
+    "tags": [
+      "loot",
+      "16",
+      "2"
+    ]
+  },
+  {
+    "file": "minimap/loot/16/minimap-loot-16-03.png",
+    "kind": "minimap-asset",
+    "size": [
+      16,
+      16
+    ],
+    "tags": [
+      "loot",
+      "16",
+      "3"
+    ]
+  },
+  {
+    "file": "minimap/loot/16/minimap-loot-16-04.png",
+    "kind": "minimap-asset",
+    "size": [
+      16,
+      16
+    ],
+    "tags": [
+      "loot",
+      "16",
+      "4"
+    ]
+  },
+  {
+    "file": "minimap/loot/16/minimap-loot-16-05.png",
+    "kind": "minimap-asset",
+    "size": [
+      16,
+      16
+    ],
+    "tags": [
+      "loot",
+      "16",
+      "5"
+    ]
+  },
+  {
+    "file": "minimap/loot/16/minimap-loot-16-06.png",
+    "kind": "minimap-asset",
+    "size": [
+      16,
+      16
+    ],
+    "tags": [
+      "loot",
+      "16",
+      "6"
+    ]
+  },
+  {
+    "file": "minimap/loot/16/minimap-loot-16-07.png",
+    "kind": "minimap-asset",
+    "size": [
+      16,
+      16
+    ],
+    "tags": [
+      "loot",
+      "16",
+      "7"
+    ]
+  },
+  {
+    "file": "minimap/loot/24/minimap-loot-24-00.png",
+    "kind": "minimap-asset",
+    "size": [
+      24,
+      24
+    ],
+    "tags": [
+      "loot",
+      "24",
+      "0"
+    ]
+  },
+  {
+    "file": "minimap/loot/24/minimap-loot-24-01.png",
+    "kind": "minimap-asset",
+    "size": [
+      24,
+      24
+    ],
+    "tags": [
+      "loot",
+      "24",
+      "1"
+    ]
+  },
+  {
+    "file": "minimap/loot/24/minimap-loot-24-02.png",
+    "kind": "minimap-asset",
+    "size": [
+      24,
+      24
+    ],
+    "tags": [
+      "loot",
+      "24",
+      "2"
+    ]
+  },
+  {
+    "file": "minimap/loot/24/minimap-loot-24-03.png",
+    "kind": "minimap-asset",
+    "size": [
+      24,
+      24
+    ],
+    "tags": [
+      "loot",
+      "24",
+      "3"
+    ]
+  },
+  {
+    "file": "minimap/loot/24/minimap-loot-24-04.png",
+    "kind": "minimap-asset",
+    "size": [
+      24,
+      24
+    ],
+    "tags": [
+      "loot",
+      "24",
+      "4"
+    ]
+  },
+  {
+    "file": "minimap/loot/24/minimap-loot-24-05.png",
+    "kind": "minimap-asset",
+    "size": [
+      24,
+      24
+    ],
+    "tags": [
+      "loot",
+      "24",
+      "5"
+    ]
+  },
+  {
+    "file": "minimap/loot/24/minimap-loot-24-06.png",
+    "kind": "minimap-asset",
+    "size": [
+      24,
+      24
+    ],
+    "tags": [
+      "loot",
+      "24",
+      "6"
+    ]
+  },
+  {
+    "file": "minimap/loot/24/minimap-loot-24-07.png",
+    "kind": "minimap-asset",
+    "size": [
+      24,
+      24
+    ],
+    "tags": [
+      "loot",
+      "24",
+      "7"
+    ]
+  },
+  {
+    "file": "minimap/loot/32/minimap-loot-32-00.png",
+    "kind": "minimap-asset",
+    "size": [
+      32,
+      32
+    ],
+    "tags": [
+      "loot",
+      "32",
+      "0"
+    ]
+  },
+  {
+    "file": "minimap/loot/32/minimap-loot-32-01.png",
+    "kind": "minimap-asset",
+    "size": [
+      32,
+      32
+    ],
+    "tags": [
+      "loot",
+      "32",
+      "1"
+    ]
+  },
+  {
+    "file": "minimap/loot/32/minimap-loot-32-02.png",
+    "kind": "minimap-asset",
+    "size": [
+      32,
+      32
+    ],
+    "tags": [
+      "loot",
+      "32",
+      "2"
+    ]
+  },
+  {
+    "file": "minimap/loot/32/minimap-loot-32-03.png",
+    "kind": "minimap-asset",
+    "size": [
+      32,
+      32
+    ],
+    "tags": [
+      "loot",
+      "32",
+      "3"
+    ]
+  },
+  {
+    "file": "minimap/loot/32/minimap-loot-32-04.png",
+    "kind": "minimap-asset",
+    "size": [
+      32,
+      32
+    ],
+    "tags": [
+      "loot",
+      "32",
+      "4"
+    ]
+  },
+  {
+    "file": "minimap/loot/32/minimap-loot-32-05.png",
+    "kind": "minimap-asset",
+    "size": [
+      32,
+      32
+    ],
+    "tags": [
+      "loot",
+      "32",
+      "5"
+    ]
+  },
+  {
+    "file": "minimap/loot/32/minimap-loot-32-06.png",
+    "kind": "minimap-asset",
+    "size": [
+      32,
+      32
+    ],
+    "tags": [
+      "loot",
+      "32",
+      "6"
+    ]
+  },
+  {
+    "file": "minimap/loot/32/minimap-loot-32-07.png",
+    "kind": "minimap-asset",
+    "size": [
+      32,
+      32
+    ],
+    "tags": [
+      "loot",
+      "32",
+      "7"
+    ]
+  },
+  {
+    "file": "minimap/loot/48/minimap-loot-48-00.png",
+    "kind": "minimap-asset",
+    "size": [
+      48,
+      48
+    ],
+    "tags": [
+      "loot",
+      "48",
+      "0"
+    ]
+  },
+  {
+    "file": "minimap/loot/48/minimap-loot-48-01.png",
+    "kind": "minimap-asset",
+    "size": [
+      48,
+      48
+    ],
+    "tags": [
+      "loot",
+      "48",
+      "1"
+    ]
+  },
+  {
+    "file": "minimap/loot/48/minimap-loot-48-02.png",
+    "kind": "minimap-asset",
+    "size": [
+      48,
+      48
+    ],
+    "tags": [
+      "loot",
+      "48",
+      "2"
+    ]
+  },
+  {
+    "file": "minimap/loot/48/minimap-loot-48-03.png",
+    "kind": "minimap-asset",
+    "size": [
+      48,
+      48
+    ],
+    "tags": [
+      "loot",
+      "48",
+      "3"
+    ]
+  },
+  {
+    "file": "minimap/loot/48/minimap-loot-48-04.png",
+    "kind": "minimap-asset",
+    "size": [
+      48,
+      48
+    ],
+    "tags": [
+      "loot",
+      "48",
+      "4"
+    ]
+  },
+  {
+    "file": "minimap/loot/48/minimap-loot-48-05.png",
+    "kind": "minimap-asset",
+    "size": [
+      48,
+      48
+    ],
+    "tags": [
+      "loot",
+      "48",
+      "5"
+    ]
+  },
+  {
+    "file": "minimap/loot/48/minimap-loot-48-06.png",
+    "kind": "minimap-asset",
+    "size": [
+      48,
+      48
+    ],
+    "tags": [
+      "loot",
+      "48",
+      "6"
+    ]
+  },
+  {
+    "file": "minimap/loot/48/minimap-loot-48-07.png",
+    "kind": "minimap-asset",
+    "size": [
+      48,
+      48
+    ],
+    "tags": [
+      "loot",
+      "48",
+      "7"
+    ]
+  },
+  {
+    "file": "minimap/exit/16/minimap-exit-16-00.png",
+    "kind": "minimap-asset",
+    "size": [
+      16,
+      16
+    ],
+    "tags": [
+      "exit",
+      "16",
+      "0"
+    ]
+  },
+  {
+    "file": "minimap/exit/16/minimap-exit-16-01.png",
+    "kind": "minimap-asset",
+    "size": [
+      16,
+      16
+    ],
+    "tags": [
+      "exit",
+      "16",
+      "1"
+    ]
+  },
+  {
+    "file": "minimap/exit/16/minimap-exit-16-02.png",
+    "kind": "minimap-asset",
+    "size": [
+      16,
+      16
+    ],
+    "tags": [
+      "exit",
+      "16",
+      "2"
+    ]
+  },
+  {
+    "file": "minimap/exit/16/minimap-exit-16-03.png",
+    "kind": "minimap-asset",
+    "size": [
+      16,
+      16
+    ],
+    "tags": [
+      "exit",
+      "16",
+      "3"
+    ]
+  },
+  {
+    "file": "minimap/exit/16/minimap-exit-16-04.png",
+    "kind": "minimap-asset",
+    "size": [
+      16,
+      16
+    ],
+    "tags": [
+      "exit",
+      "16",
+      "4"
+    ]
+  },
+  {
+    "file": "minimap/exit/16/minimap-exit-16-05.png",
+    "kind": "minimap-asset",
+    "size": [
+      16,
+      16
+    ],
+    "tags": [
+      "exit",
+      "16",
+      "5"
+    ]
+  },
+  {
+    "file": "minimap/exit/16/minimap-exit-16-06.png",
+    "kind": "minimap-asset",
+    "size": [
+      16,
+      16
+    ],
+    "tags": [
+      "exit",
+      "16",
+      "6"
+    ]
+  },
+  {
+    "file": "minimap/exit/16/minimap-exit-16-07.png",
+    "kind": "minimap-asset",
+    "size": [
+      16,
+      16
+    ],
+    "tags": [
+      "exit",
+      "16",
+      "7"
+    ]
+  },
+  {
+    "file": "minimap/exit/24/minimap-exit-24-00.png",
+    "kind": "minimap-asset",
+    "size": [
+      24,
+      24
+    ],
+    "tags": [
+      "exit",
+      "24",
+      "0"
+    ]
+  },
+  {
+    "file": "minimap/exit/24/minimap-exit-24-01.png",
+    "kind": "minimap-asset",
+    "size": [
+      24,
+      24
+    ],
+    "tags": [
+      "exit",
+      "24",
+      "1"
+    ]
+  },
+  {
+    "file": "minimap/exit/24/minimap-exit-24-02.png",
+    "kind": "minimap-asset",
+    "size": [
+      24,
+      24
+    ],
+    "tags": [
+      "exit",
+      "24",
+      "2"
+    ]
+  },
+  {
+    "file": "minimap/exit/24/minimap-exit-24-03.png",
+    "kind": "minimap-asset",
+    "size": [
+      24,
+      24
+    ],
+    "tags": [
+      "exit",
+      "24",
+      "3"
+    ]
+  },
+  {
+    "file": "minimap/exit/24/minimap-exit-24-04.png",
+    "kind": "minimap-asset",
+    "size": [
+      24,
+      24
+    ],
+    "tags": [
+      "exit",
+      "24",
+      "4"
+    ]
+  },
+  {
+    "file": "minimap/exit/24/minimap-exit-24-05.png",
+    "kind": "minimap-asset",
+    "size": [
+      24,
+      24
+    ],
+    "tags": [
+      "exit",
+      "24",
+      "5"
+    ]
+  },
+  {
+    "file": "minimap/exit/24/minimap-exit-24-06.png",
+    "kind": "minimap-asset",
+    "size": [
+      24,
+      24
+    ],
+    "tags": [
+      "exit",
+      "24",
+      "6"
+    ]
+  },
+  {
+    "file": "minimap/exit/24/minimap-exit-24-07.png",
+    "kind": "minimap-asset",
+    "size": [
+      24,
+      24
+    ],
+    "tags": [
+      "exit",
+      "24",
+      "7"
+    ]
+  },
+  {
+    "file": "minimap/exit/32/minimap-exit-32-00.png",
+    "kind": "minimap-asset",
+    "size": [
+      32,
+      32
+    ],
+    "tags": [
+      "exit",
+      "32",
+      "0"
+    ]
+  },
+  {
+    "file": "minimap/exit/32/minimap-exit-32-01.png",
+    "kind": "minimap-asset",
+    "size": [
+      32,
+      32
+    ],
+    "tags": [
+      "exit",
+      "32",
+      "1"
+    ]
+  },
+  {
+    "file": "minimap/exit/32/minimap-exit-32-02.png",
+    "kind": "minimap-asset",
+    "size": [
+      32,
+      32
+    ],
+    "tags": [
+      "exit",
+      "32",
+      "2"
+    ]
+  },
+  {
+    "file": "minimap/exit/32/minimap-exit-32-03.png",
+    "kind": "minimap-asset",
+    "size": [
+      32,
+      32
+    ],
+    "tags": [
+      "exit",
+      "32",
+      "3"
+    ]
+  },
+  {
+    "file": "minimap/exit/32/minimap-exit-32-04.png",
+    "kind": "minimap-asset",
+    "size": [
+      32,
+      32
+    ],
+    "tags": [
+      "exit",
+      "32",
+      "4"
+    ]
+  },
+  {
+    "file": "minimap/exit/32/minimap-exit-32-05.png",
+    "kind": "minimap-asset",
+    "size": [
+      32,
+      32
+    ],
+    "tags": [
+      "exit",
+      "32",
+      "5"
+    ]
+  },
+  {
+    "file": "minimap/exit/32/minimap-exit-32-06.png",
+    "kind": "minimap-asset",
+    "size": [
+      32,
+      32
+    ],
+    "tags": [
+      "exit",
+      "32",
+      "6"
+    ]
+  },
+  {
+    "file": "minimap/exit/32/minimap-exit-32-07.png",
+    "kind": "minimap-asset",
+    "size": [
+      32,
+      32
+    ],
+    "tags": [
+      "exit",
+      "32",
+      "7"
+    ]
+  },
+  {
+    "file": "minimap/exit/48/minimap-exit-48-00.png",
+    "kind": "minimap-asset",
+    "size": [
+      48,
+      48
+    ],
+    "tags": [
+      "exit",
+      "48",
+      "0"
+    ]
+  },
+  {
+    "file": "minimap/exit/48/minimap-exit-48-01.png",
+    "kind": "minimap-asset",
+    "size": [
+      48,
+      48
+    ],
+    "tags": [
+      "exit",
+      "48",
+      "1"
+    ]
+  },
+  {
+    "file": "minimap/exit/48/minimap-exit-48-02.png",
+    "kind": "minimap-asset",
+    "size": [
+      48,
+      48
+    ],
+    "tags": [
+      "exit",
+      "48",
+      "2"
+    ]
+  },
+  {
+    "file": "minimap/exit/48/minimap-exit-48-03.png",
+    "kind": "minimap-asset",
+    "size": [
+      48,
+      48
+    ],
+    "tags": [
+      "exit",
+      "48",
+      "3"
+    ]
+  },
+  {
+    "file": "minimap/exit/48/minimap-exit-48-04.png",
+    "kind": "minimap-asset",
+    "size": [
+      48,
+      48
+    ],
+    "tags": [
+      "exit",
+      "48",
+      "4"
+    ]
+  },
+  {
+    "file": "minimap/exit/48/minimap-exit-48-05.png",
+    "kind": "minimap-asset",
+    "size": [
+      48,
+      48
+    ],
+    "tags": [
+      "exit",
+      "48",
+      "5"
+    ]
+  },
+  {
+    "file": "minimap/exit/48/minimap-exit-48-06.png",
+    "kind": "minimap-asset",
+    "size": [
+      48,
+      48
+    ],
+    "tags": [
+      "exit",
+      "48",
+      "6"
+    ]
+  },
+  {
+    "file": "minimap/exit/48/minimap-exit-48-07.png",
+    "kind": "minimap-asset",
+    "size": [
+      48,
+      48
+    ],
+    "tags": [
+      "exit",
+      "48",
+      "7"
+    ]
+  },
+  {
+    "file": "minimap/entrance/16/minimap-entrance-16-00.png",
+    "kind": "minimap-asset",
+    "size": [
+      16,
+      16
+    ],
+    "tags": [
+      "entrance",
+      "16",
+      "0"
+    ]
+  },
+  {
+    "file": "minimap/entrance/16/minimap-entrance-16-01.png",
+    "kind": "minimap-asset",
+    "size": [
+      16,
+      16
+    ],
+    "tags": [
+      "entrance",
+      "16",
+      "1"
+    ]
+  },
+  {
+    "file": "minimap/entrance/16/minimap-entrance-16-02.png",
+    "kind": "minimap-asset",
+    "size": [
+      16,
+      16
+    ],
+    "tags": [
+      "entrance",
+      "16",
+      "2"
+    ]
+  },
+  {
+    "file": "minimap/entrance/16/minimap-entrance-16-03.png",
+    "kind": "minimap-asset",
+    "size": [
+      16,
+      16
+    ],
+    "tags": [
+      "entrance",
+      "16",
+      "3"
+    ]
+  },
+  {
+    "file": "minimap/entrance/16/minimap-entrance-16-04.png",
+    "kind": "minimap-asset",
+    "size": [
+      16,
+      16
+    ],
+    "tags": [
+      "entrance",
+      "16",
+      "4"
+    ]
+  },
+  {
+    "file": "minimap/entrance/16/minimap-entrance-16-05.png",
+    "kind": "minimap-asset",
+    "size": [
+      16,
+      16
+    ],
+    "tags": [
+      "entrance",
+      "16",
+      "5"
+    ]
+  },
+  {
+    "file": "minimap/entrance/16/minimap-entrance-16-06.png",
+    "kind": "minimap-asset",
+    "size": [
+      16,
+      16
+    ],
+    "tags": [
+      "entrance",
+      "16",
+      "6"
+    ]
+  },
+  {
+    "file": "minimap/entrance/16/minimap-entrance-16-07.png",
+    "kind": "minimap-asset",
+    "size": [
+      16,
+      16
+    ],
+    "tags": [
+      "entrance",
+      "16",
+      "7"
+    ]
+  },
+  {
+    "file": "minimap/entrance/24/minimap-entrance-24-00.png",
+    "kind": "minimap-asset",
+    "size": [
+      24,
+      24
+    ],
+    "tags": [
+      "entrance",
+      "24",
+      "0"
+    ]
+  },
+  {
+    "file": "minimap/entrance/24/minimap-entrance-24-01.png",
+    "kind": "minimap-asset",
+    "size": [
+      24,
+      24
+    ],
+    "tags": [
+      "entrance",
+      "24",
+      "1"
+    ]
+  },
+  {
+    "file": "minimap/entrance/24/minimap-entrance-24-02.png",
+    "kind": "minimap-asset",
+    "size": [
+      24,
+      24
+    ],
+    "tags": [
+      "entrance",
+      "24",
+      "2"
+    ]
+  },
+  {
+    "file": "minimap/entrance/24/minimap-entrance-24-03.png",
+    "kind": "minimap-asset",
+    "size": [
+      24,
+      24
+    ],
+    "tags": [
+      "entrance",
+      "24",
+      "3"
+    ]
+  },
+  {
+    "file": "minimap/entrance/24/minimap-entrance-24-04.png",
+    "kind": "minimap-asset",
+    "size": [
+      24,
+      24
+    ],
+    "tags": [
+      "entrance",
+      "24",
+      "4"
+    ]
+  },
+  {
+    "file": "minimap/entrance/24/minimap-entrance-24-05.png",
+    "kind": "minimap-asset",
+    "size": [
+      24,
+      24
+    ],
+    "tags": [
+      "entrance",
+      "24",
+      "5"
+    ]
+  },
+  {
+    "file": "minimap/entrance/24/minimap-entrance-24-06.png",
+    "kind": "minimap-asset",
+    "size": [
+      24,
+      24
+    ],
+    "tags": [
+      "entrance",
+      "24",
+      "6"
+    ]
+  },
+  {
+    "file": "minimap/entrance/24/minimap-entrance-24-07.png",
+    "kind": "minimap-asset",
+    "size": [
+      24,
+      24
+    ],
+    "tags": [
+      "entrance",
+      "24",
+      "7"
+    ]
+  },
+  {
+    "file": "minimap/entrance/32/minimap-entrance-32-00.png",
+    "kind": "minimap-asset",
+    "size": [
+      32,
+      32
+    ],
+    "tags": [
+      "entrance",
+      "32",
+      "0"
+    ]
+  },
+  {
+    "file": "minimap/entrance/32/minimap-entrance-32-01.png",
+    "kind": "minimap-asset",
+    "size": [
+      32,
+      32
+    ],
+    "tags": [
+      "entrance",
+      "32",
+      "1"
+    ]
+  },
+  {
+    "file": "minimap/entrance/32/minimap-entrance-32-02.png",
+    "kind": "minimap-asset",
+    "size": [
+      32,
+      32
+    ],
+    "tags": [
+      "entrance",
+      "32",
+      "2"
+    ]
+  },
+  {
+    "file": "minimap/entrance/32/minimap-entrance-32-03.png",
+    "kind": "minimap-asset",
+    "size": [
+      32,
+      32
+    ],
+    "tags": [
+      "entrance",
+      "32",
+      "3"
+    ]
+  },
+  {
+    "file": "minimap/entrance/32/minimap-entrance-32-04.png",
+    "kind": "minimap-asset",
+    "size": [
+      32,
+      32
+    ],
+    "tags": [
+      "entrance",
+      "32",
+      "4"
+    ]
+  },
+  {
+    "file": "minimap/entrance/32/minimap-entrance-32-05.png",
+    "kind": "minimap-asset",
+    "size": [
+      32,
+      32
+    ],
+    "tags": [
+      "entrance",
+      "32",
+      "5"
+    ]
+  },
+  {
+    "file": "minimap/entrance/32/minimap-entrance-32-06.png",
+    "kind": "minimap-asset",
+    "size": [
+      32,
+      32
+    ],
+    "tags": [
+      "entrance",
+      "32",
+      "6"
+    ]
+  },
+  {
+    "file": "minimap/entrance/32/minimap-entrance-32-07.png",
+    "kind": "minimap-asset",
+    "size": [
+      32,
+      32
+    ],
+    "tags": [
+      "entrance",
+      "32",
+      "7"
+    ]
+  },
+  {
+    "file": "minimap/entrance/48/minimap-entrance-48-00.png",
+    "kind": "minimap-asset",
+    "size": [
+      48,
+      48
+    ],
+    "tags": [
+      "entrance",
+      "48",
+      "0"
+    ]
+  },
+  {
+    "file": "minimap/entrance/48/minimap-entrance-48-01.png",
+    "kind": "minimap-asset",
+    "size": [
+      48,
+      48
+    ],
+    "tags": [
+      "entrance",
+      "48",
+      "1"
+    ]
+  },
+  {
+    "file": "minimap/entrance/48/minimap-entrance-48-02.png",
+    "kind": "minimap-asset",
+    "size": [
+      48,
+      48
+    ],
+    "tags": [
+      "entrance",
+      "48",
+      "2"
+    ]
+  },
+  {
+    "file": "minimap/entrance/48/minimap-entrance-48-03.png",
+    "kind": "minimap-asset",
+    "size": [
+      48,
+      48
+    ],
+    "tags": [
+      "entrance",
+      "48",
+      "3"
+    ]
+  },
+  {
+    "file": "minimap/entrance/48/minimap-entrance-48-04.png",
+    "kind": "minimap-asset",
+    "size": [
+      48,
+      48
+    ],
+    "tags": [
+      "entrance",
+      "48",
+      "4"
+    ]
+  },
+  {
+    "file": "minimap/entrance/48/minimap-entrance-48-05.png",
+    "kind": "minimap-asset",
+    "size": [
+      48,
+      48
+    ],
+    "tags": [
+      "entrance",
+      "48",
+      "5"
+    ]
+  },
+  {
+    "file": "minimap/entrance/48/minimap-entrance-48-06.png",
+    "kind": "minimap-asset",
+    "size": [
+      48,
+      48
+    ],
+    "tags": [
+      "entrance",
+      "48",
+      "6"
+    ]
+  },
+  {
+    "file": "minimap/entrance/48/minimap-entrance-48-07.png",
+    "kind": "minimap-asset",
+    "size": [
+      48,
+      48
+    ],
+    "tags": [
+      "entrance",
+      "48",
+      "7"
+    ]
+  },
+  {
+    "file": "minimap/sound/16/minimap-sound-16-00.png",
+    "kind": "minimap-asset",
+    "size": [
+      16,
+      16
+    ],
+    "tags": [
+      "sound",
+      "16",
+      "0"
+    ]
+  },
+  {
+    "file": "minimap/sound/16/minimap-sound-16-01.png",
+    "kind": "minimap-asset",
+    "size": [
+      16,
+      16
+    ],
+    "tags": [
+      "sound",
+      "16",
+      "1"
+    ]
+  },
+  {
+    "file": "minimap/sound/16/minimap-sound-16-02.png",
+    "kind": "minimap-asset",
+    "size": [
+      16,
+      16
+    ],
+    "tags": [
+      "sound",
+      "16",
+      "2"
+    ]
+  },
+  {
+    "file": "minimap/sound/16/minimap-sound-16-03.png",
+    "kind": "minimap-asset",
+    "size": [
+      16,
+      16
+    ],
+    "tags": [
+      "sound",
+      "16",
+      "3"
+    ]
+  },
+  {
+    "file": "minimap/sound/16/minimap-sound-16-04.png",
+    "kind": "minimap-asset",
+    "size": [
+      16,
+      16
+    ],
+    "tags": [
+      "sound",
+      "16",
+      "4"
+    ]
+  },
+  {
+    "file": "minimap/sound/16/minimap-sound-16-05.png",
+    "kind": "minimap-asset",
+    "size": [
+      16,
+      16
+    ],
+    "tags": [
+      "sound",
+      "16",
+      "5"
+    ]
+  },
+  {
+    "file": "minimap/sound/16/minimap-sound-16-06.png",
+    "kind": "minimap-asset",
+    "size": [
+      16,
+      16
+    ],
+    "tags": [
+      "sound",
+      "16",
+      "6"
+    ]
+  },
+  {
+    "file": "minimap/sound/16/minimap-sound-16-07.png",
+    "kind": "minimap-asset",
+    "size": [
+      16,
+      16
+    ],
+    "tags": [
+      "sound",
+      "16",
+      "7"
+    ]
+  },
+  {
+    "file": "minimap/sound/24/minimap-sound-24-00.png",
+    "kind": "minimap-asset",
+    "size": [
+      24,
+      24
+    ],
+    "tags": [
+      "sound",
+      "24",
+      "0"
+    ]
+  },
+  {
+    "file": "minimap/sound/24/minimap-sound-24-01.png",
+    "kind": "minimap-asset",
+    "size": [
+      24,
+      24
+    ],
+    "tags": [
+      "sound",
+      "24",
+      "1"
+    ]
+  },
+  {
+    "file": "minimap/sound/24/minimap-sound-24-02.png",
+    "kind": "minimap-asset",
+    "size": [
+      24,
+      24
+    ],
+    "tags": [
+      "sound",
+      "24",
+      "2"
+    ]
+  },
+  {
+    "file": "minimap/sound/24/minimap-sound-24-03.png",
+    "kind": "minimap-asset",
+    "size": [
+      24,
+      24
+    ],
+    "tags": [
+      "sound",
+      "24",
+      "3"
+    ]
+  },
+  {
+    "file": "minimap/sound/24/minimap-sound-24-04.png",
+    "kind": "minimap-asset",
+    "size": [
+      24,
+      24
+    ],
+    "tags": [
+      "sound",
+      "24",
+      "4"
+    ]
+  },
+  {
+    "file": "minimap/sound/24/minimap-sound-24-05.png",
+    "kind": "minimap-asset",
+    "size": [
+      24,
+      24
+    ],
+    "tags": [
+      "sound",
+      "24",
+      "5"
+    ]
+  },
+  {
+    "file": "minimap/sound/24/minimap-sound-24-06.png",
+    "kind": "minimap-asset",
+    "size": [
+      24,
+      24
+    ],
+    "tags": [
+      "sound",
+      "24",
+      "6"
+    ]
+  },
+  {
+    "file": "minimap/sound/24/minimap-sound-24-07.png",
+    "kind": "minimap-asset",
+    "size": [
+      24,
+      24
+    ],
+    "tags": [
+      "sound",
+      "24",
+      "7"
+    ]
+  },
+  {
+    "file": "minimap/sound/32/minimap-sound-32-00.png",
+    "kind": "minimap-asset",
+    "size": [
+      32,
+      32
+    ],
+    "tags": [
+      "sound",
+      "32",
+      "0"
+    ]
+  },
+  {
+    "file": "minimap/sound/32/minimap-sound-32-01.png",
+    "kind": "minimap-asset",
+    "size": [
+      32,
+      32
+    ],
+    "tags": [
+      "sound",
+      "32",
+      "1"
+    ]
+  },
+  {
+    "file": "minimap/sound/32/minimap-sound-32-02.png",
+    "kind": "minimap-asset",
+    "size": [
+      32,
+      32
+    ],
+    "tags": [
+      "sound",
+      "32",
+      "2"
+    ]
+  },
+  {
+    "file": "minimap/sound/32/minimap-sound-32-03.png",
+    "kind": "minimap-asset",
+    "size": [
+      32,
+      32
+    ],
+    "tags": [
+      "sound",
+      "32",
+      "3"
+    ]
+  },
+  {
+    "file": "minimap/sound/32/minimap-sound-32-04.png",
+    "kind": "minimap-asset",
+    "size": [
+      32,
+      32
+    ],
+    "tags": [
+      "sound",
+      "32",
+      "4"
+    ]
+  },
+  {
+    "file": "minimap/sound/32/minimap-sound-32-05.png",
+    "kind": "minimap-asset",
+    "size": [
+      32,
+      32
+    ],
+    "tags": [
+      "sound",
+      "32",
+      "5"
+    ]
+  },
+  {
+    "file": "minimap/sound/32/minimap-sound-32-06.png",
+    "kind": "minimap-asset",
+    "size": [
+      32,
+      32
+    ],
+    "tags": [
+      "sound",
+      "32",
+      "6"
+    ]
+  },
+  {
+    "file": "minimap/sound/32/minimap-sound-32-07.png",
+    "kind": "minimap-asset",
+    "size": [
+      32,
+      32
+    ],
+    "tags": [
+      "sound",
+      "32",
+      "7"
+    ]
+  },
+  {
+    "file": "minimap/sound/48/minimap-sound-48-00.png",
+    "kind": "minimap-asset",
+    "size": [
+      48,
+      48
+    ],
+    "tags": [
+      "sound",
+      "48",
+      "0"
+    ]
+  },
+  {
+    "file": "minimap/sound/48/minimap-sound-48-01.png",
+    "kind": "minimap-asset",
+    "size": [
+      48,
+      48
+    ],
+    "tags": [
+      "sound",
+      "48",
+      "1"
+    ]
+  },
+  {
+    "file": "minimap/sound/48/minimap-sound-48-02.png",
+    "kind": "minimap-asset",
+    "size": [
+      48,
+      48
+    ],
+    "tags": [
+      "sound",
+      "48",
+      "2"
+    ]
+  },
+  {
+    "file": "minimap/sound/48/minimap-sound-48-03.png",
+    "kind": "minimap-asset",
+    "size": [
+      48,
+      48
+    ],
+    "tags": [
+      "sound",
+      "48",
+      "3"
+    ]
+  },
+  {
+    "file": "minimap/sound/48/minimap-sound-48-04.png",
+    "kind": "minimap-asset",
+    "size": [
+      48,
+      48
+    ],
+    "tags": [
+      "sound",
+      "48",
+      "4"
+    ]
+  },
+  {
+    "file": "minimap/sound/48/minimap-sound-48-05.png",
+    "kind": "minimap-asset",
+    "size": [
+      48,
+      48
+    ],
+    "tags": [
+      "sound",
+      "48",
+      "5"
+    ]
+  },
+  {
+    "file": "minimap/sound/48/minimap-sound-48-06.png",
+    "kind": "minimap-asset",
+    "size": [
+      48,
+      48
+    ],
+    "tags": [
+      "sound",
+      "48",
+      "6"
+    ]
+  },
+  {
+    "file": "minimap/sound/48/minimap-sound-48-07.png",
+    "kind": "minimap-asset",
+    "size": [
+      48,
+      48
+    ],
+    "tags": [
+      "sound",
+      "48",
+      "7"
+    ]
+  },
+  {
+    "file": "minimap/frames/minimap-frame-00.png",
+    "kind": "minimap-frame",
+    "size": [
+      320,
+      220
+    ],
+    "tags": [
+      "0"
+    ]
+  },
+  {
+    "file": "minimap/frames/minimap-frame-01.png",
+    "kind": "minimap-frame",
+    "size": [
+      320,
+      220
+    ],
+    "tags": [
+      "1"
+    ]
+  },
+  {
+    "file": "minimap/frames/minimap-frame-02.png",
+    "kind": "minimap-frame",
+    "size": [
+      320,
+      220
+    ],
+    "tags": [
+      "2"
+    ]
+  },
+  {
+    "file": "minimap/frames/minimap-frame-03.png",
+    "kind": "minimap-frame",
+    "size": [
+      320,
+      220
+    ],
+    "tags": [
+      "3"
+    ]
+  },
+  {
+    "file": "minimap/frames/minimap-frame-04.png",
+    "kind": "minimap-frame",
+    "size": [
+      320,
+      220
+    ],
+    "tags": [
+      "4"
+    ]
+  },
+  {
+    "file": "minimap/frames/minimap-frame-05.png",
+    "kind": "minimap-frame",
+    "size": [
+      320,
+      220
+    ],
+    "tags": [
+      "5"
+    ]
+  },
+  {
+    "file": "minimap/frames/minimap-frame-06.png",
+    "kind": "minimap-frame",
+    "size": [
+      320,
+      220
+    ],
+    "tags": [
+      "6"
+    ]
+  },
+  {
+    "file": "minimap/frames/minimap-frame-07.png",
+    "kind": "minimap-frame",
+    "size": [
+      320,
+      220
+    ],
+    "tags": [
+      "7"
+    ]
+  },
+  {
+    "file": "minimap/frames/minimap-frame-08.png",
+    "kind": "minimap-frame",
+    "size": [
+      320,
+      220
+    ],
+    "tags": [
+      "8"
+    ]
+  },
+  {
+    "file": "minimap/frames/minimap-frame-09.png",
+    "kind": "minimap-frame",
+    "size": [
+      320,
+      220
+    ],
+    "tags": [
+      "9"
+    ]
+  },
+  {
+    "file": "minimap/frames/minimap-frame-10.png",
+    "kind": "minimap-frame",
+    "size": [
+      320,
+      220
+    ],
+    "tags": [
+      "10"
+    ]
+  },
+  {
+    "file": "minimap/frames/minimap-frame-11.png",
+    "kind": "minimap-frame",
+    "size": [
+      320,
+      220
+    ],
+    "tags": [
+      "11"
+    ]
+  },
+  {
+    "file": "system-states/connecting/system-connecting-00.png",
+    "kind": "system-state",
+    "size": [
+      900,
+      420
+    ],
+    "tags": [
+      "connecting",
+      "0"
+    ]
+  },
+  {
+    "file": "system-states/connecting/system-connecting-01.png",
+    "kind": "system-state",
+    "size": [
+      900,
+      420
+    ],
+    "tags": [
+      "connecting",
+      "1"
+    ]
+  },
+  {
+    "file": "system-states/connecting/system-connecting-02.png",
+    "kind": "system-state",
+    "size": [
+      900,
+      420
+    ],
+    "tags": [
+      "connecting",
+      "2"
+    ]
+  },
+  {
+    "file": "system-states/connecting/system-connecting-03.png",
+    "kind": "system-state",
+    "size": [
+      900,
+      420
+    ],
+    "tags": [
+      "connecting",
+      "3"
+    ]
+  },
+  {
+    "file": "system-states/reconnecting/system-reconnecting-00.png",
+    "kind": "system-state",
+    "size": [
+      900,
+      420
+    ],
+    "tags": [
+      "reconnecting",
+      "0"
+    ]
+  },
+  {
+    "file": "system-states/reconnecting/system-reconnecting-01.png",
+    "kind": "system-state",
+    "size": [
+      900,
+      420
+    ],
+    "tags": [
+      "reconnecting",
+      "1"
+    ]
+  },
+  {
+    "file": "system-states/reconnecting/system-reconnecting-02.png",
+    "kind": "system-state",
+    "size": [
+      900,
+      420
+    ],
+    "tags": [
+      "reconnecting",
+      "2"
+    ]
+  },
+  {
+    "file": "system-states/reconnecting/system-reconnecting-03.png",
+    "kind": "system-state",
+    "size": [
+      900,
+      420
+    ],
+    "tags": [
+      "reconnecting",
+      "3"
+    ]
+  },
+  {
+    "file": "system-states/mic-denied/system-mic-denied-00.png",
+    "kind": "system-state",
+    "size": [
+      900,
+      420
+    ],
+    "tags": [
+      "mic-denied",
+      "0"
+    ]
+  },
+  {
+    "file": "system-states/mic-denied/system-mic-denied-01.png",
+    "kind": "system-state",
+    "size": [
+      900,
+      420
+    ],
+    "tags": [
+      "mic-denied",
+      "1"
+    ]
+  },
+  {
+    "file": "system-states/mic-denied/system-mic-denied-02.png",
+    "kind": "system-state",
+    "size": [
+      900,
+      420
+    ],
+    "tags": [
+      "mic-denied",
+      "2"
+    ]
+  },
+  {
+    "file": "system-states/mic-denied/system-mic-denied-03.png",
+    "kind": "system-state",
+    "size": [
+      900,
+      420
+    ],
+    "tags": [
+      "mic-denied",
+      "3"
+    ]
+  },
+  {
+    "file": "system-states/room-full/system-room-full-00.png",
+    "kind": "system-state",
+    "size": [
+      900,
+      420
+    ],
+    "tags": [
+      "room-full",
+      "0"
+    ]
+  },
+  {
+    "file": "system-states/room-full/system-room-full-01.png",
+    "kind": "system-state",
+    "size": [
+      900,
+      420
+    ],
+    "tags": [
+      "room-full",
+      "1"
+    ]
+  },
+  {
+    "file": "system-states/room-full/system-room-full-02.png",
+    "kind": "system-state",
+    "size": [
+      900,
+      420
+    ],
+    "tags": [
+      "room-full",
+      "2"
+    ]
+  },
+  {
+    "file": "system-states/room-full/system-room-full-03.png",
+    "kind": "system-state",
+    "size": [
+      900,
+      420
+    ],
+    "tags": [
+      "room-full",
+      "3"
+    ]
+  },
+  {
+    "file": "system-states/host-left/system-host-left-00.png",
+    "kind": "system-state",
+    "size": [
+      900,
+      420
+    ],
+    "tags": [
+      "host-left",
+      "0"
+    ]
+  },
+  {
+    "file": "system-states/host-left/system-host-left-01.png",
+    "kind": "system-state",
+    "size": [
+      900,
+      420
+    ],
+    "tags": [
+      "host-left",
+      "1"
+    ]
+  },
+  {
+    "file": "system-states/host-left/system-host-left-02.png",
+    "kind": "system-state",
+    "size": [
+      900,
+      420
+    ],
+    "tags": [
+      "host-left",
+      "2"
+    ]
+  },
+  {
+    "file": "system-states/host-left/system-host-left-03.png",
+    "kind": "system-state",
+    "size": [
+      900,
+      420
+    ],
+    "tags": [
+      "host-left",
+      "3"
+    ]
+  },
+  {
+    "file": "system-states/server-error/system-server-error-00.png",
+    "kind": "system-state",
+    "size": [
+      900,
+      420
+    ],
+    "tags": [
+      "server-error",
+      "0"
+    ]
+  },
+  {
+    "file": "system-states/server-error/system-server-error-01.png",
+    "kind": "system-state",
+    "size": [
+      900,
+      420
+    ],
+    "tags": [
+      "server-error",
+      "1"
+    ]
+  },
+  {
+    "file": "system-states/server-error/system-server-error-02.png",
+    "kind": "system-state",
+    "size": [
+      900,
+      420
+    ],
+    "tags": [
+      "server-error",
+      "2"
+    ]
+  },
+  {
+    "file": "system-states/server-error/system-server-error-03.png",
+    "kind": "system-state",
+    "size": [
+      900,
+      420
+    ],
+    "tags": [
+      "server-error",
+      "3"
+    ]
+  },
+  {
+    "file": "system-states/bad-room-code/system-bad-room-code-00.png",
+    "kind": "system-state",
+    "size": [
+      900,
+      420
+    ],
+    "tags": [
+      "bad-room-code",
+      "0"
+    ]
+  },
+  {
+    "file": "system-states/bad-room-code/system-bad-room-code-01.png",
+    "kind": "system-state",
+    "size": [
+      900,
+      420
+    ],
+    "tags": [
+      "bad-room-code",
+      "1"
+    ]
+  },
+  {
+    "file": "system-states/bad-room-code/system-bad-room-code-02.png",
+    "kind": "system-state",
+    "size": [
+      900,
+      420
+    ],
+    "tags": [
+      "bad-room-code",
+      "2"
+    ]
+  },
+  {
+    "file": "system-states/bad-room-code/system-bad-room-code-03.png",
+    "kind": "system-state",
+    "size": [
+      900,
+      420
+    ],
+    "tags": [
+      "bad-room-code",
+      "3"
+    ]
+  },
+  {
+    "file": "system-states/unsupported-browser/system-unsupported-browser-00.png",
+    "kind": "system-state",
+    "size": [
+      900,
+      420
+    ],
+    "tags": [
+      "unsupported-browser",
+      "0"
+    ]
+  },
+  {
+    "file": "system-states/unsupported-browser/system-unsupported-browser-01.png",
+    "kind": "system-state",
+    "size": [
+      900,
+      420
+    ],
+    "tags": [
+      "unsupported-browser",
+      "1"
+    ]
+  },
+  {
+    "file": "system-states/unsupported-browser/system-unsupported-browser-02.png",
+    "kind": "system-state",
+    "size": [
+      900,
+      420
+    ],
+    "tags": [
+      "unsupported-browser",
+      "2"
+    ]
+  },
+  {
+    "file": "system-states/unsupported-browser/system-unsupported-browser-03.png",
+    "kind": "system-state",
+    "size": [
+      900,
+      420
+    ],
+    "tags": [
+      "unsupported-browser",
+      "3"
+    ]
+  },
+  {
+    "file": "system-states/mobile-blocked/system-mobile-blocked-00.png",
+    "kind": "system-state",
+    "size": [
+      900,
+      420
+    ],
+    "tags": [
+      "mobile-blocked",
+      "0"
+    ]
+  },
+  {
+    "file": "system-states/mobile-blocked/system-mobile-blocked-01.png",
+    "kind": "system-state",
+    "size": [
+      900,
+      420
+    ],
+    "tags": [
+      "mobile-blocked",
+      "1"
+    ]
+  },
+  {
+    "file": "system-states/mobile-blocked/system-mobile-blocked-02.png",
+    "kind": "system-state",
+    "size": [
+      900,
+      420
+    ],
+    "tags": [
+      "mobile-blocked",
+      "2"
+    ]
+  },
+  {
+    "file": "system-states/mobile-blocked/system-mobile-blocked-03.png",
+    "kind": "system-state",
+    "size": [
+      900,
+      420
+    ],
+    "tags": [
+      "mobile-blocked",
+      "3"
+    ]
+  },
+  {
+    "file": "system-states/admin-token-required/system-admin-token-required-00.png",
+    "kind": "system-state",
+    "size": [
+      900,
+      420
+    ],
+    "tags": [
+      "admin-token-required",
+      "0"
+    ]
+  },
+  {
+    "file": "system-states/admin-token-required/system-admin-token-required-01.png",
+    "kind": "system-state",
+    "size": [
+      900,
+      420
+    ],
+    "tags": [
+      "admin-token-required",
+      "1"
+    ]
+  },
+  {
+    "file": "system-states/admin-token-required/system-admin-token-required-02.png",
+    "kind": "system-state",
+    "size": [
+      900,
+      420
+    ],
+    "tags": [
+      "admin-token-required",
+      "2"
+    ]
+  },
+  {
+    "file": "system-states/admin-token-required/system-admin-token-required-03.png",
+    "kind": "system-state",
+    "size": [
+      900,
+      420
+    ],
+    "tags": [
+      "admin-token-required",
+      "3"
+    ]
+  },
+  {
+    "file": "system-states/logs-empty/system-logs-empty-00.png",
+    "kind": "system-state",
+    "size": [
+      900,
+      420
+    ],
+    "tags": [
+      "logs-empty",
+      "0"
+    ]
+  },
+  {
+    "file": "system-states/logs-empty/system-logs-empty-01.png",
+    "kind": "system-state",
+    "size": [
+      900,
+      420
+    ],
+    "tags": [
+      "logs-empty",
+      "1"
+    ]
+  },
+  {
+    "file": "system-states/logs-empty/system-logs-empty-02.png",
+    "kind": "system-state",
+    "size": [
+      900,
+      420
+    ],
+    "tags": [
+      "logs-empty",
+      "2"
+    ]
+  },
+  {
+    "file": "system-states/logs-empty/system-logs-empty-03.png",
+    "kind": "system-state",
+    "size": [
+      900,
+      420
+    ],
+    "tags": [
+      "logs-empty",
+      "3"
+    ]
+  },
+  {
+    "file": "system-states/survey-saved/system-survey-saved-00.png",
+    "kind": "system-state",
+    "size": [
+      900,
+      420
+    ],
+    "tags": [
+      "survey-saved",
+      "0"
+    ]
+  },
+  {
+    "file": "system-states/survey-saved/system-survey-saved-01.png",
+    "kind": "system-state",
+    "size": [
+      900,
+      420
+    ],
+    "tags": [
+      "survey-saved",
+      "1"
+    ]
+  },
+  {
+    "file": "system-states/survey-saved/system-survey-saved-02.png",
+    "kind": "system-state",
+    "size": [
+      900,
+      420
+    ],
+    "tags": [
+      "survey-saved",
+      "2"
+    ]
+  },
+  {
+    "file": "system-states/survey-saved/system-survey-saved-03.png",
+    "kind": "system-state",
+    "size": [
+      900,
+      420
+    ],
+    "tags": [
+      "survey-saved",
+      "3"
+    ]
+  },
+  {
+    "file": "export/og/export-og-00.png",
+    "kind": "export-image",
+    "size": [
+      1200,
+      630
+    ],
+    "tags": [
+      "og",
+      "0"
+    ]
+  },
+  {
+    "file": "export/og/export-og-01.png",
+    "kind": "export-image",
+    "size": [
+      1200,
+      630
+    ],
+    "tags": [
+      "og",
+      "1"
+    ]
+  },
+  {
+    "file": "export/og/export-og-02.png",
+    "kind": "export-image",
+    "size": [
+      1200,
+      630
+    ],
+    "tags": [
+      "og",
+      "2"
+    ]
+  },
+  {
+    "file": "export/og/export-og-03.png",
+    "kind": "export-image",
+    "size": [
+      1200,
+      630
+    ],
+    "tags": [
+      "og",
+      "3"
+    ]
+  },
+  {
+    "file": "export/og/export-og-04.png",
+    "kind": "export-image",
+    "size": [
+      1200,
+      630
+    ],
+    "tags": [
+      "og",
+      "4"
+    ]
+  },
+  {
+    "file": "export/og/export-og-05.png",
+    "kind": "export-image",
+    "size": [
+      1200,
+      630
+    ],
+    "tags": [
+      "og",
+      "5"
+    ]
+  },
+  {
+    "file": "export/thumbnail/export-thumbnail-00.png",
+    "kind": "export-image",
+    "size": [
+      1280,
+      720
+    ],
+    "tags": [
+      "thumbnail",
+      "0"
+    ]
+  },
+  {
+    "file": "export/thumbnail/export-thumbnail-01.png",
+    "kind": "export-image",
+    "size": [
+      1280,
+      720
+    ],
+    "tags": [
+      "thumbnail",
+      "1"
+    ]
+  },
+  {
+    "file": "export/thumbnail/export-thumbnail-02.png",
+    "kind": "export-image",
+    "size": [
+      1280,
+      720
+    ],
+    "tags": [
+      "thumbnail",
+      "2"
+    ]
+  },
+  {
+    "file": "export/thumbnail/export-thumbnail-03.png",
+    "kind": "export-image",
+    "size": [
+      1280,
+      720
+    ],
+    "tags": [
+      "thumbnail",
+      "3"
+    ]
+  },
+  {
+    "file": "export/thumbnail/export-thumbnail-04.png",
+    "kind": "export-image",
+    "size": [
+      1280,
+      720
+    ],
+    "tags": [
+      "thumbnail",
+      "4"
+    ]
+  },
+  {
+    "file": "export/thumbnail/export-thumbnail-05.png",
+    "kind": "export-image",
+    "size": [
+      1280,
+      720
+    ],
+    "tags": [
+      "thumbnail",
+      "5"
+    ]
+  },
+  {
+    "file": "export/poster/export-poster-00.png",
+    "kind": "export-image",
+    "size": [
+      1080,
+      1350
+    ],
+    "tags": [
+      "poster",
+      "0"
+    ]
+  },
+  {
+    "file": "export/poster/export-poster-01.png",
+    "kind": "export-image",
+    "size": [
+      1080,
+      1350
+    ],
+    "tags": [
+      "poster",
+      "1"
+    ]
+  },
+  {
+    "file": "export/poster/export-poster-02.png",
+    "kind": "export-image",
+    "size": [
+      1080,
+      1350
+    ],
+    "tags": [
+      "poster",
+      "2"
+    ]
+  },
+  {
+    "file": "export/poster/export-poster-03.png",
+    "kind": "export-image",
+    "size": [
+      1080,
+      1350
+    ],
+    "tags": [
+      "poster",
+      "3"
+    ]
+  },
+  {
+    "file": "export/poster/export-poster-04.png",
+    "kind": "export-image",
+    "size": [
+      1080,
+      1350
+    ],
+    "tags": [
+      "poster",
+      "4"
+    ]
+  },
+  {
+    "file": "export/poster/export-poster-05.png",
+    "kind": "export-image",
+    "size": [
+      1080,
+      1350
+    ],
+    "tags": [
+      "poster",
+      "5"
+    ]
+  },
+  {
+    "file": "export/banner/export-banner-00.png",
+    "kind": "export-image",
+    "size": [
+      1920,
+      640
+    ],
+    "tags": [
+      "banner",
+      "0"
+    ]
+  },
+  {
+    "file": "export/banner/export-banner-01.png",
+    "kind": "export-image",
+    "size": [
+      1920,
+      640
+    ],
+    "tags": [
+      "banner",
+      "1"
+    ]
+  },
+  {
+    "file": "export/banner/export-banner-02.png",
+    "kind": "export-image",
+    "size": [
+      1920,
+      640
+    ],
+    "tags": [
+      "banner",
+      "2"
+    ]
+  },
+  {
+    "file": "export/banner/export-banner-03.png",
+    "kind": "export-image",
+    "size": [
+      1920,
+      640
+    ],
+    "tags": [
+      "banner",
+      "3"
+    ]
+  },
+  {
+    "file": "export/banner/export-banner-04.png",
+    "kind": "export-image",
+    "size": [
+      1920,
+      640
+    ],
+    "tags": [
+      "banner",
+      "4"
+    ]
+  },
+  {
+    "file": "export/banner/export-banner-05.png",
+    "kind": "export-image",
+    "size": [
+      1920,
+      640
+    ],
+    "tags": [
+      "banner",
+      "5"
+    ]
+  },
+  {
+    "file": "docs/contact-complete.png",
+    "kind": "contact-sheet",
+    "size": [
+      1320,
+      6480
+    ],
+    "tags": [
+      "complete"
+    ]
+  }
+]

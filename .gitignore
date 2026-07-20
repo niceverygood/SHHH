@@ -1,6 +1,15 @@
 node_modules/
+tmp/
 server/dist/
 client/dist/
 server/data/
 *.log
 .DS_Store
+desktop/app/
+desktop/dist/
+desktop/node_modules/
+
+# Purchased Synty source packages and licensed runtime exports stay local.
+asset/*
+!asset/RUNTIME_ASSET_MANIFEST.md
+client/public/models/synty/

@@ -1,0 +1,2 @@
+smoke load complete
+{"ok":true,"clientReady":true,"title":"쉿! (SHHH!) | 목소리 협동 잠입 코미디","warnings":["admin-token-disabled"],"client":{"distExists":true,"indexExists":true,"distName":"dist","indexBytes":906,"indexMtime":"2026-07-13T03:17:36.301Z","assetFiles":3325,"assetBytes":52561224,"pruned":true,"prune":{"generatedAt":"2026-07-13T03:17:08.993Z","beforeFiles":12606,"beforeBytes":133658683,"afterFiles":3325,"afterBytes":52561224,"removedFiles":9281,"removedBytes":81097459}}}

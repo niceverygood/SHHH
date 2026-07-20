@@ -1,6 +1,6 @@
 // Unit tests: smoothing, normalization, band classification, calibration validity.
 import { describe, it, expect } from 'vitest';
-import { stepSmoothed, normalizeVolume, bandOf, calibrationValid } from './volume';
+import { stepSmoothed, normalizeVolume, bandOf, calibrationValid, calibrationQuality } from './volume';
 import { defaultConfig } from '../config';
 
 const mic = defaultConfig.mic;
@@ -57,5 +57,26 @@ describe('calibrationValid', () => {
   it('rejects floor ~= speech', () => {
     expect(calibrationValid(0.1, 0.11)).toBe(false);
     expect(calibrationValid(0.02, 0.2)).toBe(true);
+  });
+});
+
+describe('calibrationQuality', () => {
+  it('rejects noisy or indistinct calibration with actionable retry copy', () => {
+    const q = calibrationQuality(0.1, 0.11);
+    expect(q.ok).toBe(false);
+    expect(q.label).toBe('재시도 필요');
+    expect(q.advice).toContain('마이크');
+  });
+
+  it('labels strong speech separation as excellent', () => {
+    const q = calibrationQuality(0.02, 0.2);
+    expect(q.ok).toBe(true);
+    expect(q.label).toBe('아주 좋음');
+  });
+
+  it('keeps marginal but valid calibration playable instead of failing it', () => {
+    const q = calibrationQuality(0.02, 0.036);
+    expect(q.ok).toBe(true);
+    expect(q.label).toBe('가능');
   });
 });

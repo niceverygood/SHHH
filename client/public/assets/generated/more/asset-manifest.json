@@ -1,0 +1,1490 @@
+[
+  {
+    "file": "more/players/player-cyan-up.png",
+    "kind": "player-direction",
+    "size": [
+      128,
+      128
+    ]
+  },
+  {
+    "file": "more/players/player-cyan-up-silent.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-cyan-up-whisper.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-cyan-up-talk.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-cyan-up-shout.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-cyan-up-anchored.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-cyan-up-carrying.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-cyan-up-grace.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-cyan-right.png",
+    "kind": "player-direction",
+    "size": [
+      128,
+      128
+    ]
+  },
+  {
+    "file": "more/players/player-cyan-right-silent.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-cyan-right-whisper.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-cyan-right-talk.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-cyan-right-shout.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-cyan-right-anchored.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-cyan-right-carrying.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-cyan-right-grace.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-cyan-down.png",
+    "kind": "player-direction",
+    "size": [
+      128,
+      128
+    ]
+  },
+  {
+    "file": "more/players/player-cyan-down-silent.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-cyan-down-whisper.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-cyan-down-talk.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-cyan-down-shout.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-cyan-down-anchored.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-cyan-down-carrying.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-cyan-down-grace.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-cyan-left.png",
+    "kind": "player-direction",
+    "size": [
+      128,
+      128
+    ]
+  },
+  {
+    "file": "more/players/player-cyan-left-silent.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-cyan-left-whisper.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-cyan-left-talk.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-cyan-left-shout.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-cyan-left-anchored.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-cyan-left-carrying.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-cyan-left-grace.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-lime-up.png",
+    "kind": "player-direction",
+    "size": [
+      128,
+      128
+    ]
+  },
+  {
+    "file": "more/players/player-lime-up-silent.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-lime-up-whisper.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-lime-up-talk.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-lime-up-shout.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-lime-up-anchored.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-lime-up-carrying.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-lime-up-grace.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-lime-right.png",
+    "kind": "player-direction",
+    "size": [
+      128,
+      128
+    ]
+  },
+  {
+    "file": "more/players/player-lime-right-silent.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-lime-right-whisper.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-lime-right-talk.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-lime-right-shout.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-lime-right-anchored.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-lime-right-carrying.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-lime-right-grace.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-lime-down.png",
+    "kind": "player-direction",
+    "size": [
+      128,
+      128
+    ]
+  },
+  {
+    "file": "more/players/player-lime-down-silent.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-lime-down-whisper.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-lime-down-talk.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-lime-down-shout.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-lime-down-anchored.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-lime-down-carrying.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-lime-down-grace.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-lime-left.png",
+    "kind": "player-direction",
+    "size": [
+      128,
+      128
+    ]
+  },
+  {
+    "file": "more/players/player-lime-left-silent.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-lime-left-whisper.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-lime-left-talk.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-lime-left-shout.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-lime-left-anchored.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-lime-left-carrying.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-lime-left-grace.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-yellow-up.png",
+    "kind": "player-direction",
+    "size": [
+      128,
+      128
+    ]
+  },
+  {
+    "file": "more/players/player-yellow-up-silent.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-yellow-up-whisper.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-yellow-up-talk.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-yellow-up-shout.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-yellow-up-anchored.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-yellow-up-carrying.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-yellow-up-grace.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-yellow-right.png",
+    "kind": "player-direction",
+    "size": [
+      128,
+      128
+    ]
+  },
+  {
+    "file": "more/players/player-yellow-right-silent.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-yellow-right-whisper.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-yellow-right-talk.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-yellow-right-shout.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-yellow-right-anchored.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-yellow-right-carrying.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-yellow-right-grace.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-yellow-down.png",
+    "kind": "player-direction",
+    "size": [
+      128,
+      128
+    ]
+  },
+  {
+    "file": "more/players/player-yellow-down-silent.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-yellow-down-whisper.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-yellow-down-talk.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-yellow-down-shout.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-yellow-down-anchored.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-yellow-down-carrying.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-yellow-down-grace.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-yellow-left.png",
+    "kind": "player-direction",
+    "size": [
+      128,
+      128
+    ]
+  },
+  {
+    "file": "more/players/player-yellow-left-silent.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-yellow-left-whisper.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-yellow-left-talk.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-yellow-left-shout.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-yellow-left-anchored.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-yellow-left-carrying.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-yellow-left-grace.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-coral-up.png",
+    "kind": "player-direction",
+    "size": [
+      128,
+      128
+    ]
+  },
+  {
+    "file": "more/players/player-coral-up-silent.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-coral-up-whisper.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-coral-up-talk.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-coral-up-shout.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-coral-up-anchored.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-coral-up-carrying.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-coral-up-grace.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-coral-right.png",
+    "kind": "player-direction",
+    "size": [
+      128,
+      128
+    ]
+  },
+  {
+    "file": "more/players/player-coral-right-silent.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-coral-right-whisper.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-coral-right-talk.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-coral-right-shout.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-coral-right-anchored.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-coral-right-carrying.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-coral-right-grace.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-coral-down.png",
+    "kind": "player-direction",
+    "size": [
+      128,
+      128
+    ]
+  },
+  {
+    "file": "more/players/player-coral-down-silent.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-coral-down-whisper.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-coral-down-talk.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-coral-down-shout.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-coral-down-anchored.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-coral-down-carrying.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-coral-down-grace.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-coral-left.png",
+    "kind": "player-direction",
+    "size": [
+      128,
+      128
+    ]
+  },
+  {
+    "file": "more/players/player-coral-left-silent.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-coral-left-whisper.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-coral-left-talk.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-coral-left-shout.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-coral-left-anchored.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-coral-left-carrying.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/players/player-coral-left-grace.png",
+    "kind": "player-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/librarian/miss-shhh-patrol.png",
+    "kind": "librarian-state",
+    "size": [
+      192,
+      192
+    ]
+  },
+  {
+    "file": "more/librarian/miss-shhh-investigate.png",
+    "kind": "librarian-state",
+    "size": [
+      192,
+      192
+    ]
+  },
+  {
+    "file": "more/librarian/miss-shhh-linger.png",
+    "kind": "librarian-state",
+    "size": [
+      192,
+      192
+    ]
+  },
+  {
+    "file": "more/librarian/miss-shhh-arresting.png",
+    "kind": "librarian-state",
+    "size": [
+      192,
+      192
+    ]
+  },
+  {
+    "file": "more/librarian/miss-shhh-confused.png",
+    "kind": "librarian-state",
+    "size": [
+      192,
+      192
+    ]
+  },
+  {
+    "file": "more/loot/book-teal.png",
+    "kind": "light-book-variant",
+    "size": [
+      96,
+      96
+    ]
+  },
+  {
+    "file": "more/loot/book-red.png",
+    "kind": "light-book-variant",
+    "size": [
+      96,
+      96
+    ]
+  },
+  {
+    "file": "more/loot/book-blue.png",
+    "kind": "light-book-variant",
+    "size": [
+      96,
+      96
+    ]
+  },
+  {
+    "file": "more/loot/book-purple.png",
+    "kind": "light-book-variant",
+    "size": [
+      96,
+      96
+    ]
+  },
+  {
+    "file": "more/loot/book-green.png",
+    "kind": "light-book-variant",
+    "size": [
+      96,
+      96
+    ]
+  },
+  {
+    "file": "more/loot/book-brown.png",
+    "kind": "light-book-variant",
+    "size": [
+      96,
+      96
+    ]
+  },
+  {
+    "file": "more/loot/golden-globe-idle.png",
+    "kind": "globe-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/loot/golden-globe-lift-ready.png",
+    "kind": "globe-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/loot/golden-globe-carried.png",
+    "kind": "globe-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/loot/golden-globe-dropped.png",
+    "kind": "globe-state",
+    "size": [
+      144,
+      144
+    ]
+  },
+  {
+    "file": "more/props/parrot-normal.png",
+    "kind": "parrot-variant",
+    "size": [
+      160,
+      160
+    ]
+  },
+  {
+    "file": "more/props/parrot-mirrored.png",
+    "kind": "parrot-variant",
+    "size": [
+      160,
+      160
+    ]
+  },
+  {
+    "file": "more/props/parrot-dim.png",
+    "kind": "parrot-variant",
+    "size": [
+      160,
+      160
+    ]
+  },
+  {
+    "file": "more/props/parrot-alert.png",
+    "kind": "parrot-variant",
+    "size": [
+      160,
+      160
+    ]
+  },
+  {
+    "file": "more/props/bookshelf-normal.png",
+    "kind": "bookshelf-variant",
+    "size": [
+      256,
+      96
+    ]
+  },
+  {
+    "file": "more/props/bookshelf-mirrored.png",
+    "kind": "bookshelf-variant",
+    "size": [
+      256,
+      96
+    ]
+  },
+  {
+    "file": "more/props/bookshelf-dim.png",
+    "kind": "bookshelf-variant",
+    "size": [
+      256,
+      96
+    ]
+  },
+  {
+    "file": "more/props/bookshelf-alert.png",
+    "kind": "bookshelf-variant",
+    "size": [
+      256,
+      96
+    ]
+  },
+  {
+    "file": "more/props/domino-bookshelf-normal.png",
+    "kind": "domino-bookshelf-variant",
+    "size": [
+      320,
+      128
+    ]
+  },
+  {
+    "file": "more/props/domino-bookshelf-mirrored.png",
+    "kind": "domino-bookshelf-variant",
+    "size": [
+      320,
+      128
+    ]
+  },
+  {
+    "file": "more/props/domino-bookshelf-dim.png",
+    "kind": "domino-bookshelf-variant",
+    "size": [
+      320,
+      128
+    ]
+  },
+  {
+    "file": "more/props/domino-bookshelf-alert.png",
+    "kind": "domino-bookshelf-variant",
+    "size": [
+      320,
+      128
+    ]
+  },
+  {
+    "file": "more/vfx/noise-ring-whisper.png",
+    "kind": "vfx",
+    "size": [
+      192,
+      192
+    ]
+  },
+  {
+    "file": "more/vfx/noise-ring-talk.png",
+    "kind": "vfx",
+    "size": [
+      288,
+      288
+    ]
+  },
+  {
+    "file": "more/vfx/noise-ring-shout.png",
+    "kind": "vfx",
+    "size": [
+      384,
+      384
+    ]
+  },
+  {
+    "file": "more/vfx/noise-ring-event.png",
+    "kind": "vfx",
+    "size": [
+      256,
+      256
+    ]
+  },
+  {
+    "file": "more/vfx/collision-burst-small.png",
+    "kind": "vfx",
+    "size": [
+      192,
+      192
+    ]
+  },
+  {
+    "file": "more/vfx/collision-burst-big.png",
+    "kind": "vfx",
+    "size": [
+      192,
+      192
+    ]
+  },
+  {
+    "file": "more/vfx/squawk-burst.png",
+    "kind": "vfx",
+    "size": [
+      192,
+      192
+    ]
+  },
+  {
+    "file": "more/vfx/dash-streak.png",
+    "kind": "vfx",
+    "size": [
+      192,
+      192
+    ]
+  },
+  {
+    "file": "more/vfx/respawn-shield.png",
+    "kind": "vfx",
+    "size": [
+      192,
+      192
+    ]
+  },
+  {
+    "file": "more/map/floor-grid-01.png",
+    "kind": "map-tile",
+    "size": [
+      128,
+      128
+    ]
+  },
+  {
+    "file": "more/map/floor-amber-light.png",
+    "kind": "map-tile",
+    "size": [
+      128,
+      128
+    ]
+  },
+  {
+    "file": "more/map/wall-block.png",
+    "kind": "map-tile",
+    "size": [
+      128,
+      128
+    ]
+  },
+  {
+    "file": "more/map/reading-table.png",
+    "kind": "map-tile",
+    "size": [
+      192,
+      96
+    ]
+  },
+  {
+    "file": "more/map/rare-vault-zone.png",
+    "kind": "map-tile",
+    "size": [
+      192,
+      128
+    ]
+  },
+  {
+    "file": "more/map/exit-zone-floor.png",
+    "kind": "map-tile",
+    "size": [
+      192,
+      128
+    ]
+  },
+  {
+    "file": "more/map/entrance-zone-floor.png",
+    "kind": "map-tile",
+    "size": [
+      192,
+      128
+    ]
+  },
+  {
+    "file": "more/map/patrol-waypoint.png",
+    "kind": "map-tile",
+    "size": [
+      96,
+      96
+    ]
+  },
+  {
+    "file": "more/ui/icon-mic-privacy.png",
+    "kind": "ui-icon",
+    "size": [
+      96,
+      96
+    ]
+  },
+  {
+    "file": "more/ui/icon-anchor.png",
+    "kind": "ui-icon",
+    "size": [
+      96,
+      96
+    ]
+  },
+  {
+    "file": "more/ui/icon-dash.png",
+    "kind": "ui-icon",
+    "size": [
+      96,
+      96
+    ]
+  },
+  {
+    "file": "more/ui/icon-shout.png",
+    "kind": "ui-icon",
+    "size": [
+      96,
+      96
+    ]
+  },
+  {
+    "file": "more/ui/icon-whisper.png",
+    "kind": "ui-icon",
+    "size": [
+      96,
+      96
+    ]
+  },
+  {
+    "file": "more/ui/icon-bot.png",
+    "kind": "ui-icon",
+    "size": [
+      96,
+      96
+    ]
+  },
+  {
+    "file": "more/ui/icon-timer.png",
+    "kind": "ui-icon",
+    "size": [
+      96,
+      96
+    ]
+  },
+  {
+    "file": "more/ui/icon-score.png",
+    "kind": "ui-icon",
+    "size": [
+      96,
+      96
+    ]
+  },
+  {
+    "file": "more/ui/icon-restart.png",
+    "kind": "ui-icon",
+    "size": [
+      96,
+      96
+    ]
+  },
+  {
+    "file": "more/ui/icon-survey.png",
+    "kind": "ui-icon",
+    "size": [
+      96,
+      96
+    ]
+  },
+  {
+    "file": "more/ui/icon-headphones.png",
+    "kind": "ui-icon",
+    "size": [
+      96,
+      96
+    ]
+  },
+  {
+    "file": "more/ui/icon-fakemic-j.png",
+    "kind": "ui-icon",
+    "size": [
+      96,
+      96
+    ]
+  },
+  {
+    "file": "more/ui/icon-fakemic-k.png",
+    "kind": "ui-icon",
+    "size": [
+      96,
+      96
+    ]
+  },
+  {
+    "file": "more/asset-contact-sheet.png",
+    "kind": "preview",
+    "size": [
+      1280,
+      2318
+    ]
+  }
+]

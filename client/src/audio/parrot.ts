@@ -4,30 +4,23 @@
 import type { GameConfig } from '../../../shared/config';
 import { parrotPerch } from '../../../shared/map';
 import type { Band } from '../../../shared/logic/volume';
-import { CONFIG_BOUNDS } from '../../../shared/config-validation';
 import type { Sfx } from './sfx';
-
-const BUFFER_BOUNDS = CONFIG_BOUNDS['parrot.bufferSec'];
 
 export class Parrot {
   private ring: Float32Array | null = null;
   private writeIdx = 0;
   private proc: ScriptProcessorNode | null = null;
-  private sink: GainNode | null = null;
-  private playbackSource: AudioBufferSourceNode | null = null;
   private armed: { playAtMs: number; snapshot: Float32Array | null } | null = null;
   private cooldownUntil = 0;
-  private bufferSec: number;
 
   constructor(
     private micNode: { ctx: AudioContext; source: MediaStreamAudioSourceNode } | null,
     private sfx: Sfx,
     bufferSec: number,
   ) {
-    this.bufferSec = bufferSec >= BUFFER_BOUNDS.min && bufferSec <= BUFFER_BOUNDS.max ? bufferSec : 4;
     if (micNode) {
       const { ctx, source } = micNode;
-      this.ring = new Float32Array(Math.floor(ctx.sampleRate * this.bufferSec));
+      this.ring = new Float32Array(Math.floor(ctx.sampleRate * bufferSec));
       // ScriptProcessor is deprecated but universally supported and by far the simplest ring recorder.
       this.proc = ctx.createScriptProcessor(4096, 1, 1);
       this.proc.onaudioprocess = (e) => {
@@ -43,23 +36,7 @@ export class Parrot {
       const mute = ctx.createGain();
       mute.gain.value = 0;
       this.proc.connect(mute).connect(ctx.destination);
-      this.sink = mute;
     }
-  }
-
-  // Resize the local-only rolling buffer when the host tunes parrot.bufferSec live.
-  setBufferSec(bufferSec: number): void {
-    if (
-      !this.micNode ||
-      !Number.isFinite(bufferSec) ||
-      bufferSec < BUFFER_BOUNDS.min ||
-      bufferSec > BUFFER_BOUNDS.max ||
-      bufferSec === this.bufferSec
-    ) return;
-    this.bufferSec = bufferSec;
-    this.ring = new Float32Array(Math.floor(this.micNode.ctx.sampleRate * bufferSec));
-    this.writeIdx = 0;
-    this.armed = null;
   }
 
   // Returns seconds until playback if armed, else null. Emits squawk via callbacks at fire time.
@@ -91,40 +68,6 @@ export class Parrot {
     return this.armed ? cfg.parrot.delaySec : null;
   }
 
-  // Cancel pending playback and discard the previous run's local-only recording.
-  reset(): void {
-    this.armed = null;
-    this.cooldownUntil = 0;
-    this.writeIdx = 0;
-    this.ring?.fill(0);
-    const playback = this.playbackSource;
-    this.playbackSource = null;
-    if (playback) {
-      try {
-        playback.stop();
-      } catch {
-        // It may have naturally ended between frames.
-      }
-    }
-  }
-
-  destroy(): void {
-    this.reset();
-    if (this.proc) {
-      this.proc.onaudioprocess = null;
-      try {
-        this.micNode?.source.disconnect(this.proc);
-      } catch {
-        // The stream may already be closed during page teardown.
-      }
-      this.proc.disconnect();
-      this.proc = null;
-    }
-    this.sink?.disconnect();
-    this.sink = null;
-    this.ring = null;
-  }
-
   private snapshotRing(): Float32Array | null {
     if (!this.ring) return null;
     const out = new Float32Array(this.ring.length);
@@ -144,18 +87,11 @@ export class Parrot {
     const buf = ctx.createBuffer(1, this.armed.snapshot.length, ctx.sampleRate);
     buf.getChannelData(0).set(this.armed.snapshot);
     const src = ctx.createBufferSource();
-    this.playbackSource = src;
     src.buffer = buf;
     src.playbackRate.value = 1.18; // slightly pitched up = more parrot-like
     const g = ctx.createGain();
     g.gain.value = 2.2; // LOUD — the point is that your own words betray you
-    src.connect(g);
-    this.sfx.connectEffect(g);
-    src.addEventListener('ended', () => {
-      if (this.playbackSource === src) this.playbackSource = null;
-      src.disconnect();
-      g.disconnect();
-    }, { once: true });
+    src.connect(g).connect(ctx.destination);
     src.start();
     this.sfx.squawk();
   }

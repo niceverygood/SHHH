@@ -32,61 +32,34 @@ export function stepLiftCharge(
   lifterCount: number,
   dtSec: number,
   cfg: GameConfig,
-  requiredPlayers = cfg.lift.players,
 ): { charge: number; lifted: boolean } {
-  if (lifterCount >= requiredPlayers) {
+  if (lifterCount >= cfg.lift.players) {
     const next = charge + dtSec;
     return { charge: next, lifted: next >= cfg.lift.holdSec };
   }
   return { charge: Math.max(0, charge - dtSec * 3), lifted: false };
 }
 
-// Scale the configured four-player target to the number of usable carriers. In shift mode one
-// seat is always the seeker, and the full-lobby target is one lower so a spare runner can bait.
-export function liftPlayersForMode(configured: number, mode: 'coop' | 'shift', totalPlayers: number): number {
-  const activeCarriers = Math.max(1, totalPlayers - (mode === 'shift' ? 1 : 0));
-  const fullCrewSize = mode === 'shift' ? 3 : 4;
-  const fullCrewTarget = mode === 'shift' ? Math.max(1, configured - 1) : configured;
-  const scaled = Math.round((fullCrewTarget * activeCarriers) / fullCrewSize);
-  return Math.max(1, Math.min(activeCarriers, scaled));
+// Carry fatigue: the volume needed to keep holding rises with accumulated carry time, so every
+// globe run ends in a mechanically-forced screaming climax. Fatigue persists across drops within
+// a run (each retry is LOUDER) and resets only when the globe is banked.
+export function carryThreshold(carrySec: number, cfg: GameConfig): number {
+  const k = Math.min(1, Math.max(0, carrySec / Math.max(0.001, cfg.lift.fatigueSec)));
+  return cfg.band.talk + (cfg.lift.fatigueMaxThreshold - cfg.band.talk) * k;
 }
 
-export function carrySpeedFactorForMode(
-  cfg: GameConfig,
-  mode: 'coop' | 'shift',
-  totalPlayers: number,
-): number {
-  if (mode === 'shift' && totalPlayers === 2) {
-    return Math.max(cfg.lift.carrySpeedFactor, cfg.shift.duoCarrySpeedFactor);
-  }
-  return cfg.lift.carrySpeedFactor;
-}
-
-// Only the required number become carriers. Extra shouters stay free to bait the seeker;
-// nearest-first makes the selection legible and independent of connection order.
-export function selectLiftCarriers(
-  candidates: LiftCandidate[],
-  globe: { x: number; y: number },
-  requiredPlayers: number,
-): LiftCandidate[] {
-  return [...candidates]
-    .sort((a, b) => {
-      const distanceDelta = Math.hypot(a.x - globe.x, a.y - globe.y) - Math.hypot(b.x - globe.x, b.y - globe.y);
-      return distanceDelta || a.id.localeCompare(b.id);
-    })
-    .slice(0, Math.max(0, requiredPlayers));
-}
-
-// Tracks per-carrier below-talk time; returns which carrier (if any) caused a drop.
+// Tracks per-carrier below-threshold time; returns which carrier (if any) caused a drop.
 export function stepCarryDrop(
   belowTalkSec: Map<string, number>,
   carriers: Array<{ id: string; v: number; arrested: boolean }>,
   dtSec: number,
   cfg: GameConfig,
+  carrySec = 0, // accumulated carry time for the fatigue threshold (0 = plain talk band)
 ): { drop: boolean; culprit: string | null } {
+  const threshold = carryThreshold(carrySec, cfg);
   for (const c of carriers) {
     if (c.arrested) return { drop: true, culprit: c.id };
-    const t = c.v < cfg.band.talk ? (belowTalkSec.get(c.id) ?? 0) + dtSec : 0;
+    const t = c.v < threshold ? (belowTalkSec.get(c.id) ?? 0) + dtSec : 0;
     belowTalkSec.set(c.id, t);
     if (t >= cfg.lift.dropBelowTalkSec) return { drop: true, culprit: c.id };
   }

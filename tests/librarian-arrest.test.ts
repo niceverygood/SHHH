@@ -34,11 +34,12 @@ describe('librarian lure + arrest', () => {
     const pump = setInterval(() => a.send({ t: 'state', ...shoutPos, vx: 0, vy: 0, v: 0.95 }), 50);
 
     try {
+      // she leaves PATROL to hunt the sound (INVESTIGATE, then CHASE once she's close enough to hear)
       const investigating = (await a.waitFor(
-        (m) => m.t === 'snap' && m.lib?.mode === 'INVESTIGATE',
+        (m) => m.t === 'snap' && !!m.lib && m.lib.mode !== 'PATROL',
         5000,
       )) as Snapshot;
-      expect(investigating.lib!.mode).toBe('INVESTIGATE');
+      expect(['INVESTIGATE', 'CHASE']).toContain(investigating.lib!.mode);
 
       const arrest = await a.waitFor((m) => m.t === 'arrest', 8000);
       expect(arrest).toMatchObject({ t: 'arrest', playerId: a.selfId });

@@ -1,0 +1,4713 @@
+[
+  {
+    "file": "full-map/hd/library-bg-hd-00.png",
+    "kind": "full-map-bg",
+    "size": [
+      1600,
+      1000
+    ],
+    "tags": [
+      "hd",
+      "0"
+    ]
+  },
+  {
+    "file": "full-map/hd/library-bg-hd-01.png",
+    "kind": "full-map-bg",
+    "size": [
+      1600,
+      1000
+    ],
+    "tags": [
+      "hd",
+      "1"
+    ]
+  },
+  {
+    "file": "full-map/hd/library-bg-hd-02.png",
+    "kind": "full-map-bg",
+    "size": [
+      1600,
+      1000
+    ],
+    "tags": [
+      "hd",
+      "2"
+    ]
+  },
+  {
+    "file": "full-map/hd/library-bg-hd-03.png",
+    "kind": "full-map-bg",
+    "size": [
+      1600,
+      1000
+    ],
+    "tags": [
+      "hd",
+      "3"
+    ]
+  },
+  {
+    "file": "full-map/hd/library-bg-hd-04.png",
+    "kind": "full-map-bg",
+    "size": [
+      1600,
+      1000
+    ],
+    "tags": [
+      "hd",
+      "4"
+    ]
+  },
+  {
+    "file": "full-map/hd/library-bg-hd-05.png",
+    "kind": "full-map-bg",
+    "size": [
+      1600,
+      1000
+    ],
+    "tags": [
+      "hd",
+      "5"
+    ]
+  },
+  {
+    "file": "full-map/hd/library-bg-hd-06.png",
+    "kind": "full-map-bg",
+    "size": [
+      1600,
+      1000
+    ],
+    "tags": [
+      "hd",
+      "6"
+    ]
+  },
+  {
+    "file": "full-map/hd/library-bg-hd-07.png",
+    "kind": "full-map-bg",
+    "size": [
+      1600,
+      1000
+    ],
+    "tags": [
+      "hd",
+      "7"
+    ]
+  },
+  {
+    "file": "full-map/hd/library-bg-hd-08.png",
+    "kind": "full-map-bg",
+    "size": [
+      1600,
+      1000
+    ],
+    "tags": [
+      "hd",
+      "8"
+    ]
+  },
+  {
+    "file": "full-map/hd/library-bg-hd-09.png",
+    "kind": "full-map-bg",
+    "size": [
+      1600,
+      1000
+    ],
+    "tags": [
+      "hd",
+      "9"
+    ]
+  },
+  {
+    "file": "full-map/hd/library-bg-hd-10.png",
+    "kind": "full-map-bg",
+    "size": [
+      1600,
+      1000
+    ],
+    "tags": [
+      "hd",
+      "10"
+    ]
+  },
+  {
+    "file": "full-map/hd/library-bg-hd-11.png",
+    "kind": "full-map-bg",
+    "size": [
+      1600,
+      1000
+    ],
+    "tags": [
+      "hd",
+      "11"
+    ]
+  },
+  {
+    "file": "full-map/world/library-bg-world-00.png",
+    "kind": "full-map-bg",
+    "size": [
+      2400,
+      1600
+    ],
+    "tags": [
+      "world",
+      "0"
+    ]
+  },
+  {
+    "file": "full-map/world/library-bg-world-01.png",
+    "kind": "full-map-bg",
+    "size": [
+      2400,
+      1600
+    ],
+    "tags": [
+      "world",
+      "1"
+    ]
+  },
+  {
+    "file": "full-map/world/library-bg-world-02.png",
+    "kind": "full-map-bg",
+    "size": [
+      2400,
+      1600
+    ],
+    "tags": [
+      "world",
+      "2"
+    ]
+  },
+  {
+    "file": "full-map/world/library-bg-world-03.png",
+    "kind": "full-map-bg",
+    "size": [
+      2400,
+      1600
+    ],
+    "tags": [
+      "world",
+      "3"
+    ]
+  },
+  {
+    "file": "full-map/world/library-bg-world-04.png",
+    "kind": "full-map-bg",
+    "size": [
+      2400,
+      1600
+    ],
+    "tags": [
+      "world",
+      "4"
+    ]
+  },
+  {
+    "file": "full-map/world/library-bg-world-05.png",
+    "kind": "full-map-bg",
+    "size": [
+      2400,
+      1600
+    ],
+    "tags": [
+      "world",
+      "5"
+    ]
+  },
+  {
+    "file": "full-map/world/library-bg-world-06.png",
+    "kind": "full-map-bg",
+    "size": [
+      2400,
+      1600
+    ],
+    "tags": [
+      "world",
+      "6"
+    ]
+  },
+  {
+    "file": "full-map/world/library-bg-world-07.png",
+    "kind": "full-map-bg",
+    "size": [
+      2400,
+      1600
+    ],
+    "tags": [
+      "world",
+      "7"
+    ]
+  },
+  {
+    "file": "full-map/world/library-bg-world-08.png",
+    "kind": "full-map-bg",
+    "size": [
+      2400,
+      1600
+    ],
+    "tags": [
+      "world",
+      "8"
+    ]
+  },
+  {
+    "file": "full-map/world/library-bg-world-09.png",
+    "kind": "full-map-bg",
+    "size": [
+      2400,
+      1600
+    ],
+    "tags": [
+      "world",
+      "9"
+    ]
+  },
+  {
+    "file": "full-map/world/library-bg-world-10.png",
+    "kind": "full-map-bg",
+    "size": [
+      2400,
+      1600
+    ],
+    "tags": [
+      "world",
+      "10"
+    ]
+  },
+  {
+    "file": "full-map/world/library-bg-world-11.png",
+    "kind": "full-map-bg",
+    "size": [
+      2400,
+      1600
+    ],
+    "tags": [
+      "world",
+      "11"
+    ]
+  },
+  {
+    "file": "full-map/wide/library-bg-wide-00.png",
+    "kind": "full-map-bg",
+    "size": [
+      1920,
+      1080
+    ],
+    "tags": [
+      "wide",
+      "0"
+    ]
+  },
+  {
+    "file": "full-map/wide/library-bg-wide-01.png",
+    "kind": "full-map-bg",
+    "size": [
+      1920,
+      1080
+    ],
+    "tags": [
+      "wide",
+      "1"
+    ]
+  },
+  {
+    "file": "full-map/wide/library-bg-wide-02.png",
+    "kind": "full-map-bg",
+    "size": [
+      1920,
+      1080
+    ],
+    "tags": [
+      "wide",
+      "2"
+    ]
+  },
+  {
+    "file": "full-map/wide/library-bg-wide-03.png",
+    "kind": "full-map-bg",
+    "size": [
+      1920,
+      1080
+    ],
+    "tags": [
+      "wide",
+      "3"
+    ]
+  },
+  {
+    "file": "full-map/wide/library-bg-wide-04.png",
+    "kind": "full-map-bg",
+    "size": [
+      1920,
+      1080
+    ],
+    "tags": [
+      "wide",
+      "4"
+    ]
+  },
+  {
+    "file": "full-map/wide/library-bg-wide-05.png",
+    "kind": "full-map-bg",
+    "size": [
+      1920,
+      1080
+    ],
+    "tags": [
+      "wide",
+      "5"
+    ]
+  },
+  {
+    "file": "full-map/wide/library-bg-wide-06.png",
+    "kind": "full-map-bg",
+    "size": [
+      1920,
+      1080
+    ],
+    "tags": [
+      "wide",
+      "6"
+    ]
+  },
+  {
+    "file": "full-map/wide/library-bg-wide-07.png",
+    "kind": "full-map-bg",
+    "size": [
+      1920,
+      1080
+    ],
+    "tags": [
+      "wide",
+      "7"
+    ]
+  },
+  {
+    "file": "full-map/wide/library-bg-wide-08.png",
+    "kind": "full-map-bg",
+    "size": [
+      1920,
+      1080
+    ],
+    "tags": [
+      "wide",
+      "8"
+    ]
+  },
+  {
+    "file": "full-map/wide/library-bg-wide-09.png",
+    "kind": "full-map-bg",
+    "size": [
+      1920,
+      1080
+    ],
+    "tags": [
+      "wide",
+      "9"
+    ]
+  },
+  {
+    "file": "full-map/wide/library-bg-wide-10.png",
+    "kind": "full-map-bg",
+    "size": [
+      1920,
+      1080
+    ],
+    "tags": [
+      "wide",
+      "10"
+    ]
+  },
+  {
+    "file": "full-map/wide/library-bg-wide-11.png",
+    "kind": "full-map-bg",
+    "size": [
+      1920,
+      1080
+    ],
+    "tags": [
+      "wide",
+      "11"
+    ]
+  },
+  {
+    "file": "zones/rare-vault/zone-bg-rare-vault-00.png",
+    "kind": "zone-bg",
+    "size": [
+      1280,
+      720
+    ],
+    "tags": [
+      "rare-vault",
+      "0"
+    ]
+  },
+  {
+    "file": "zones/rare-vault/zone-bg-rare-vault-01.png",
+    "kind": "zone-bg",
+    "size": [
+      1280,
+      720
+    ],
+    "tags": [
+      "rare-vault",
+      "1"
+    ]
+  },
+  {
+    "file": "zones/rare-vault/zone-bg-rare-vault-02.png",
+    "kind": "zone-bg",
+    "size": [
+      1280,
+      720
+    ],
+    "tags": [
+      "rare-vault",
+      "2"
+    ]
+  },
+  {
+    "file": "zones/rare-vault/zone-bg-rare-vault-03.png",
+    "kind": "zone-bg",
+    "size": [
+      1280,
+      720
+    ],
+    "tags": [
+      "rare-vault",
+      "3"
+    ]
+  },
+  {
+    "file": "zones/rare-vault/zone-bg-rare-vault-04.png",
+    "kind": "zone-bg",
+    "size": [
+      1280,
+      720
+    ],
+    "tags": [
+      "rare-vault",
+      "4"
+    ]
+  },
+  {
+    "file": "zones/rare-vault/zone-bg-rare-vault-05.png",
+    "kind": "zone-bg",
+    "size": [
+      1280,
+      720
+    ],
+    "tags": [
+      "rare-vault",
+      "5"
+    ]
+  },
+  {
+    "file": "zones/rare-vault/zone-bg-rare-vault-06.png",
+    "kind": "zone-bg",
+    "size": [
+      1280,
+      720
+    ],
+    "tags": [
+      "rare-vault",
+      "6"
+    ]
+  },
+  {
+    "file": "zones/rare-vault/zone-bg-rare-vault-07.png",
+    "kind": "zone-bg",
+    "size": [
+      1280,
+      720
+    ],
+    "tags": [
+      "rare-vault",
+      "7"
+    ]
+  },
+  {
+    "file": "zones/rare-vault/zone-bg-rare-vault-08.png",
+    "kind": "zone-bg",
+    "size": [
+      1280,
+      720
+    ],
+    "tags": [
+      "rare-vault",
+      "8"
+    ]
+  },
+  {
+    "file": "zones/rare-vault/zone-bg-rare-vault-09.png",
+    "kind": "zone-bg",
+    "size": [
+      1280,
+      720
+    ],
+    "tags": [
+      "rare-vault",
+      "9"
+    ]
+  },
+  {
+    "file": "zones/central-reading/zone-bg-central-reading-00.png",
+    "kind": "zone-bg",
+    "size": [
+      1280,
+      720
+    ],
+    "tags": [
+      "central-reading",
+      "0"
+    ]
+  },
+  {
+    "file": "zones/central-reading/zone-bg-central-reading-01.png",
+    "kind": "zone-bg",
+    "size": [
+      1280,
+      720
+    ],
+    "tags": [
+      "central-reading",
+      "1"
+    ]
+  },
+  {
+    "file": "zones/central-reading/zone-bg-central-reading-02.png",
+    "kind": "zone-bg",
+    "size": [
+      1280,
+      720
+    ],
+    "tags": [
+      "central-reading",
+      "2"
+    ]
+  },
+  {
+    "file": "zones/central-reading/zone-bg-central-reading-03.png",
+    "kind": "zone-bg",
+    "size": [
+      1280,
+      720
+    ],
+    "tags": [
+      "central-reading",
+      "3"
+    ]
+  },
+  {
+    "file": "zones/central-reading/zone-bg-central-reading-04.png",
+    "kind": "zone-bg",
+    "size": [
+      1280,
+      720
+    ],
+    "tags": [
+      "central-reading",
+      "4"
+    ]
+  },
+  {
+    "file": "zones/central-reading/zone-bg-central-reading-05.png",
+    "kind": "zone-bg",
+    "size": [
+      1280,
+      720
+    ],
+    "tags": [
+      "central-reading",
+      "5"
+    ]
+  },
+  {
+    "file": "zones/central-reading/zone-bg-central-reading-06.png",
+    "kind": "zone-bg",
+    "size": [
+      1280,
+      720
+    ],
+    "tags": [
+      "central-reading",
+      "6"
+    ]
+  },
+  {
+    "file": "zones/central-reading/zone-bg-central-reading-07.png",
+    "kind": "zone-bg",
+    "size": [
+      1280,
+      720
+    ],
+    "tags": [
+      "central-reading",
+      "7"
+    ]
+  },
+  {
+    "file": "zones/central-reading/zone-bg-central-reading-08.png",
+    "kind": "zone-bg",
+    "size": [
+      1280,
+      720
+    ],
+    "tags": [
+      "central-reading",
+      "8"
+    ]
+  },
+  {
+    "file": "zones/central-reading/zone-bg-central-reading-09.png",
+    "kind": "zone-bg",
+    "size": [
+      1280,
+      720
+    ],
+    "tags": [
+      "central-reading",
+      "9"
+    ]
+  },
+  {
+    "file": "zones/window-stacks/zone-bg-window-stacks-00.png",
+    "kind": "zone-bg",
+    "size": [
+      1280,
+      720
+    ],
+    "tags": [
+      "window-stacks",
+      "0"
+    ]
+  },
+  {
+    "file": "zones/window-stacks/zone-bg-window-stacks-01.png",
+    "kind": "zone-bg",
+    "size": [
+      1280,
+      720
+    ],
+    "tags": [
+      "window-stacks",
+      "1"
+    ]
+  },
+  {
+    "file": "zones/window-stacks/zone-bg-window-stacks-02.png",
+    "kind": "zone-bg",
+    "size": [
+      1280,
+      720
+    ],
+    "tags": [
+      "window-stacks",
+      "2"
+    ]
+  },
+  {
+    "file": "zones/window-stacks/zone-bg-window-stacks-03.png",
+    "kind": "zone-bg",
+    "size": [
+      1280,
+      720
+    ],
+    "tags": [
+      "window-stacks",
+      "3"
+    ]
+  },
+  {
+    "file": "zones/window-stacks/zone-bg-window-stacks-04.png",
+    "kind": "zone-bg",
+    "size": [
+      1280,
+      720
+    ],
+    "tags": [
+      "window-stacks",
+      "4"
+    ]
+  },
+  {
+    "file": "zones/window-stacks/zone-bg-window-stacks-05.png",
+    "kind": "zone-bg",
+    "size": [
+      1280,
+      720
+    ],
+    "tags": [
+      "window-stacks",
+      "5"
+    ]
+  },
+  {
+    "file": "zones/window-stacks/zone-bg-window-stacks-06.png",
+    "kind": "zone-bg",
+    "size": [
+      1280,
+      720
+    ],
+    "tags": [
+      "window-stacks",
+      "6"
+    ]
+  },
+  {
+    "file": "zones/window-stacks/zone-bg-window-stacks-07.png",
+    "kind": "zone-bg",
+    "size": [
+      1280,
+      720
+    ],
+    "tags": [
+      "window-stacks",
+      "7"
+    ]
+  },
+  {
+    "file": "zones/window-stacks/zone-bg-window-stacks-08.png",
+    "kind": "zone-bg",
+    "size": [
+      1280,
+      720
+    ],
+    "tags": [
+      "window-stacks",
+      "8"
+    ]
+  },
+  {
+    "file": "zones/window-stacks/zone-bg-window-stacks-09.png",
+    "kind": "zone-bg",
+    "size": [
+      1280,
+      720
+    ],
+    "tags": [
+      "window-stacks",
+      "9"
+    ]
+  },
+  {
+    "file": "zones/entrance/zone-bg-entrance-00.png",
+    "kind": "zone-bg",
+    "size": [
+      1280,
+      720
+    ],
+    "tags": [
+      "entrance",
+      "0"
+    ]
+  },
+  {
+    "file": "zones/entrance/zone-bg-entrance-01.png",
+    "kind": "zone-bg",
+    "size": [
+      1280,
+      720
+    ],
+    "tags": [
+      "entrance",
+      "1"
+    ]
+  },
+  {
+    "file": "zones/entrance/zone-bg-entrance-02.png",
+    "kind": "zone-bg",
+    "size": [
+      1280,
+      720
+    ],
+    "tags": [
+      "entrance",
+      "2"
+    ]
+  },
+  {
+    "file": "zones/entrance/zone-bg-entrance-03.png",
+    "kind": "zone-bg",
+    "size": [
+      1280,
+      720
+    ],
+    "tags": [
+      "entrance",
+      "3"
+    ]
+  },
+  {
+    "file": "zones/entrance/zone-bg-entrance-04.png",
+    "kind": "zone-bg",
+    "size": [
+      1280,
+      720
+    ],
+    "tags": [
+      "entrance",
+      "4"
+    ]
+  },
+  {
+    "file": "zones/entrance/zone-bg-entrance-05.png",
+    "kind": "zone-bg",
+    "size": [
+      1280,
+      720
+    ],
+    "tags": [
+      "entrance",
+      "5"
+    ]
+  },
+  {
+    "file": "zones/entrance/zone-bg-entrance-06.png",
+    "kind": "zone-bg",
+    "size": [
+      1280,
+      720
+    ],
+    "tags": [
+      "entrance",
+      "6"
+    ]
+  },
+  {
+    "file": "zones/entrance/zone-bg-entrance-07.png",
+    "kind": "zone-bg",
+    "size": [
+      1280,
+      720
+    ],
+    "tags": [
+      "entrance",
+      "7"
+    ]
+  },
+  {
+    "file": "zones/entrance/zone-bg-entrance-08.png",
+    "kind": "zone-bg",
+    "size": [
+      1280,
+      720
+    ],
+    "tags": [
+      "entrance",
+      "8"
+    ]
+  },
+  {
+    "file": "zones/entrance/zone-bg-entrance-09.png",
+    "kind": "zone-bg",
+    "size": [
+      1280,
+      720
+    ],
+    "tags": [
+      "entrance",
+      "9"
+    ]
+  },
+  {
+    "file": "zones/exit-truck/zone-bg-exit-truck-00.png",
+    "kind": "zone-bg",
+    "size": [
+      1280,
+      720
+    ],
+    "tags": [
+      "exit-truck",
+      "0"
+    ]
+  },
+  {
+    "file": "zones/exit-truck/zone-bg-exit-truck-01.png",
+    "kind": "zone-bg",
+    "size": [
+      1280,
+      720
+    ],
+    "tags": [
+      "exit-truck",
+      "1"
+    ]
+  },
+  {
+    "file": "zones/exit-truck/zone-bg-exit-truck-02.png",
+    "kind": "zone-bg",
+    "size": [
+      1280,
+      720
+    ],
+    "tags": [
+      "exit-truck",
+      "2"
+    ]
+  },
+  {
+    "file": "zones/exit-truck/zone-bg-exit-truck-03.png",
+    "kind": "zone-bg",
+    "size": [
+      1280,
+      720
+    ],
+    "tags": [
+      "exit-truck",
+      "3"
+    ]
+  },
+  {
+    "file": "zones/exit-truck/zone-bg-exit-truck-04.png",
+    "kind": "zone-bg",
+    "size": [
+      1280,
+      720
+    ],
+    "tags": [
+      "exit-truck",
+      "4"
+    ]
+  },
+  {
+    "file": "zones/exit-truck/zone-bg-exit-truck-05.png",
+    "kind": "zone-bg",
+    "size": [
+      1280,
+      720
+    ],
+    "tags": [
+      "exit-truck",
+      "5"
+    ]
+  },
+  {
+    "file": "zones/exit-truck/zone-bg-exit-truck-06.png",
+    "kind": "zone-bg",
+    "size": [
+      1280,
+      720
+    ],
+    "tags": [
+      "exit-truck",
+      "6"
+    ]
+  },
+  {
+    "file": "zones/exit-truck/zone-bg-exit-truck-07.png",
+    "kind": "zone-bg",
+    "size": [
+      1280,
+      720
+    ],
+    "tags": [
+      "exit-truck",
+      "7"
+    ]
+  },
+  {
+    "file": "zones/exit-truck/zone-bg-exit-truck-08.png",
+    "kind": "zone-bg",
+    "size": [
+      1280,
+      720
+    ],
+    "tags": [
+      "exit-truck",
+      "8"
+    ]
+  },
+  {
+    "file": "zones/exit-truck/zone-bg-exit-truck-09.png",
+    "kind": "zone-bg",
+    "size": [
+      1280,
+      720
+    ],
+    "tags": [
+      "exit-truck",
+      "9"
+    ]
+  },
+  {
+    "file": "zones/parrot-corner/zone-bg-parrot-corner-00.png",
+    "kind": "zone-bg",
+    "size": [
+      1280,
+      720
+    ],
+    "tags": [
+      "parrot-corner",
+      "0"
+    ]
+  },
+  {
+    "file": "zones/parrot-corner/zone-bg-parrot-corner-01.png",
+    "kind": "zone-bg",
+    "size": [
+      1280,
+      720
+    ],
+    "tags": [
+      "parrot-corner",
+      "1"
+    ]
+  },
+  {
+    "file": "zones/parrot-corner/zone-bg-parrot-corner-02.png",
+    "kind": "zone-bg",
+    "size": [
+      1280,
+      720
+    ],
+    "tags": [
+      "parrot-corner",
+      "2"
+    ]
+  },
+  {
+    "file": "zones/parrot-corner/zone-bg-parrot-corner-03.png",
+    "kind": "zone-bg",
+    "size": [
+      1280,
+      720
+    ],
+    "tags": [
+      "parrot-corner",
+      "3"
+    ]
+  },
+  {
+    "file": "zones/parrot-corner/zone-bg-parrot-corner-04.png",
+    "kind": "zone-bg",
+    "size": [
+      1280,
+      720
+    ],
+    "tags": [
+      "parrot-corner",
+      "4"
+    ]
+  },
+  {
+    "file": "zones/parrot-corner/zone-bg-parrot-corner-05.png",
+    "kind": "zone-bg",
+    "size": [
+      1280,
+      720
+    ],
+    "tags": [
+      "parrot-corner",
+      "5"
+    ]
+  },
+  {
+    "file": "zones/parrot-corner/zone-bg-parrot-corner-06.png",
+    "kind": "zone-bg",
+    "size": [
+      1280,
+      720
+    ],
+    "tags": [
+      "parrot-corner",
+      "6"
+    ]
+  },
+  {
+    "file": "zones/parrot-corner/zone-bg-parrot-corner-07.png",
+    "kind": "zone-bg",
+    "size": [
+      1280,
+      720
+    ],
+    "tags": [
+      "parrot-corner",
+      "7"
+    ]
+  },
+  {
+    "file": "zones/parrot-corner/zone-bg-parrot-corner-08.png",
+    "kind": "zone-bg",
+    "size": [
+      1280,
+      720
+    ],
+    "tags": [
+      "parrot-corner",
+      "8"
+    ]
+  },
+  {
+    "file": "zones/parrot-corner/zone-bg-parrot-corner-09.png",
+    "kind": "zone-bg",
+    "size": [
+      1280,
+      720
+    ],
+    "tags": [
+      "parrot-corner",
+      "9"
+    ]
+  },
+  {
+    "file": "zones/domino-aisle/zone-bg-domino-aisle-00.png",
+    "kind": "zone-bg",
+    "size": [
+      1280,
+      720
+    ],
+    "tags": [
+      "domino-aisle",
+      "0"
+    ]
+  },
+  {
+    "file": "zones/domino-aisle/zone-bg-domino-aisle-01.png",
+    "kind": "zone-bg",
+    "size": [
+      1280,
+      720
+    ],
+    "tags": [
+      "domino-aisle",
+      "1"
+    ]
+  },
+  {
+    "file": "zones/domino-aisle/zone-bg-domino-aisle-02.png",
+    "kind": "zone-bg",
+    "size": [
+      1280,
+      720
+    ],
+    "tags": [
+      "domino-aisle",
+      "2"
+    ]
+  },
+  {
+    "file": "zones/domino-aisle/zone-bg-domino-aisle-03.png",
+    "kind": "zone-bg",
+    "size": [
+      1280,
+      720
+    ],
+    "tags": [
+      "domino-aisle",
+      "3"
+    ]
+  },
+  {
+    "file": "zones/domino-aisle/zone-bg-domino-aisle-04.png",
+    "kind": "zone-bg",
+    "size": [
+      1280,
+      720
+    ],
+    "tags": [
+      "domino-aisle",
+      "4"
+    ]
+  },
+  {
+    "file": "zones/domino-aisle/zone-bg-domino-aisle-05.png",
+    "kind": "zone-bg",
+    "size": [
+      1280,
+      720
+    ],
+    "tags": [
+      "domino-aisle",
+      "5"
+    ]
+  },
+  {
+    "file": "zones/domino-aisle/zone-bg-domino-aisle-06.png",
+    "kind": "zone-bg",
+    "size": [
+      1280,
+      720
+    ],
+    "tags": [
+      "domino-aisle",
+      "6"
+    ]
+  },
+  {
+    "file": "zones/domino-aisle/zone-bg-domino-aisle-07.png",
+    "kind": "zone-bg",
+    "size": [
+      1280,
+      720
+    ],
+    "tags": [
+      "domino-aisle",
+      "7"
+    ]
+  },
+  {
+    "file": "zones/domino-aisle/zone-bg-domino-aisle-08.png",
+    "kind": "zone-bg",
+    "size": [
+      1280,
+      720
+    ],
+    "tags": [
+      "domino-aisle",
+      "8"
+    ]
+  },
+  {
+    "file": "zones/domino-aisle/zone-bg-domino-aisle-09.png",
+    "kind": "zone-bg",
+    "size": [
+      1280,
+      720
+    ],
+    "tags": [
+      "domino-aisle",
+      "9"
+    ]
+  },
+  {
+    "file": "zones/quiet-office/zone-bg-quiet-office-00.png",
+    "kind": "zone-bg",
+    "size": [
+      1280,
+      720
+    ],
+    "tags": [
+      "quiet-office",
+      "0"
+    ]
+  },
+  {
+    "file": "zones/quiet-office/zone-bg-quiet-office-01.png",
+    "kind": "zone-bg",
+    "size": [
+      1280,
+      720
+    ],
+    "tags": [
+      "quiet-office",
+      "1"
+    ]
+  },
+  {
+    "file": "zones/quiet-office/zone-bg-quiet-office-02.png",
+    "kind": "zone-bg",
+    "size": [
+      1280,
+      720
+    ],
+    "tags": [
+      "quiet-office",
+      "2"
+    ]
+  },
+  {
+    "file": "zones/quiet-office/zone-bg-quiet-office-03.png",
+    "kind": "zone-bg",
+    "size": [
+      1280,
+      720
+    ],
+    "tags": [
+      "quiet-office",
+      "3"
+    ]
+  },
+  {
+    "file": "zones/quiet-office/zone-bg-quiet-office-04.png",
+    "kind": "zone-bg",
+    "size": [
+      1280,
+      720
+    ],
+    "tags": [
+      "quiet-office",
+      "4"
+    ]
+  },
+  {
+    "file": "zones/quiet-office/zone-bg-quiet-office-05.png",
+    "kind": "zone-bg",
+    "size": [
+      1280,
+      720
+    ],
+    "tags": [
+      "quiet-office",
+      "5"
+    ]
+  },
+  {
+    "file": "zones/quiet-office/zone-bg-quiet-office-06.png",
+    "kind": "zone-bg",
+    "size": [
+      1280,
+      720
+    ],
+    "tags": [
+      "quiet-office",
+      "6"
+    ]
+  },
+  {
+    "file": "zones/quiet-office/zone-bg-quiet-office-07.png",
+    "kind": "zone-bg",
+    "size": [
+      1280,
+      720
+    ],
+    "tags": [
+      "quiet-office",
+      "7"
+    ]
+  },
+  {
+    "file": "zones/quiet-office/zone-bg-quiet-office-08.png",
+    "kind": "zone-bg",
+    "size": [
+      1280,
+      720
+    ],
+    "tags": [
+      "quiet-office",
+      "8"
+    ]
+  },
+  {
+    "file": "zones/quiet-office/zone-bg-quiet-office-09.png",
+    "kind": "zone-bg",
+    "size": [
+      1280,
+      720
+    ],
+    "tags": [
+      "quiet-office",
+      "9"
+    ]
+  },
+  {
+    "file": "tileable/neutral/tile-floor-neutral-00.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "neutral",
+      "0"
+    ]
+  },
+  {
+    "file": "tileable/neutral/tile-floor-neutral-01.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "neutral",
+      "1"
+    ]
+  },
+  {
+    "file": "tileable/neutral/tile-floor-neutral-02.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "neutral",
+      "2"
+    ]
+  },
+  {
+    "file": "tileable/neutral/tile-floor-neutral-03.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "neutral",
+      "3"
+    ]
+  },
+  {
+    "file": "tileable/neutral/tile-floor-neutral-04.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "neutral",
+      "4"
+    ]
+  },
+  {
+    "file": "tileable/neutral/tile-floor-neutral-05.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "neutral",
+      "5"
+    ]
+  },
+  {
+    "file": "tileable/neutral/tile-floor-neutral-06.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "neutral",
+      "6"
+    ]
+  },
+  {
+    "file": "tileable/neutral/tile-floor-neutral-07.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "neutral",
+      "7"
+    ]
+  },
+  {
+    "file": "tileable/neutral/tile-floor-neutral-08.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "neutral",
+      "8"
+    ]
+  },
+  {
+    "file": "tileable/neutral/tile-floor-neutral-09.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "neutral",
+      "9"
+    ]
+  },
+  {
+    "file": "tileable/neutral/tile-floor-neutral-10.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "neutral",
+      "10"
+    ]
+  },
+  {
+    "file": "tileable/neutral/tile-floor-neutral-11.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "neutral",
+      "11"
+    ]
+  },
+  {
+    "file": "tileable/neutral/tile-floor-neutral-12.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "neutral",
+      "12"
+    ]
+  },
+  {
+    "file": "tileable/neutral/tile-floor-neutral-13.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "neutral",
+      "13"
+    ]
+  },
+  {
+    "file": "tileable/neutral/tile-floor-neutral-14.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "neutral",
+      "14"
+    ]
+  },
+  {
+    "file": "tileable/neutral/tile-floor-neutral-15.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "neutral",
+      "15"
+    ]
+  },
+  {
+    "file": "tileable/neutral/tile-floor-neutral-16.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "neutral",
+      "16"
+    ]
+  },
+  {
+    "file": "tileable/neutral/tile-floor-neutral-17.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "neutral",
+      "17"
+    ]
+  },
+  {
+    "file": "tileable/neutral/tile-floor-neutral-18.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "neutral",
+      "18"
+    ]
+  },
+  {
+    "file": "tileable/neutral/tile-floor-neutral-19.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "neutral",
+      "19"
+    ]
+  },
+  {
+    "file": "tileable/neutral/tile-floor-neutral-20.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "neutral",
+      "20"
+    ]
+  },
+  {
+    "file": "tileable/neutral/tile-floor-neutral-21.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "neutral",
+      "21"
+    ]
+  },
+  {
+    "file": "tileable/neutral/tile-floor-neutral-22.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "neutral",
+      "22"
+    ]
+  },
+  {
+    "file": "tileable/neutral/tile-floor-neutral-23.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "neutral",
+      "23"
+    ]
+  },
+  {
+    "file": "tileable/warm/tile-floor-warm-00.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "warm",
+      "0"
+    ]
+  },
+  {
+    "file": "tileable/warm/tile-floor-warm-01.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "warm",
+      "1"
+    ]
+  },
+  {
+    "file": "tileable/warm/tile-floor-warm-02.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "warm",
+      "2"
+    ]
+  },
+  {
+    "file": "tileable/warm/tile-floor-warm-03.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "warm",
+      "3"
+    ]
+  },
+  {
+    "file": "tileable/warm/tile-floor-warm-04.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "warm",
+      "4"
+    ]
+  },
+  {
+    "file": "tileable/warm/tile-floor-warm-05.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "warm",
+      "5"
+    ]
+  },
+  {
+    "file": "tileable/warm/tile-floor-warm-06.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "warm",
+      "6"
+    ]
+  },
+  {
+    "file": "tileable/warm/tile-floor-warm-07.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "warm",
+      "7"
+    ]
+  },
+  {
+    "file": "tileable/warm/tile-floor-warm-08.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "warm",
+      "8"
+    ]
+  },
+  {
+    "file": "tileable/warm/tile-floor-warm-09.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "warm",
+      "9"
+    ]
+  },
+  {
+    "file": "tileable/warm/tile-floor-warm-10.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "warm",
+      "10"
+    ]
+  },
+  {
+    "file": "tileable/warm/tile-floor-warm-11.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "warm",
+      "11"
+    ]
+  },
+  {
+    "file": "tileable/warm/tile-floor-warm-12.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "warm",
+      "12"
+    ]
+  },
+  {
+    "file": "tileable/warm/tile-floor-warm-13.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "warm",
+      "13"
+    ]
+  },
+  {
+    "file": "tileable/warm/tile-floor-warm-14.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "warm",
+      "14"
+    ]
+  },
+  {
+    "file": "tileable/warm/tile-floor-warm-15.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "warm",
+      "15"
+    ]
+  },
+  {
+    "file": "tileable/warm/tile-floor-warm-16.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "warm",
+      "16"
+    ]
+  },
+  {
+    "file": "tileable/warm/tile-floor-warm-17.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "warm",
+      "17"
+    ]
+  },
+  {
+    "file": "tileable/warm/tile-floor-warm-18.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "warm",
+      "18"
+    ]
+  },
+  {
+    "file": "tileable/warm/tile-floor-warm-19.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "warm",
+      "19"
+    ]
+  },
+  {
+    "file": "tileable/warm/tile-floor-warm-20.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "warm",
+      "20"
+    ]
+  },
+  {
+    "file": "tileable/warm/tile-floor-warm-21.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "warm",
+      "21"
+    ]
+  },
+  {
+    "file": "tileable/warm/tile-floor-warm-22.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "warm",
+      "22"
+    ]
+  },
+  {
+    "file": "tileable/warm/tile-floor-warm-23.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "warm",
+      "23"
+    ]
+  },
+  {
+    "file": "tileable/rare/tile-floor-rare-00.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "rare",
+      "0"
+    ]
+  },
+  {
+    "file": "tileable/rare/tile-floor-rare-01.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "rare",
+      "1"
+    ]
+  },
+  {
+    "file": "tileable/rare/tile-floor-rare-02.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "rare",
+      "2"
+    ]
+  },
+  {
+    "file": "tileable/rare/tile-floor-rare-03.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "rare",
+      "3"
+    ]
+  },
+  {
+    "file": "tileable/rare/tile-floor-rare-04.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "rare",
+      "4"
+    ]
+  },
+  {
+    "file": "tileable/rare/tile-floor-rare-05.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "rare",
+      "5"
+    ]
+  },
+  {
+    "file": "tileable/rare/tile-floor-rare-06.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "rare",
+      "6"
+    ]
+  },
+  {
+    "file": "tileable/rare/tile-floor-rare-07.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "rare",
+      "7"
+    ]
+  },
+  {
+    "file": "tileable/rare/tile-floor-rare-08.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "rare",
+      "8"
+    ]
+  },
+  {
+    "file": "tileable/rare/tile-floor-rare-09.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "rare",
+      "9"
+    ]
+  },
+  {
+    "file": "tileable/rare/tile-floor-rare-10.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "rare",
+      "10"
+    ]
+  },
+  {
+    "file": "tileable/rare/tile-floor-rare-11.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "rare",
+      "11"
+    ]
+  },
+  {
+    "file": "tileable/rare/tile-floor-rare-12.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "rare",
+      "12"
+    ]
+  },
+  {
+    "file": "tileable/rare/tile-floor-rare-13.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "rare",
+      "13"
+    ]
+  },
+  {
+    "file": "tileable/rare/tile-floor-rare-14.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "rare",
+      "14"
+    ]
+  },
+  {
+    "file": "tileable/rare/tile-floor-rare-15.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "rare",
+      "15"
+    ]
+  },
+  {
+    "file": "tileable/rare/tile-floor-rare-16.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "rare",
+      "16"
+    ]
+  },
+  {
+    "file": "tileable/rare/tile-floor-rare-17.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "rare",
+      "17"
+    ]
+  },
+  {
+    "file": "tileable/rare/tile-floor-rare-18.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "rare",
+      "18"
+    ]
+  },
+  {
+    "file": "tileable/rare/tile-floor-rare-19.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "rare",
+      "19"
+    ]
+  },
+  {
+    "file": "tileable/rare/tile-floor-rare-20.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "rare",
+      "20"
+    ]
+  },
+  {
+    "file": "tileable/rare/tile-floor-rare-21.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "rare",
+      "21"
+    ]
+  },
+  {
+    "file": "tileable/rare/tile-floor-rare-22.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "rare",
+      "22"
+    ]
+  },
+  {
+    "file": "tileable/rare/tile-floor-rare-23.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "rare",
+      "23"
+    ]
+  },
+  {
+    "file": "tileable/exit/tile-floor-exit-00.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "exit",
+      "0"
+    ]
+  },
+  {
+    "file": "tileable/exit/tile-floor-exit-01.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "exit",
+      "1"
+    ]
+  },
+  {
+    "file": "tileable/exit/tile-floor-exit-02.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "exit",
+      "2"
+    ]
+  },
+  {
+    "file": "tileable/exit/tile-floor-exit-03.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "exit",
+      "3"
+    ]
+  },
+  {
+    "file": "tileable/exit/tile-floor-exit-04.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "exit",
+      "4"
+    ]
+  },
+  {
+    "file": "tileable/exit/tile-floor-exit-05.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "exit",
+      "5"
+    ]
+  },
+  {
+    "file": "tileable/exit/tile-floor-exit-06.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "exit",
+      "6"
+    ]
+  },
+  {
+    "file": "tileable/exit/tile-floor-exit-07.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "exit",
+      "7"
+    ]
+  },
+  {
+    "file": "tileable/exit/tile-floor-exit-08.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "exit",
+      "8"
+    ]
+  },
+  {
+    "file": "tileable/exit/tile-floor-exit-09.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "exit",
+      "9"
+    ]
+  },
+  {
+    "file": "tileable/exit/tile-floor-exit-10.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "exit",
+      "10"
+    ]
+  },
+  {
+    "file": "tileable/exit/tile-floor-exit-11.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "exit",
+      "11"
+    ]
+  },
+  {
+    "file": "tileable/exit/tile-floor-exit-12.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "exit",
+      "12"
+    ]
+  },
+  {
+    "file": "tileable/exit/tile-floor-exit-13.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "exit",
+      "13"
+    ]
+  },
+  {
+    "file": "tileable/exit/tile-floor-exit-14.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "exit",
+      "14"
+    ]
+  },
+  {
+    "file": "tileable/exit/tile-floor-exit-15.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "exit",
+      "15"
+    ]
+  },
+  {
+    "file": "tileable/exit/tile-floor-exit-16.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "exit",
+      "16"
+    ]
+  },
+  {
+    "file": "tileable/exit/tile-floor-exit-17.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "exit",
+      "17"
+    ]
+  },
+  {
+    "file": "tileable/exit/tile-floor-exit-18.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "exit",
+      "18"
+    ]
+  },
+  {
+    "file": "tileable/exit/tile-floor-exit-19.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "exit",
+      "19"
+    ]
+  },
+  {
+    "file": "tileable/exit/tile-floor-exit-20.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "exit",
+      "20"
+    ]
+  },
+  {
+    "file": "tileable/exit/tile-floor-exit-21.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "exit",
+      "21"
+    ]
+  },
+  {
+    "file": "tileable/exit/tile-floor-exit-22.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "exit",
+      "22"
+    ]
+  },
+  {
+    "file": "tileable/exit/tile-floor-exit-23.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "exit",
+      "23"
+    ]
+  },
+  {
+    "file": "tileable/entrance/tile-floor-entrance-00.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "entrance",
+      "0"
+    ]
+  },
+  {
+    "file": "tileable/entrance/tile-floor-entrance-01.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "entrance",
+      "1"
+    ]
+  },
+  {
+    "file": "tileable/entrance/tile-floor-entrance-02.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "entrance",
+      "2"
+    ]
+  },
+  {
+    "file": "tileable/entrance/tile-floor-entrance-03.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "entrance",
+      "3"
+    ]
+  },
+  {
+    "file": "tileable/entrance/tile-floor-entrance-04.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "entrance",
+      "4"
+    ]
+  },
+  {
+    "file": "tileable/entrance/tile-floor-entrance-05.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "entrance",
+      "5"
+    ]
+  },
+  {
+    "file": "tileable/entrance/tile-floor-entrance-06.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "entrance",
+      "6"
+    ]
+  },
+  {
+    "file": "tileable/entrance/tile-floor-entrance-07.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "entrance",
+      "7"
+    ]
+  },
+  {
+    "file": "tileable/entrance/tile-floor-entrance-08.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "entrance",
+      "8"
+    ]
+  },
+  {
+    "file": "tileable/entrance/tile-floor-entrance-09.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "entrance",
+      "9"
+    ]
+  },
+  {
+    "file": "tileable/entrance/tile-floor-entrance-10.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "entrance",
+      "10"
+    ]
+  },
+  {
+    "file": "tileable/entrance/tile-floor-entrance-11.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "entrance",
+      "11"
+    ]
+  },
+  {
+    "file": "tileable/entrance/tile-floor-entrance-12.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "entrance",
+      "12"
+    ]
+  },
+  {
+    "file": "tileable/entrance/tile-floor-entrance-13.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "entrance",
+      "13"
+    ]
+  },
+  {
+    "file": "tileable/entrance/tile-floor-entrance-14.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "entrance",
+      "14"
+    ]
+  },
+  {
+    "file": "tileable/entrance/tile-floor-entrance-15.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "entrance",
+      "15"
+    ]
+  },
+  {
+    "file": "tileable/entrance/tile-floor-entrance-16.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "entrance",
+      "16"
+    ]
+  },
+  {
+    "file": "tileable/entrance/tile-floor-entrance-17.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "entrance",
+      "17"
+    ]
+  },
+  {
+    "file": "tileable/entrance/tile-floor-entrance-18.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "entrance",
+      "18"
+    ]
+  },
+  {
+    "file": "tileable/entrance/tile-floor-entrance-19.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "entrance",
+      "19"
+    ]
+  },
+  {
+    "file": "tileable/entrance/tile-floor-entrance-20.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "entrance",
+      "20"
+    ]
+  },
+  {
+    "file": "tileable/entrance/tile-floor-entrance-21.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "entrance",
+      "21"
+    ]
+  },
+  {
+    "file": "tileable/entrance/tile-floor-entrance-22.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "entrance",
+      "22"
+    ]
+  },
+  {
+    "file": "tileable/entrance/tile-floor-entrance-23.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "entrance",
+      "23"
+    ]
+  },
+  {
+    "file": "tileable/danger/tile-floor-danger-00.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "danger",
+      "0"
+    ]
+  },
+  {
+    "file": "tileable/danger/tile-floor-danger-01.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "danger",
+      "1"
+    ]
+  },
+  {
+    "file": "tileable/danger/tile-floor-danger-02.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "danger",
+      "2"
+    ]
+  },
+  {
+    "file": "tileable/danger/tile-floor-danger-03.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "danger",
+      "3"
+    ]
+  },
+  {
+    "file": "tileable/danger/tile-floor-danger-04.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "danger",
+      "4"
+    ]
+  },
+  {
+    "file": "tileable/danger/tile-floor-danger-05.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "danger",
+      "5"
+    ]
+  },
+  {
+    "file": "tileable/danger/tile-floor-danger-06.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "danger",
+      "6"
+    ]
+  },
+  {
+    "file": "tileable/danger/tile-floor-danger-07.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "danger",
+      "7"
+    ]
+  },
+  {
+    "file": "tileable/danger/tile-floor-danger-08.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "danger",
+      "8"
+    ]
+  },
+  {
+    "file": "tileable/danger/tile-floor-danger-09.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "danger",
+      "9"
+    ]
+  },
+  {
+    "file": "tileable/danger/tile-floor-danger-10.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "danger",
+      "10"
+    ]
+  },
+  {
+    "file": "tileable/danger/tile-floor-danger-11.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "danger",
+      "11"
+    ]
+  },
+  {
+    "file": "tileable/danger/tile-floor-danger-12.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "danger",
+      "12"
+    ]
+  },
+  {
+    "file": "tileable/danger/tile-floor-danger-13.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "danger",
+      "13"
+    ]
+  },
+  {
+    "file": "tileable/danger/tile-floor-danger-14.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "danger",
+      "14"
+    ]
+  },
+  {
+    "file": "tileable/danger/tile-floor-danger-15.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "danger",
+      "15"
+    ]
+  },
+  {
+    "file": "tileable/danger/tile-floor-danger-16.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "danger",
+      "16"
+    ]
+  },
+  {
+    "file": "tileable/danger/tile-floor-danger-17.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "danger",
+      "17"
+    ]
+  },
+  {
+    "file": "tileable/danger/tile-floor-danger-18.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "danger",
+      "18"
+    ]
+  },
+  {
+    "file": "tileable/danger/tile-floor-danger-19.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "danger",
+      "19"
+    ]
+  },
+  {
+    "file": "tileable/danger/tile-floor-danger-20.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "danger",
+      "20"
+    ]
+  },
+  {
+    "file": "tileable/danger/tile-floor-danger-21.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "danger",
+      "21"
+    ]
+  },
+  {
+    "file": "tileable/danger/tile-floor-danger-22.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "danger",
+      "22"
+    ]
+  },
+  {
+    "file": "tileable/danger/tile-floor-danger-23.png",
+    "kind": "tileable-floor",
+    "size": [
+      256,
+      256
+    ],
+    "tags": [
+      "danger",
+      "23"
+    ]
+  },
+  {
+    "file": "overlays/warm-vignette/overlay-warm-vignette-00.png",
+    "kind": "background-overlay",
+    "size": [
+      1600,
+      900
+    ],
+    "tags": [
+      "warm-vignette",
+      "0"
+    ]
+  },
+  {
+    "file": "overlays/warm-vignette/overlay-warm-vignette-01.png",
+    "kind": "background-overlay",
+    "size": [
+      1600,
+      900
+    ],
+    "tags": [
+      "warm-vignette",
+      "1"
+    ]
+  },
+  {
+    "file": "overlays/warm-vignette/overlay-warm-vignette-02.png",
+    "kind": "background-overlay",
+    "size": [
+      1600,
+      900
+    ],
+    "tags": [
+      "warm-vignette",
+      "2"
+    ]
+  },
+  {
+    "file": "overlays/warm-vignette/overlay-warm-vignette-03.png",
+    "kind": "background-overlay",
+    "size": [
+      1600,
+      900
+    ],
+    "tags": [
+      "warm-vignette",
+      "3"
+    ]
+  },
+  {
+    "file": "overlays/warm-vignette/overlay-warm-vignette-04.png",
+    "kind": "background-overlay",
+    "size": [
+      1600,
+      900
+    ],
+    "tags": [
+      "warm-vignette",
+      "4"
+    ]
+  },
+  {
+    "file": "overlays/warm-vignette/overlay-warm-vignette-05.png",
+    "kind": "background-overlay",
+    "size": [
+      1600,
+      900
+    ],
+    "tags": [
+      "warm-vignette",
+      "5"
+    ]
+  },
+  {
+    "file": "overlays/warm-vignette/overlay-warm-vignette-06.png",
+    "kind": "background-overlay",
+    "size": [
+      1600,
+      900
+    ],
+    "tags": [
+      "warm-vignette",
+      "6"
+    ]
+  },
+  {
+    "file": "overlays/warm-vignette/overlay-warm-vignette-07.png",
+    "kind": "background-overlay",
+    "size": [
+      1600,
+      900
+    ],
+    "tags": [
+      "warm-vignette",
+      "7"
+    ]
+  },
+  {
+    "file": "overlays/warm-vignette/overlay-warm-vignette-08.png",
+    "kind": "background-overlay",
+    "size": [
+      1600,
+      900
+    ],
+    "tags": [
+      "warm-vignette",
+      "8"
+    ]
+  },
+  {
+    "file": "overlays/warm-vignette/overlay-warm-vignette-09.png",
+    "kind": "background-overlay",
+    "size": [
+      1600,
+      900
+    ],
+    "tags": [
+      "warm-vignette",
+      "9"
+    ]
+  },
+  {
+    "file": "overlays/warm-vignette/overlay-warm-vignette-10.png",
+    "kind": "background-overlay",
+    "size": [
+      1600,
+      900
+    ],
+    "tags": [
+      "warm-vignette",
+      "10"
+    ]
+  },
+  {
+    "file": "overlays/warm-vignette/overlay-warm-vignette-11.png",
+    "kind": "background-overlay",
+    "size": [
+      1600,
+      900
+    ],
+    "tags": [
+      "warm-vignette",
+      "11"
+    ]
+  },
+  {
+    "file": "overlays/warm-vignette/overlay-warm-vignette-12.png",
+    "kind": "background-overlay",
+    "size": [
+      1600,
+      900
+    ],
+    "tags": [
+      "warm-vignette",
+      "12"
+    ]
+  },
+  {
+    "file": "overlays/warm-vignette/overlay-warm-vignette-13.png",
+    "kind": "background-overlay",
+    "size": [
+      1600,
+      900
+    ],
+    "tags": [
+      "warm-vignette",
+      "13"
+    ]
+  },
+  {
+    "file": "overlays/warm-vignette/overlay-warm-vignette-14.png",
+    "kind": "background-overlay",
+    "size": [
+      1600,
+      900
+    ],
+    "tags": [
+      "warm-vignette",
+      "14"
+    ]
+  },
+  {
+    "file": "overlays/warm-vignette/overlay-warm-vignette-15.png",
+    "kind": "background-overlay",
+    "size": [
+      1600,
+      900
+    ],
+    "tags": [
+      "warm-vignette",
+      "15"
+    ]
+  },
+  {
+    "file": "overlays/cold-vignette/overlay-cold-vignette-00.png",
+    "kind": "background-overlay",
+    "size": [
+      1600,
+      900
+    ],
+    "tags": [
+      "cold-vignette",
+      "0"
+    ]
+  },
+  {
+    "file": "overlays/cold-vignette/overlay-cold-vignette-01.png",
+    "kind": "background-overlay",
+    "size": [
+      1600,
+      900
+    ],
+    "tags": [
+      "cold-vignette",
+      "1"
+    ]
+  },
+  {
+    "file": "overlays/cold-vignette/overlay-cold-vignette-02.png",
+    "kind": "background-overlay",
+    "size": [
+      1600,
+      900
+    ],
+    "tags": [
+      "cold-vignette",
+      "2"
+    ]
+  },
+  {
+    "file": "overlays/cold-vignette/overlay-cold-vignette-03.png",
+    "kind": "background-overlay",
+    "size": [
+      1600,
+      900
+    ],
+    "tags": [
+      "cold-vignette",
+      "3"
+    ]
+  },
+  {
+    "file": "overlays/cold-vignette/overlay-cold-vignette-04.png",
+    "kind": "background-overlay",
+    "size": [
+      1600,
+      900
+    ],
+    "tags": [
+      "cold-vignette",
+      "4"
+    ]
+  },
+  {
+    "file": "overlays/cold-vignette/overlay-cold-vignette-05.png",
+    "kind": "background-overlay",
+    "size": [
+      1600,
+      900
+    ],
+    "tags": [
+      "cold-vignette",
+      "5"
+    ]
+  },
+  {
+    "file": "overlays/cold-vignette/overlay-cold-vignette-06.png",
+    "kind": "background-overlay",
+    "size": [
+      1600,
+      900
+    ],
+    "tags": [
+      "cold-vignette",
+      "6"
+    ]
+  },
+  {
+    "file": "overlays/cold-vignette/overlay-cold-vignette-07.png",
+    "kind": "background-overlay",
+    "size": [
+      1600,
+      900
+    ],
+    "tags": [
+      "cold-vignette",
+      "7"
+    ]
+  },
+  {
+    "file": "overlays/cold-vignette/overlay-cold-vignette-08.png",
+    "kind": "background-overlay",
+    "size": [
+      1600,
+      900
+    ],
+    "tags": [
+      "cold-vignette",
+      "8"
+    ]
+  },
+  {
+    "file": "overlays/cold-vignette/overlay-cold-vignette-09.png",
+    "kind": "background-overlay",
+    "size": [
+      1600,
+      900
+    ],
+    "tags": [
+      "cold-vignette",
+      "9"
+    ]
+  },
+  {
+    "file": "overlays/cold-vignette/overlay-cold-vignette-10.png",
+    "kind": "background-overlay",
+    "size": [
+      1600,
+      900
+    ],
+    "tags": [
+      "cold-vignette",
+      "10"
+    ]
+  },
+  {
+    "file": "overlays/cold-vignette/overlay-cold-vignette-11.png",
+    "kind": "background-overlay",
+    "size": [
+      1600,
+      900
+    ],
+    "tags": [
+      "cold-vignette",
+      "11"
+    ]
+  },
+  {
+    "file": "overlays/cold-vignette/overlay-cold-vignette-12.png",
+    "kind": "background-overlay",
+    "size": [
+      1600,
+      900
+    ],
+    "tags": [
+      "cold-vignette",
+      "12"
+    ]
+  },
+  {
+    "file": "overlays/cold-vignette/overlay-cold-vignette-13.png",
+    "kind": "background-overlay",
+    "size": [
+      1600,
+      900
+    ],
+    "tags": [
+      "cold-vignette",
+      "13"
+    ]
+  },
+  {
+    "file": "overlays/cold-vignette/overlay-cold-vignette-14.png",
+    "kind": "background-overlay",
+    "size": [
+      1600,
+      900
+    ],
+    "tags": [
+      "cold-vignette",
+      "14"
+    ]
+  },
+  {
+    "file": "overlays/cold-vignette/overlay-cold-vignette-15.png",
+    "kind": "background-overlay",
+    "size": [
+      1600,
+      900
+    ],
+    "tags": [
+      "cold-vignette",
+      "15"
+    ]
+  },
+  {
+    "file": "overlays/danger-vignette/overlay-danger-vignette-00.png",
+    "kind": "background-overlay",
+    "size": [
+      1600,
+      900
+    ],
+    "tags": [
+      "danger-vignette",
+      "0"
+    ]
+  },
+  {
+    "file": "overlays/danger-vignette/overlay-danger-vignette-01.png",
+    "kind": "background-overlay",
+    "size": [
+      1600,
+      900
+    ],
+    "tags": [
+      "danger-vignette",
+      "1"
+    ]
+  },
+  {
+    "file": "overlays/danger-vignette/overlay-danger-vignette-02.png",
+    "kind": "background-overlay",
+    "size": [
+      1600,
+      900
+    ],
+    "tags": [
+      "danger-vignette",
+      "2"
+    ]
+  },
+  {
+    "file": "overlays/danger-vignette/overlay-danger-vignette-03.png",
+    "kind": "background-overlay",
+    "size": [
+      1600,
+      900
+    ],
+    "tags": [
+      "danger-vignette",
+      "3"
+    ]
+  },
+  {
+    "file": "overlays/danger-vignette/overlay-danger-vignette-04.png",
+    "kind": "background-overlay",
+    "size": [
+      1600,
+      900
+    ],
+    "tags": [
+      "danger-vignette",
+      "4"
+    ]
+  },
+  {
+    "file": "overlays/danger-vignette/overlay-danger-vignette-05.png",
+    "kind": "background-overlay",
+    "size": [
+      1600,
+      900
+    ],
+    "tags": [
+      "danger-vignette",
+      "5"
+    ]
+  },
+  {
+    "file": "overlays/danger-vignette/overlay-danger-vignette-06.png",
+    "kind": "background-overlay",
+    "size": [
+      1600,
+      900
+    ],
+    "tags": [
+      "danger-vignette",
+      "6"
+    ]
+  },
+  {
+    "file": "overlays/danger-vignette/overlay-danger-vignette-07.png",
+    "kind": "background-overlay",
+    "size": [
+      1600,
+      900
+    ],
+    "tags": [
+      "danger-vignette",
+      "7"
+    ]
+  },
+  {
+    "file": "overlays/danger-vignette/overlay-danger-vignette-08.png",
+    "kind": "background-overlay",
+    "size": [
+      1600,
+      900
+    ],
+    "tags": [
+      "danger-vignette",
+      "8"
+    ]
+  },
+  {
+    "file": "overlays/danger-vignette/overlay-danger-vignette-09.png",
+    "kind": "background-overlay",
+    "size": [
+      1600,
+      900
+    ],
+    "tags": [
+      "danger-vignette",
+      "9"
+    ]
+  },
+  {
+    "file": "overlays/danger-vignette/overlay-danger-vignette-10.png",
+    "kind": "background-overlay",
+    "size": [
+      1600,
+      900
+    ],
+    "tags": [
+      "danger-vignette",
+      "10"
+    ]
+  },
+  {
+    "file": "overlays/danger-vignette/overlay-danger-vignette-11.png",
+    "kind": "background-overlay",
+    "size": [
+      1600,
+      900
+    ],
+    "tags": [
+      "danger-vignette",
+      "11"
+    ]
+  },
+  {
+    "file": "overlays/danger-vignette/overlay-danger-vignette-12.png",
+    "kind": "background-overlay",
+    "size": [
+      1600,
+      900
+    ],
+    "tags": [
+      "danger-vignette",
+      "12"
+    ]
+  },
+  {
+    "file": "overlays/danger-vignette/overlay-danger-vignette-13.png",
+    "kind": "background-overlay",
+    "size": [
+      1600,
+      900
+    ],
+    "tags": [
+      "danger-vignette",
+      "13"
+    ]
+  },
+  {
+    "file": "overlays/danger-vignette/overlay-danger-vignette-14.png",
+    "kind": "background-overlay",
+    "size": [
+      1600,
+      900
+    ],
+    "tags": [
+      "danger-vignette",
+      "14"
+    ]
+  },
+  {
+    "file": "overlays/danger-vignette/overlay-danger-vignette-15.png",
+    "kind": "background-overlay",
+    "size": [
+      1600,
+      900
+    ],
+    "tags": [
+      "danger-vignette",
+      "15"
+    ]
+  },
+  {
+    "file": "overlays/noise-haze/overlay-noise-haze-00.png",
+    "kind": "background-overlay",
+    "size": [
+      1600,
+      900
+    ],
+    "tags": [
+      "noise-haze",
+      "0"
+    ]
+  },
+  {
+    "file": "overlays/noise-haze/overlay-noise-haze-01.png",
+    "kind": "background-overlay",
+    "size": [
+      1600,
+      900
+    ],
+    "tags": [
+      "noise-haze",
+      "1"
+    ]
+  },
+  {
+    "file": "overlays/noise-haze/overlay-noise-haze-02.png",
+    "kind": "background-overlay",
+    "size": [
+      1600,
+      900
+    ],
+    "tags": [
+      "noise-haze",
+      "2"
+    ]
+  },
+  {
+    "file": "overlays/noise-haze/overlay-noise-haze-03.png",
+    "kind": "background-overlay",
+    "size": [
+      1600,
+      900
+    ],
+    "tags": [
+      "noise-haze",
+      "3"
+    ]
+  },
+  {
+    "file": "overlays/noise-haze/overlay-noise-haze-04.png",
+    "kind": "background-overlay",
+    "size": [
+      1600,
+      900
+    ],
+    "tags": [
+      "noise-haze",
+      "4"
+    ]
+  },
+  {
+    "file": "overlays/noise-haze/overlay-noise-haze-05.png",
+    "kind": "background-overlay",
+    "size": [
+      1600,
+      900
+    ],
+    "tags": [
+      "noise-haze",
+      "5"
+    ]
+  },
+  {
+    "file": "overlays/noise-haze/overlay-noise-haze-06.png",
+    "kind": "background-overlay",
+    "size": [
+      1600,
+      900
+    ],
+    "tags": [
+      "noise-haze",
+      "6"
+    ]
+  },
+  {
+    "file": "overlays/noise-haze/overlay-noise-haze-07.png",
+    "kind": "background-overlay",
+    "size": [
+      1600,
+      900
+    ],
+    "tags": [
+      "noise-haze",
+      "7"
+    ]
+  },
+  {
+    "file": "overlays/noise-haze/overlay-noise-haze-08.png",
+    "kind": "background-overlay",
+    "size": [
+      1600,
+      900
+    ],
+    "tags": [
+      "noise-haze",
+      "8"
+    ]
+  },
+  {
+    "file": "overlays/noise-haze/overlay-noise-haze-09.png",
+    "kind": "background-overlay",
+    "size": [
+      1600,
+      900
+    ],
+    "tags": [
+      "noise-haze",
+      "9"
+    ]
+  },
+  {
+    "file": "overlays/noise-haze/overlay-noise-haze-10.png",
+    "kind": "background-overlay",
+    "size": [
+      1600,
+      900
+    ],
+    "tags": [
+      "noise-haze",
+      "10"
+    ]
+  },
+  {
+    "file": "overlays/noise-haze/overlay-noise-haze-11.png",
+    "kind": "background-overlay",
+    "size": [
+      1600,
+      900
+    ],
+    "tags": [
+      "noise-haze",
+      "11"
+    ]
+  },
+  {
+    "file": "overlays/noise-haze/overlay-noise-haze-12.png",
+    "kind": "background-overlay",
+    "size": [
+      1600,
+      900
+    ],
+    "tags": [
+      "noise-haze",
+      "12"
+    ]
+  },
+  {
+    "file": "overlays/noise-haze/overlay-noise-haze-13.png",
+    "kind": "background-overlay",
+    "size": [
+      1600,
+      900
+    ],
+    "tags": [
+      "noise-haze",
+      "13"
+    ]
+  },
+  {
+    "file": "overlays/noise-haze/overlay-noise-haze-14.png",
+    "kind": "background-overlay",
+    "size": [
+      1600,
+      900
+    ],
+    "tags": [
+      "noise-haze",
+      "14"
+    ]
+  },
+  {
+    "file": "overlays/noise-haze/overlay-noise-haze-15.png",
+    "kind": "background-overlay",
+    "size": [
+      1600,
+      900
+    ],
+    "tags": [
+      "noise-haze",
+      "15"
+    ]
+  },
+  {
+    "file": "overlays/window-light/overlay-window-light-00.png",
+    "kind": "background-overlay",
+    "size": [
+      1600,
+      900
+    ],
+    "tags": [
+      "window-light",
+      "0"
+    ]
+  },
+  {
+    "file": "overlays/window-light/overlay-window-light-01.png",
+    "kind": "background-overlay",
+    "size": [
+      1600,
+      900
+    ],
+    "tags": [
+      "window-light",
+      "1"
+    ]
+  },
+  {
+    "file": "overlays/window-light/overlay-window-light-02.png",
+    "kind": "background-overlay",
+    "size": [
+      1600,
+      900
+    ],
+    "tags": [
+      "window-light",
+      "2"
+    ]
+  },
+  {
+    "file": "overlays/window-light/overlay-window-light-03.png",
+    "kind": "background-overlay",
+    "size": [
+      1600,
+      900
+    ],
+    "tags": [
+      "window-light",
+      "3"
+    ]
+  },
+  {
+    "file": "overlays/window-light/overlay-window-light-04.png",
+    "kind": "background-overlay",
+    "size": [
+      1600,
+      900
+    ],
+    "tags": [
+      "window-light",
+      "4"
+    ]
+  },
+  {
+    "file": "overlays/window-light/overlay-window-light-05.png",
+    "kind": "background-overlay",
+    "size": [
+      1600,
+      900
+    ],
+    "tags": [
+      "window-light",
+      "5"
+    ]
+  },
+  {
+    "file": "overlays/window-light/overlay-window-light-06.png",
+    "kind": "background-overlay",
+    "size": [
+      1600,
+      900
+    ],
+    "tags": [
+      "window-light",
+      "6"
+    ]
+  },
+  {
+    "file": "overlays/window-light/overlay-window-light-07.png",
+    "kind": "background-overlay",
+    "size": [
+      1600,
+      900
+    ],
+    "tags": [
+      "window-light",
+      "7"
+    ]
+  },
+  {
+    "file": "overlays/window-light/overlay-window-light-08.png",
+    "kind": "background-overlay",
+    "size": [
+      1600,
+      900
+    ],
+    "tags": [
+      "window-light",
+      "8"
+    ]
+  },
+  {
+    "file": "overlays/window-light/overlay-window-light-09.png",
+    "kind": "background-overlay",
+    "size": [
+      1600,
+      900
+    ],
+    "tags": [
+      "window-light",
+      "9"
+    ]
+  },
+  {
+    "file": "overlays/window-light/overlay-window-light-10.png",
+    "kind": "background-overlay",
+    "size": [
+      1600,
+      900
+    ],
+    "tags": [
+      "window-light",
+      "10"
+    ]
+  },
+  {
+    "file": "overlays/window-light/overlay-window-light-11.png",
+    "kind": "background-overlay",
+    "size": [
+      1600,
+      900
+    ],
+    "tags": [
+      "window-light",
+      "11"
+    ]
+  },
+  {
+    "file": "overlays/window-light/overlay-window-light-12.png",
+    "kind": "background-overlay",
+    "size": [
+      1600,
+      900
+    ],
+    "tags": [
+      "window-light",
+      "12"
+    ]
+  },
+  {
+    "file": "overlays/window-light/overlay-window-light-13.png",
+    "kind": "background-overlay",
+    "size": [
+      1600,
+      900
+    ],
+    "tags": [
+      "window-light",
+      "13"
+    ]
+  },
+  {
+    "file": "overlays/window-light/overlay-window-light-14.png",
+    "kind": "background-overlay",
+    "size": [
+      1600,
+      900
+    ],
+    "tags": [
+      "window-light",
+      "14"
+    ]
+  },
+  {
+    "file": "overlays/window-light/overlay-window-light-15.png",
+    "kind": "background-overlay",
+    "size": [
+      1600,
+      900
+    ],
+    "tags": [
+      "window-light",
+      "15"
+    ]
+  },
+  {
+    "file": "scenic/title-library/scenic-title-library-00.png",
+    "kind": "scenic-bg",
+    "size": [
+      1920,
+      1080
+    ],
+    "tags": [
+      "title-library",
+      "0"
+    ]
+  },
+  {
+    "file": "scenic/title-library/scenic-title-library-01.png",
+    "kind": "scenic-bg",
+    "size": [
+      1920,
+      1080
+    ],
+    "tags": [
+      "title-library",
+      "1"
+    ]
+  },
+  {
+    "file": "scenic/title-library/scenic-title-library-02.png",
+    "kind": "scenic-bg",
+    "size": [
+      1920,
+      1080
+    ],
+    "tags": [
+      "title-library",
+      "2"
+    ]
+  },
+  {
+    "file": "scenic/title-library/scenic-title-library-03.png",
+    "kind": "scenic-bg",
+    "size": [
+      1920,
+      1080
+    ],
+    "tags": [
+      "title-library",
+      "3"
+    ]
+  },
+  {
+    "file": "scenic/title-library/scenic-title-library-04.png",
+    "kind": "scenic-bg",
+    "size": [
+      1920,
+      1080
+    ],
+    "tags": [
+      "title-library",
+      "4"
+    ]
+  },
+  {
+    "file": "scenic/title-library/scenic-title-library-05.png",
+    "kind": "scenic-bg",
+    "size": [
+      1920,
+      1080
+    ],
+    "tags": [
+      "title-library",
+      "5"
+    ]
+  },
+  {
+    "file": "scenic/title-library/scenic-title-library-06.png",
+    "kind": "scenic-bg",
+    "size": [
+      1920,
+      1080
+    ],
+    "tags": [
+      "title-library",
+      "6"
+    ]
+  },
+  {
+    "file": "scenic/title-library/scenic-title-library-07.png",
+    "kind": "scenic-bg",
+    "size": [
+      1920,
+      1080
+    ],
+    "tags": [
+      "title-library",
+      "7"
+    ]
+  },
+  {
+    "file": "scenic/calibration-stage/scenic-calibration-stage-00.png",
+    "kind": "scenic-bg",
+    "size": [
+      1920,
+      1080
+    ],
+    "tags": [
+      "calibration-stage",
+      "0"
+    ]
+  },
+  {
+    "file": "scenic/calibration-stage/scenic-calibration-stage-01.png",
+    "kind": "scenic-bg",
+    "size": [
+      1920,
+      1080
+    ],
+    "tags": [
+      "calibration-stage",
+      "1"
+    ]
+  },
+  {
+    "file": "scenic/calibration-stage/scenic-calibration-stage-02.png",
+    "kind": "scenic-bg",
+    "size": [
+      1920,
+      1080
+    ],
+    "tags": [
+      "calibration-stage",
+      "2"
+    ]
+  },
+  {
+    "file": "scenic/calibration-stage/scenic-calibration-stage-03.png",
+    "kind": "scenic-bg",
+    "size": [
+      1920,
+      1080
+    ],
+    "tags": [
+      "calibration-stage",
+      "3"
+    ]
+  },
+  {
+    "file": "scenic/calibration-stage/scenic-calibration-stage-04.png",
+    "kind": "scenic-bg",
+    "size": [
+      1920,
+      1080
+    ],
+    "tags": [
+      "calibration-stage",
+      "4"
+    ]
+  },
+  {
+    "file": "scenic/calibration-stage/scenic-calibration-stage-05.png",
+    "kind": "scenic-bg",
+    "size": [
+      1920,
+      1080
+    ],
+    "tags": [
+      "calibration-stage",
+      "5"
+    ]
+  },
+  {
+    "file": "scenic/calibration-stage/scenic-calibration-stage-06.png",
+    "kind": "scenic-bg",
+    "size": [
+      1920,
+      1080
+    ],
+    "tags": [
+      "calibration-stage",
+      "6"
+    ]
+  },
+  {
+    "file": "scenic/calibration-stage/scenic-calibration-stage-07.png",
+    "kind": "scenic-bg",
+    "size": [
+      1920,
+      1080
+    ],
+    "tags": [
+      "calibration-stage",
+      "7"
+    ]
+  },
+  {
+    "file": "scenic/run-summary/scenic-run-summary-00.png",
+    "kind": "scenic-bg",
+    "size": [
+      1920,
+      1080
+    ],
+    "tags": [
+      "run-summary",
+      "0"
+    ]
+  },
+  {
+    "file": "scenic/run-summary/scenic-run-summary-01.png",
+    "kind": "scenic-bg",
+    "size": [
+      1920,
+      1080
+    ],
+    "tags": [
+      "run-summary",
+      "1"
+    ]
+  },
+  {
+    "file": "scenic/run-summary/scenic-run-summary-02.png",
+    "kind": "scenic-bg",
+    "size": [
+      1920,
+      1080
+    ],
+    "tags": [
+      "run-summary",
+      "2"
+    ]
+  },
+  {
+    "file": "scenic/run-summary/scenic-run-summary-03.png",
+    "kind": "scenic-bg",
+    "size": [
+      1920,
+      1080
+    ],
+    "tags": [
+      "run-summary",
+      "3"
+    ]
+  },
+  {
+    "file": "scenic/run-summary/scenic-run-summary-04.png",
+    "kind": "scenic-bg",
+    "size": [
+      1920,
+      1080
+    ],
+    "tags": [
+      "run-summary",
+      "4"
+    ]
+  },
+  {
+    "file": "scenic/run-summary/scenic-run-summary-05.png",
+    "kind": "scenic-bg",
+    "size": [
+      1920,
+      1080
+    ],
+    "tags": [
+      "run-summary",
+      "5"
+    ]
+  },
+  {
+    "file": "scenic/run-summary/scenic-run-summary-06.png",
+    "kind": "scenic-bg",
+    "size": [
+      1920,
+      1080
+    ],
+    "tags": [
+      "run-summary",
+      "6"
+    ]
+  },
+  {
+    "file": "scenic/run-summary/scenic-run-summary-07.png",
+    "kind": "scenic-bg",
+    "size": [
+      1920,
+      1080
+    ],
+    "tags": [
+      "run-summary",
+      "7"
+    ]
+  },
+  {
+    "file": "scenic/survey-night/scenic-survey-night-00.png",
+    "kind": "scenic-bg",
+    "size": [
+      1920,
+      1080
+    ],
+    "tags": [
+      "survey-night",
+      "0"
+    ]
+  },
+  {
+    "file": "scenic/survey-night/scenic-survey-night-01.png",
+    "kind": "scenic-bg",
+    "size": [
+      1920,
+      1080
+    ],
+    "tags": [
+      "survey-night",
+      "1"
+    ]
+  },
+  {
+    "file": "scenic/survey-night/scenic-survey-night-02.png",
+    "kind": "scenic-bg",
+    "size": [
+      1920,
+      1080
+    ],
+    "tags": [
+      "survey-night",
+      "2"
+    ]
+  },
+  {
+    "file": "scenic/survey-night/scenic-survey-night-03.png",
+    "kind": "scenic-bg",
+    "size": [
+      1920,
+      1080
+    ],
+    "tags": [
+      "survey-night",
+      "3"
+    ]
+  },
+  {
+    "file": "scenic/survey-night/scenic-survey-night-04.png",
+    "kind": "scenic-bg",
+    "size": [
+      1920,
+      1080
+    ],
+    "tags": [
+      "survey-night",
+      "4"
+    ]
+  },
+  {
+    "file": "scenic/survey-night/scenic-survey-night-05.png",
+    "kind": "scenic-bg",
+    "size": [
+      1920,
+      1080
+    ],
+    "tags": [
+      "survey-night",
+      "5"
+    ]
+  },
+  {
+    "file": "scenic/survey-night/scenic-survey-night-06.png",
+    "kind": "scenic-bg",
+    "size": [
+      1920,
+      1080
+    ],
+    "tags": [
+      "survey-night",
+      "6"
+    ]
+  },
+  {
+    "file": "scenic/survey-night/scenic-survey-night-07.png",
+    "kind": "scenic-bg",
+    "size": [
+      1920,
+      1080
+    ],
+    "tags": [
+      "survey-night",
+      "7"
+    ]
+  },
+  {
+    "file": "scenic/admin-log-room/scenic-admin-log-room-00.png",
+    "kind": "scenic-bg",
+    "size": [
+      1920,
+      1080
+    ],
+    "tags": [
+      "admin-log-room",
+      "0"
+    ]
+  },
+  {
+    "file": "scenic/admin-log-room/scenic-admin-log-room-01.png",
+    "kind": "scenic-bg",
+    "size": [
+      1920,
+      1080
+    ],
+    "tags": [
+      "admin-log-room",
+      "1"
+    ]
+  },
+  {
+    "file": "scenic/admin-log-room/scenic-admin-log-room-02.png",
+    "kind": "scenic-bg",
+    "size": [
+      1920,
+      1080
+    ],
+    "tags": [
+      "admin-log-room",
+      "2"
+    ]
+  },
+  {
+    "file": "scenic/admin-log-room/scenic-admin-log-room-03.png",
+    "kind": "scenic-bg",
+    "size": [
+      1920,
+      1080
+    ],
+    "tags": [
+      "admin-log-room",
+      "3"
+    ]
+  },
+  {
+    "file": "scenic/admin-log-room/scenic-admin-log-room-04.png",
+    "kind": "scenic-bg",
+    "size": [
+      1920,
+      1080
+    ],
+    "tags": [
+      "admin-log-room",
+      "4"
+    ]
+  },
+  {
+    "file": "scenic/admin-log-room/scenic-admin-log-room-05.png",
+    "kind": "scenic-bg",
+    "size": [
+      1920,
+      1080
+    ],
+    "tags": [
+      "admin-log-room",
+      "5"
+    ]
+  },
+  {
+    "file": "scenic/admin-log-room/scenic-admin-log-room-06.png",
+    "kind": "scenic-bg",
+    "size": [
+      1920,
+      1080
+    ],
+    "tags": [
+      "admin-log-room",
+      "6"
+    ]
+  },
+  {
+    "file": "scenic/admin-log-room/scenic-admin-log-room-07.png",
+    "kind": "scenic-bg",
+    "size": [
+      1920,
+      1080
+    ],
+    "tags": [
+      "admin-log-room",
+      "7"
+    ]
+  },
+  {
+    "file": "scenic/disconnected-hallway/scenic-disconnected-hallway-00.png",
+    "kind": "scenic-bg",
+    "size": [
+      1920,
+      1080
+    ],
+    "tags": [
+      "disconnected-hallway",
+      "0"
+    ]
+  },
+  {
+    "file": "scenic/disconnected-hallway/scenic-disconnected-hallway-01.png",
+    "kind": "scenic-bg",
+    "size": [
+      1920,
+      1080
+    ],
+    "tags": [
+      "disconnected-hallway",
+      "1"
+    ]
+  },
+  {
+    "file": "scenic/disconnected-hallway/scenic-disconnected-hallway-02.png",
+    "kind": "scenic-bg",
+    "size": [
+      1920,
+      1080
+    ],
+    "tags": [
+      "disconnected-hallway",
+      "2"
+    ]
+  },
+  {
+    "file": "scenic/disconnected-hallway/scenic-disconnected-hallway-03.png",
+    "kind": "scenic-bg",
+    "size": [
+      1920,
+      1080
+    ],
+    "tags": [
+      "disconnected-hallway",
+      "3"
+    ]
+  },
+  {
+    "file": "scenic/disconnected-hallway/scenic-disconnected-hallway-04.png",
+    "kind": "scenic-bg",
+    "size": [
+      1920,
+      1080
+    ],
+    "tags": [
+      "disconnected-hallway",
+      "4"
+    ]
+  },
+  {
+    "file": "scenic/disconnected-hallway/scenic-disconnected-hallway-05.png",
+    "kind": "scenic-bg",
+    "size": [
+      1920,
+      1080
+    ],
+    "tags": [
+      "disconnected-hallway",
+      "5"
+    ]
+  },
+  {
+    "file": "scenic/disconnected-hallway/scenic-disconnected-hallway-06.png",
+    "kind": "scenic-bg",
+    "size": [
+      1920,
+      1080
+    ],
+    "tags": [
+      "disconnected-hallway",
+      "6"
+    ]
+  },
+  {
+    "file": "scenic/disconnected-hallway/scenic-disconnected-hallway-07.png",
+    "kind": "scenic-bg",
+    "size": [
+      1920,
+      1080
+    ],
+    "tags": [
+      "disconnected-hallway",
+      "7"
+    ]
+  },
+  {
+    "file": "docs/contact-full-map.png",
+    "kind": "contact-sheet",
+    "size": [
+      1200,
+      550
+    ],
+    "tags": [
+      "full-map"
+    ]
+  },
+  {
+    "file": "docs/contact-zones.png",
+    "kind": "contact-sheet",
+    "size": [
+      1200,
+      1100
+    ],
+    "tags": [
+      "zones"
+    ]
+  },
+  {
+    "file": "docs/contact-tileable.png",
+    "kind": "contact-sheet",
+    "size": [
+      1200,
+      1980
+    ],
+    "tags": [
+      "tileable"
+    ]
+  },
+  {
+    "file": "docs/contact-overlays.png",
+    "kind": "contact-sheet",
+    "size": [
+      1200,
+      1100
+    ],
+    "tags": [
+      "overlays"
+    ]
+  },
+  {
+    "file": "docs/contact-scenic.png",
+    "kind": "contact-sheet",
+    "size": [
+      1200,
+      660
+    ],
+    "tags": [
+      "scenic"
+    ]
+  }
+]

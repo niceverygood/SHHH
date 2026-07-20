@@ -1,11 +1,15 @@
-// Pure librarian AI: exactly two states (PATROL / INVESTIGATE), server-authoritative, no physics.
+// Pure librarian AI: PATROL / INVESTIGATE / CHASE, server-authoritative, no physics.
+// She glides between waypoints and toward sounds (no pathfinding — greybox tradeoff).
+// CHASE: she locks onto a player she can hear up close; going dead silent (below the hear
+// threshold for chaseLoseSec) is the only way to shake her — but silence barely moves you.
+// heat (rage): rises on new investigations and arrests, decays slowly, scales all her speeds.
 import type { GameConfig } from '../config';
 import type { Vec2 } from '../map';
-import { findNavigationPath } from './navigation';
+import type { LibMode } from '../protocol';
 import { effectiveLoudness } from './noise';
 
 export interface LibrarianState {
-  mode: 'PATROL' | 'INVESTIGATE';
+  mode: LibMode;
   x: number;
   y: number;
   targetWp: number; // patrol waypoint index
@@ -13,15 +17,27 @@ export interface LibrarianState {
   lingerRemain: number; // wait at investigated spot after arrival
   forgetRemain: number; // time since last heard sound until she gives up
   arrived: boolean;
-  path: Vec2[];
-  pathIndex: number;
-  navTarget: Vec2 | null;
+  heat: number; // 0..1 rage level
+  chaseTargetId: string | null;
+  chaseLostRemain: number; // time left before she loses a silent chase target
+  chaseFreezeRemain: number; // lock-on gasp: she stands still for a beat before pursuing
+  causeId: string | null; // who made the sound she's reacting to (attribution = comedy)
 }
 
 export interface HeardSound {
   x: number;
   y: number;
   loudness: number; // raw loudness at source (0..1)
+  by?: string; // emitting player id (attribution for the "whose fault" ticker)
+}
+
+// Player info the chase logic needs (positions are client-authoritative, relayed by the server).
+export interface ChaseCandidate {
+  id: string;
+  x: number;
+  y: number;
+  v: number;
+  arrested: boolean;
 }
 
 export function createLibrarian(waypoints: Vec2[]): LibrarianState {
@@ -34,9 +50,11 @@ export function createLibrarian(waypoints: Vec2[]): LibrarianState {
     lingerRemain: 0,
     forgetRemain: 0,
     arrived: false,
-    path: [],
-    pathIndex: 0,
-    navTarget: null,
+    heat: 0,
+    chaseTargetId: null,
+    chaseLostRemain: 0,
+    chaseFreezeRemain: 0,
+    causeId: null,
   };
 }
 
@@ -58,7 +76,35 @@ export function loudestHeard(
   return best;
 }
 
+// Speed multiplier at the current rage level.
+export function heatSpeedMult(heat: number, cfg: GameConfig): number {
+  return 1 + Math.min(1, Math.max(0, heat)) * cfg.librarian.heatSpeedBoost;
+}
+
+// Audible chase candidate: effective (distance-attenuated) voice loudness reaching her.
+function hearableTarget(
+  s: { x: number; y: number },
+  players: ChaseCandidate[],
+  cfg: GameConfig,
+): ChaseCandidate | null {
+  let best: ChaseCandidate | null = null;
+  let bestEff = 0;
+  for (const p of players) {
+    if (p.arrested) continue;
+    const eff = effectiveLoudness(p.v, Math.hypot(p.x - s.x, p.y - s.y), cfg);
+    if (eff >= cfg.librarian.chaseHearThreshold && eff > bestEff) {
+      bestEff = eff;
+      best = p;
+    }
+  }
+  return best;
+}
+
 const ARRIVE_DIST = 10;
+
+export interface LibrarianStepOpts {
+  heatFloor?: number; // finale: clamp heat up to at least this
+}
 
 export function librarianStep(
   s: LibrarianState,
@@ -67,31 +113,78 @@ export function librarianStep(
   cfg: GameConfig,
   waypoints: Vec2[],
   rng: () => number = Math.random,
+  players: ChaseCandidate[] = [],
+  opts: LibrarianStepOpts = {},
 ): LibrarianState {
-  const n: LibrarianState = { ...s, path: [...s.path] };
-  const heard = loudestHeard(s, sounds, cfg);
+  const n: LibrarianState = { ...s };
 
+  // rage decays slowly; the finale clamps it up so the last stretch is always spicy
+  n.heat = Math.max(0, n.heat - cfg.librarian.heatDecayPerSec * dtSec);
+  if (opts.heatFloor !== undefined) n.heat = Math.max(n.heat, Math.min(1, opts.heatFloor));
+  const mult = heatSpeedMult(n.heat, cfg);
+
+  // CHASE lock-on: any player she can hear up close snaps her onto them, from any mode
+  if (cfg.librarian.chaseEnabled && n.mode !== 'CHASE') {
+    const target = hearableTarget(n, players, cfg);
+    if (target) {
+      n.mode = 'CHASE';
+      n.chaseTargetId = target.id;
+      n.causeId = target.id;
+      n.chaseLostRemain = cfg.librarian.chaseLoseSec;
+      n.chaseFreezeRemain = cfg.librarian.chaseFreezeSec; // the gasp — target's escape head start
+      n.investigatePos = { x: target.x, y: target.y };
+      n.arrived = false;
+      n.heat = Math.min(1, n.heat + cfg.librarian.heatPerInvestigate); // a spotted prey enrages her
+    }
+  }
+
+  if (n.mode === 'CHASE') {
+    const target = players.find((p) => p.id === n.chaseTargetId);
+    if (!target || target.arrested) {
+      // target gone (arrested/left): cool down into INVESTIGATE at the last known spot
+      return dropChase(n, cfg);
+    }
+    const dist = Math.hypot(target.x - n.x, target.y - n.y);
+    const eff = effectiveLoudness(target.v, dist, cfg);
+    if (eff >= cfg.librarian.chaseHearThreshold) {
+      n.chaseLostRemain = cfg.librarian.chaseLoseSec;
+      n.investigatePos = { x: target.x, y: target.y }; // last known position
+    } else {
+      n.chaseLostRemain -= dtSec;
+      if (n.chaseLostRemain <= 0) return dropChase(n, cfg); // they went silent — trail lost
+    }
+    if (n.chaseFreezeRemain > 0) {
+      // lock-on gasp: she winds up before charging (still listening, not yet moving)
+      n.chaseFreezeRemain -= dtSec;
+      return n;
+    }
+    // pursue the live position while the trail is warm, else the last known one;
+    // heat scales her but the hard cap keeps max-rage chases escapable (comedy needs escapes)
+    const dest = n.chaseLostRemain >= cfg.librarian.chaseLoseSec ? target : n.investigatePos!;
+    const spd = Math.min(cfg.librarian.chaseSpeed * mult, cfg.librarian.chaseMaxSpeed);
+    moveToward(n, { x: dest.x, y: dest.y }, spd * dtSec);
+    return n;
+  }
+
+  const heard = loudestHeard(n, sounds, cfg);
   if (heard) {
     // any audible sound (re)targets the investigation — loudest wins upstream
+    if (n.mode === 'PATROL') n.heat = Math.min(1, n.heat + cfg.librarian.heatPerInvestigate);
     n.mode = 'INVESTIGATE';
     n.investigatePos = { x: heard.x, y: heard.y };
+    n.causeId = heard.by ?? n.causeId;
     n.forgetRemain = cfg.librarian.forgetSec;
     if (!s.arrived || s.investigatePos?.x !== heard.x || s.investigatePos?.y !== heard.y) {
       n.arrived = false;
       n.lingerRemain = cfg.librarian.lingerSec;
-    }
-    // Stay tighter than the 44px player+librarian contact distance so a slowly moving shouter
-    // cannot park just beyond arrest range while keeping an old investigation target alive.
-    if (!n.navTarget || Math.hypot(heard.x - n.navTarget.x, heard.y - n.navTarget.y) >= 28) {
-      setNavigationTarget(n, heard);
     }
   }
 
   if (n.mode === 'INVESTIGATE' && n.investigatePos) {
     n.forgetRemain -= dtSec;
     if (!n.arrived) {
-      const remaining = moveAlongPath(n, n.investigatePos, cfg.librarian.investigateSpeed * dtSec);
-      if (remaining <= ARRIVE_DIST) {
+      const moved = moveToward(n, n.investigatePos, cfg.librarian.investigateSpeed * mult * dtSec);
+      if (moved <= ARRIVE_DIST) {
         n.arrived = true;
         n.lingerRemain = cfg.librarian.lingerSec;
       }
@@ -102,48 +195,35 @@ export function librarianStep(
     if (n.arrived && n.lingerRemain <= 0 && n.forgetRemain <= 0) {
       n.mode = 'PATROL';
       n.investigatePos = null;
+      n.causeId = null;
       n.arrived = false;
       n.targetWp = nearestWaypoint(n, waypoints);
-      setNavigationTarget(n, waypoints[n.targetWp]);
     }
     return n;
   }
 
   // PATROL: random walk over the waypoint graph (outer ring + center cross)
   const wp = waypoints[n.targetWp];
-  if (!n.navTarget || n.navTarget.x !== wp.x || n.navTarget.y !== wp.y) setNavigationTarget(n, wp);
-  const remain = moveAlongPath(n, wp, cfg.librarian.patrolSpeed * dtSec);
+  const remain = moveToward(n, wp, cfg.librarian.patrolSpeed * mult * dtSec);
   if (remain <= ARRIVE_DIST) {
     let next = Math.floor(rng() * waypoints.length);
     if (next === n.targetWp) next = (next + 1) % waypoints.length;
     n.targetWp = next;
-    setNavigationTarget(n, waypoints[next]);
   }
   return n;
 }
 
-function setNavigationTarget(s: LibrarianState, target: Vec2): void {
-  s.path = findNavigationPath(s, target);
-  s.pathIndex = 0;
-  s.navTarget = { x: target.x, y: target.y };
-}
-
-function moveAlongPath(s: LibrarianState, fallbackTarget: Vec2, maxDist: number): number {
-  let budget = maxDist;
-  while (budget > 0 && s.pathIndex < s.path.length) {
-    const target = s.path[s.pathIndex];
-    const before = Math.hypot(target.x - s.x, target.y - s.y);
-    const remain = moveToward(s, target, budget);
-    budget -= Math.min(before, budget);
-    if (remain > 0) break;
-    s.pathIndex += 1;
-  }
-  if (s.pathIndex < s.path.length) {
-    const final = s.path.at(-1) ?? fallbackTarget;
-    return Math.hypot(final.x - s.x, final.y - s.y);
-  }
-  // The final node may be the closest reachable cell when a sound sits inside geometry.
-  return 0;
+// Chase over: she stalks to the last known position as a fresh investigation.
+function dropChase(n: LibrarianState, cfg: GameConfig): LibrarianState {
+  n.mode = 'INVESTIGATE';
+  n.chaseTargetId = null;
+  n.chaseLostRemain = 0;
+  n.chaseFreezeRemain = 0;
+  n.arrived = false;
+  n.lingerRemain = cfg.librarian.lingerSec;
+  n.forgetRemain = cfg.librarian.forgetSec;
+  if (!n.investigatePos) n.investigatePos = { x: n.x, y: n.y };
+  return n;
 }
 
 // Moves state toward target by maxDist; returns remaining distance after the move.
