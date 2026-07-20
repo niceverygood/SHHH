@@ -1,14 +1,19 @@
 // Keyboard input: WASD direction + Space anchor hold.
 export class Input {
   private keys = new Set<string>();
+  private target: Window;
+  private onKeyDown = (e: KeyboardEvent) => {
+    if (e.code === 'Space') e.preventDefault(); // avoid page scroll / button re-click
+    this.keys.add(e.code);
+  };
+  private onKeyUp = (e: KeyboardEvent) => this.keys.delete(e.code);
+  private onBlur = () => this.keys.clear();
 
   constructor(target: Window = window) {
-    target.addEventListener('keydown', (e) => {
-      if (e.code === 'Space') e.preventDefault(); // avoid page scroll / button re-click
-      this.keys.add(e.code);
-    });
-    target.addEventListener('keyup', (e) => this.keys.delete(e.code));
-    target.addEventListener('blur', () => this.keys.clear());
+    this.target = target;
+    target.addEventListener('keydown', this.onKeyDown);
+    target.addEventListener('keyup', this.onKeyUp);
+    target.addEventListener('blur', this.onBlur);
   }
 
   get dir(): { dx: number; dy: number } {
@@ -28,5 +33,12 @@ export class Input {
 
   isDown(code: string): boolean {
     return this.keys.has(code);
+  }
+
+  dispose(): void {
+    this.target.removeEventListener('keydown', this.onKeyDown);
+    this.target.removeEventListener('keyup', this.onKeyUp);
+    this.target.removeEventListener('blur', this.onBlur);
+    this.keys.clear();
   }
 }

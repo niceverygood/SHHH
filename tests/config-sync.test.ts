@@ -67,15 +67,6 @@ describe('live config tuning', () => {
     const still = await measureLibSpeed(host, 700);
     expect(still).toBeGreaterThan(200);
 
-    const room = server.rooms.rooms.get(host.code);
-    expect(room).toBeDefined();
-    guest.send({ t: 'botsShout', on: true });
-    await sleep(50);
-    expect(room?.botsShouting).toBe(false);
-    host.send({ t: 'botsShout', on: true });
-    await sleep(50);
-    expect(room?.botsShouting).toBe(true);
-
     host.close();
     guest.close();
   });

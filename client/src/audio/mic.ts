@@ -3,6 +3,11 @@
 import { stepSmoothed, normalizeVolume } from '../../../shared/logic/volume';
 import type { GameConfig } from '../../../shared/config';
 
+export interface MicDevice {
+  deviceId: string;
+  label: string;
+}
+
 export interface MicSource {
   readonly kind: 'real' | 'fake';
   start(): Promise<void>;
@@ -17,6 +22,17 @@ export interface MicSource {
   lastSpikeAtMs: number | null;
   // Raw audio stream for the parrot's local-only rolling buffer (null for FakeMic).
   getStreamNode(): { ctx: AudioContext; source: MediaStreamAudioSourceNode } | null;
+}
+
+export async function listAudioInputDevices(): Promise<MicDevice[]> {
+  if (!navigator.mediaDevices?.enumerateDevices) return [];
+  const devices = await navigator.mediaDevices.enumerateDevices();
+  return devices
+    .filter((device) => device.kind === 'audioinput')
+    .map((device, index) => ({
+      deviceId: device.deviceId,
+      label: device.label || `마이크 ${index + 1}`,
+    }));
 }
 
 export class RealMic implements MicSource {
@@ -34,33 +50,28 @@ export class RealMic implements MicSource {
   private buf = new Float32Array(new ArrayBuffer(2048 * 4));
   private wasQuiet = true;
 
+  constructor(private readonly deviceId = '') {}
+
   // Must be called from a user gesture (button click) so the AudioContext can start.
   async start(): Promise<void> {
     if (this.ctx) return;
-    // Create and resume synchronously inside the click gesture. Waiting for the permission prompt
-    // first can consume Chrome's transient user activation and leave the context suspended.
-    const ctx = new AudioContext();
-    this.ctx = ctx;
-    try {
-      await ctx.resume();
-      const stream = await navigator.mediaDevices.getUserMedia({
-        audio: {
-          echoCancellation: true,
-          noiseSuppression: false,
-          // autoGainControl MUST stay false: browser AGC would flatten the whisper/shout
-          // dynamic range that the entire game design depends on.
-          autoGainControl: false,
-        },
-      });
-      this.source = ctx.createMediaStreamSource(stream);
-      this.analyser = ctx.createAnalyser();
-      this.analyser.fftSize = 2048;
-      this.source.connect(this.analyser);
-    } catch (error) {
-      await ctx.close();
-      this.ctx = null;
-      throw error;
-    }
+    const audio: MediaTrackConstraints = {
+      echoCancellation: true,
+      noiseSuppression: false,
+      // autoGainControl MUST stay false: browser AGC would flatten the whisper/shout
+      // dynamic range that the entire game design depends on.
+      autoGainControl: false,
+    };
+    if (this.deviceId) audio.deviceId = { exact: this.deviceId };
+    const stream = await navigator.mediaDevices.getUserMedia({
+      audio,
+    });
+    this.ctx = new AudioContext();
+    await this.ctx.resume();
+    this.source = this.ctx.createMediaStreamSource(stream);
+    this.analyser = this.ctx.createAnalyser();
+    this.analyser.fftSize = 2048;
+    this.source.connect(this.analyser);
   }
 
   update(dtMs: number, cfg: GameConfig): number {
@@ -94,7 +105,6 @@ export const FAKE_SCRIPTS: Record<string, Array<{ durSec: number; v: number }>> 
     { durSec: 9999, v: 0 },
   ],
   // continuous talk-level wandering fuel
-  hummer: [{ durSec: 9999, v: 0.2 }],
   talker: [{ durSec: 9999, v: 0.5 }],
   shouter: [{ durSec: 9999, v: 0.9 }],
 };

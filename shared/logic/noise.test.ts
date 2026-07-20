@@ -5,10 +5,10 @@ import { defaultConfig as cfg } from '../config';
 
 describe('noiseRange', () => {
   it('hits the anchor points from the spec table', () => {
-    expect(noiseRange(cfg.band.whisper, cfg)).toBeCloseTo(250, 6);
-    expect(noiseRange(cfg.band.talk, cfg)).toBeCloseTo(400, 6);
-    expect(noiseRange(cfg.band.shout, cfg)).toBeCloseTo(1000, 6);
-    expect(noiseRange(1, cfg)).toBeCloseTo(1000, 6);
+    expect(noiseRange(cfg.band.whisper, cfg)).toBeCloseTo(140, 6);
+    expect(noiseRange(cfg.band.talk, cfg)).toBeCloseTo(380, 6);
+    expect(noiseRange(cfg.band.shout, cfg)).toBeCloseTo(950, 6);
+    expect(noiseRange(1, cfg)).toBeCloseTo(950, 6);
   });
   it('is zero at zero loudness and monotonic', () => {
     expect(noiseRange(0, cfg)).toBe(0);
@@ -24,13 +24,13 @@ describe('noiseRange', () => {
 describe('effectiveLoudness', () => {
   it('is full loudness at distance 0 and zero beyond range', () => {
     expect(effectiveLoudness(1, 0, cfg)).toBe(1);
-    expect(effectiveLoudness(1, 1000, cfg)).toBe(0);
+    expect(effectiveLoudness(1, 950, cfg)).toBe(0);
     expect(effectiveLoudness(1, 2000, cfg)).toBe(0);
   });
   it('attenuates linearly', () => {
-    expect(effectiveLoudness(1, 500, cfg)).toBeCloseTo(0.5, 6);
+    expect(effectiveLoudness(1, 475, cfg)).toBeCloseTo(0.5, 6);
   });
   it('quiet sounds are inaudible at moderate distance', () => {
-    expect(effectiveLoudness(0.1, 250, cfg)).toBe(0);
+    expect(effectiveLoudness(0.1, 200, cfg)).toBe(0);
   });
 });

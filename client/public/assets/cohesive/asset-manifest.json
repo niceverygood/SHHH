@@ -1,0 +1,4521 @@
+[
+  {
+    "file": "characters/players/player-cyan-up.png",
+    "kind": "player-direction",
+    "size": [
+      128,
+      128
+    ],
+    "tags": [
+      "cyan",
+      "up"
+    ]
+  },
+  {
+    "file": "characters/players/player-cyan-up-idle.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "cyan",
+      "up",
+      "idle"
+    ]
+  },
+  {
+    "file": "characters/players/player-cyan-up-silent.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "cyan",
+      "up",
+      "silent"
+    ]
+  },
+  {
+    "file": "characters/players/player-cyan-up-whisper.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "cyan",
+      "up",
+      "whisper"
+    ]
+  },
+  {
+    "file": "characters/players/player-cyan-up-talk.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "cyan",
+      "up",
+      "talk"
+    ]
+  },
+  {
+    "file": "characters/players/player-cyan-up-shout.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "cyan",
+      "up",
+      "shout"
+    ]
+  },
+  {
+    "file": "characters/players/player-cyan-up-anchored.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "cyan",
+      "up",
+      "anchored"
+    ]
+  },
+  {
+    "file": "characters/players/player-cyan-up-carrying.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "cyan",
+      "up",
+      "carrying"
+    ]
+  },
+  {
+    "file": "characters/players/player-cyan-up-grace.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "cyan",
+      "up",
+      "grace"
+    ]
+  },
+  {
+    "file": "characters/players/player-cyan-up-stunned.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "cyan",
+      "up",
+      "stunned"
+    ]
+  },
+  {
+    "file": "characters/players/player-cyan-up-thrown.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "cyan",
+      "up",
+      "thrown"
+    ]
+  },
+  {
+    "file": "characters/players/player-cyan-right.png",
+    "kind": "player-direction",
+    "size": [
+      128,
+      128
+    ],
+    "tags": [
+      "cyan",
+      "right"
+    ]
+  },
+  {
+    "file": "characters/players/player-cyan-right-idle.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "cyan",
+      "right",
+      "idle"
+    ]
+  },
+  {
+    "file": "characters/players/player-cyan-right-silent.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "cyan",
+      "right",
+      "silent"
+    ]
+  },
+  {
+    "file": "characters/players/player-cyan-right-whisper.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "cyan",
+      "right",
+      "whisper"
+    ]
+  },
+  {
+    "file": "characters/players/player-cyan-right-talk.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "cyan",
+      "right",
+      "talk"
+    ]
+  },
+  {
+    "file": "characters/players/player-cyan-right-shout.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "cyan",
+      "right",
+      "shout"
+    ]
+  },
+  {
+    "file": "characters/players/player-cyan-right-anchored.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "cyan",
+      "right",
+      "anchored"
+    ]
+  },
+  {
+    "file": "characters/players/player-cyan-right-carrying.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "cyan",
+      "right",
+      "carrying"
+    ]
+  },
+  {
+    "file": "characters/players/player-cyan-right-grace.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "cyan",
+      "right",
+      "grace"
+    ]
+  },
+  {
+    "file": "characters/players/player-cyan-right-stunned.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "cyan",
+      "right",
+      "stunned"
+    ]
+  },
+  {
+    "file": "characters/players/player-cyan-right-thrown.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "cyan",
+      "right",
+      "thrown"
+    ]
+  },
+  {
+    "file": "characters/players/player-cyan-down.png",
+    "kind": "player-direction",
+    "size": [
+      128,
+      128
+    ],
+    "tags": [
+      "cyan",
+      "down"
+    ]
+  },
+  {
+    "file": "characters/players/player-cyan-down-idle.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "cyan",
+      "down",
+      "idle"
+    ]
+  },
+  {
+    "file": "characters/players/player-cyan-down-silent.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "cyan",
+      "down",
+      "silent"
+    ]
+  },
+  {
+    "file": "characters/players/player-cyan-down-whisper.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "cyan",
+      "down",
+      "whisper"
+    ]
+  },
+  {
+    "file": "characters/players/player-cyan-down-talk.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "cyan",
+      "down",
+      "talk"
+    ]
+  },
+  {
+    "file": "characters/players/player-cyan-down-shout.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "cyan",
+      "down",
+      "shout"
+    ]
+  },
+  {
+    "file": "characters/players/player-cyan-down-anchored.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "cyan",
+      "down",
+      "anchored"
+    ]
+  },
+  {
+    "file": "characters/players/player-cyan-down-carrying.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "cyan",
+      "down",
+      "carrying"
+    ]
+  },
+  {
+    "file": "characters/players/player-cyan-down-grace.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "cyan",
+      "down",
+      "grace"
+    ]
+  },
+  {
+    "file": "characters/players/player-cyan-down-stunned.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "cyan",
+      "down",
+      "stunned"
+    ]
+  },
+  {
+    "file": "characters/players/player-cyan-down-thrown.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "cyan",
+      "down",
+      "thrown"
+    ]
+  },
+  {
+    "file": "characters/players/player-cyan-left.png",
+    "kind": "player-direction",
+    "size": [
+      128,
+      128
+    ],
+    "tags": [
+      "cyan",
+      "left"
+    ]
+  },
+  {
+    "file": "characters/players/player-cyan-left-idle.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "cyan",
+      "left",
+      "idle"
+    ]
+  },
+  {
+    "file": "characters/players/player-cyan-left-silent.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "cyan",
+      "left",
+      "silent"
+    ]
+  },
+  {
+    "file": "characters/players/player-cyan-left-whisper.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "cyan",
+      "left",
+      "whisper"
+    ]
+  },
+  {
+    "file": "characters/players/player-cyan-left-talk.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "cyan",
+      "left",
+      "talk"
+    ]
+  },
+  {
+    "file": "characters/players/player-cyan-left-shout.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "cyan",
+      "left",
+      "shout"
+    ]
+  },
+  {
+    "file": "characters/players/player-cyan-left-anchored.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "cyan",
+      "left",
+      "anchored"
+    ]
+  },
+  {
+    "file": "characters/players/player-cyan-left-carrying.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "cyan",
+      "left",
+      "carrying"
+    ]
+  },
+  {
+    "file": "characters/players/player-cyan-left-grace.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "cyan",
+      "left",
+      "grace"
+    ]
+  },
+  {
+    "file": "characters/players/player-cyan-left-stunned.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "cyan",
+      "left",
+      "stunned"
+    ]
+  },
+  {
+    "file": "characters/players/player-cyan-left-thrown.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "cyan",
+      "left",
+      "thrown"
+    ]
+  },
+  {
+    "file": "characters/players/player-lime-up.png",
+    "kind": "player-direction",
+    "size": [
+      128,
+      128
+    ],
+    "tags": [
+      "lime",
+      "up"
+    ]
+  },
+  {
+    "file": "characters/players/player-lime-up-idle.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "lime",
+      "up",
+      "idle"
+    ]
+  },
+  {
+    "file": "characters/players/player-lime-up-silent.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "lime",
+      "up",
+      "silent"
+    ]
+  },
+  {
+    "file": "characters/players/player-lime-up-whisper.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "lime",
+      "up",
+      "whisper"
+    ]
+  },
+  {
+    "file": "characters/players/player-lime-up-talk.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "lime",
+      "up",
+      "talk"
+    ]
+  },
+  {
+    "file": "characters/players/player-lime-up-shout.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "lime",
+      "up",
+      "shout"
+    ]
+  },
+  {
+    "file": "characters/players/player-lime-up-anchored.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "lime",
+      "up",
+      "anchored"
+    ]
+  },
+  {
+    "file": "characters/players/player-lime-up-carrying.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "lime",
+      "up",
+      "carrying"
+    ]
+  },
+  {
+    "file": "characters/players/player-lime-up-grace.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "lime",
+      "up",
+      "grace"
+    ]
+  },
+  {
+    "file": "characters/players/player-lime-up-stunned.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "lime",
+      "up",
+      "stunned"
+    ]
+  },
+  {
+    "file": "characters/players/player-lime-up-thrown.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "lime",
+      "up",
+      "thrown"
+    ]
+  },
+  {
+    "file": "characters/players/player-lime-right.png",
+    "kind": "player-direction",
+    "size": [
+      128,
+      128
+    ],
+    "tags": [
+      "lime",
+      "right"
+    ]
+  },
+  {
+    "file": "characters/players/player-lime-right-idle.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "lime",
+      "right",
+      "idle"
+    ]
+  },
+  {
+    "file": "characters/players/player-lime-right-silent.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "lime",
+      "right",
+      "silent"
+    ]
+  },
+  {
+    "file": "characters/players/player-lime-right-whisper.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "lime",
+      "right",
+      "whisper"
+    ]
+  },
+  {
+    "file": "characters/players/player-lime-right-talk.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "lime",
+      "right",
+      "talk"
+    ]
+  },
+  {
+    "file": "characters/players/player-lime-right-shout.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "lime",
+      "right",
+      "shout"
+    ]
+  },
+  {
+    "file": "characters/players/player-lime-right-anchored.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "lime",
+      "right",
+      "anchored"
+    ]
+  },
+  {
+    "file": "characters/players/player-lime-right-carrying.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "lime",
+      "right",
+      "carrying"
+    ]
+  },
+  {
+    "file": "characters/players/player-lime-right-grace.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "lime",
+      "right",
+      "grace"
+    ]
+  },
+  {
+    "file": "characters/players/player-lime-right-stunned.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "lime",
+      "right",
+      "stunned"
+    ]
+  },
+  {
+    "file": "characters/players/player-lime-right-thrown.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "lime",
+      "right",
+      "thrown"
+    ]
+  },
+  {
+    "file": "characters/players/player-lime-down.png",
+    "kind": "player-direction",
+    "size": [
+      128,
+      128
+    ],
+    "tags": [
+      "lime",
+      "down"
+    ]
+  },
+  {
+    "file": "characters/players/player-lime-down-idle.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "lime",
+      "down",
+      "idle"
+    ]
+  },
+  {
+    "file": "characters/players/player-lime-down-silent.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "lime",
+      "down",
+      "silent"
+    ]
+  },
+  {
+    "file": "characters/players/player-lime-down-whisper.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "lime",
+      "down",
+      "whisper"
+    ]
+  },
+  {
+    "file": "characters/players/player-lime-down-talk.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "lime",
+      "down",
+      "talk"
+    ]
+  },
+  {
+    "file": "characters/players/player-lime-down-shout.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "lime",
+      "down",
+      "shout"
+    ]
+  },
+  {
+    "file": "characters/players/player-lime-down-anchored.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "lime",
+      "down",
+      "anchored"
+    ]
+  },
+  {
+    "file": "characters/players/player-lime-down-carrying.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "lime",
+      "down",
+      "carrying"
+    ]
+  },
+  {
+    "file": "characters/players/player-lime-down-grace.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "lime",
+      "down",
+      "grace"
+    ]
+  },
+  {
+    "file": "characters/players/player-lime-down-stunned.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "lime",
+      "down",
+      "stunned"
+    ]
+  },
+  {
+    "file": "characters/players/player-lime-down-thrown.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "lime",
+      "down",
+      "thrown"
+    ]
+  },
+  {
+    "file": "characters/players/player-lime-left.png",
+    "kind": "player-direction",
+    "size": [
+      128,
+      128
+    ],
+    "tags": [
+      "lime",
+      "left"
+    ]
+  },
+  {
+    "file": "characters/players/player-lime-left-idle.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "lime",
+      "left",
+      "idle"
+    ]
+  },
+  {
+    "file": "characters/players/player-lime-left-silent.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "lime",
+      "left",
+      "silent"
+    ]
+  },
+  {
+    "file": "characters/players/player-lime-left-whisper.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "lime",
+      "left",
+      "whisper"
+    ]
+  },
+  {
+    "file": "characters/players/player-lime-left-talk.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "lime",
+      "left",
+      "talk"
+    ]
+  },
+  {
+    "file": "characters/players/player-lime-left-shout.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "lime",
+      "left",
+      "shout"
+    ]
+  },
+  {
+    "file": "characters/players/player-lime-left-anchored.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "lime",
+      "left",
+      "anchored"
+    ]
+  },
+  {
+    "file": "characters/players/player-lime-left-carrying.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "lime",
+      "left",
+      "carrying"
+    ]
+  },
+  {
+    "file": "characters/players/player-lime-left-grace.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "lime",
+      "left",
+      "grace"
+    ]
+  },
+  {
+    "file": "characters/players/player-lime-left-stunned.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "lime",
+      "left",
+      "stunned"
+    ]
+  },
+  {
+    "file": "characters/players/player-lime-left-thrown.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "lime",
+      "left",
+      "thrown"
+    ]
+  },
+  {
+    "file": "characters/players/player-yellow-up.png",
+    "kind": "player-direction",
+    "size": [
+      128,
+      128
+    ],
+    "tags": [
+      "yellow",
+      "up"
+    ]
+  },
+  {
+    "file": "characters/players/player-yellow-up-idle.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "yellow",
+      "up",
+      "idle"
+    ]
+  },
+  {
+    "file": "characters/players/player-yellow-up-silent.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "yellow",
+      "up",
+      "silent"
+    ]
+  },
+  {
+    "file": "characters/players/player-yellow-up-whisper.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "yellow",
+      "up",
+      "whisper"
+    ]
+  },
+  {
+    "file": "characters/players/player-yellow-up-talk.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "yellow",
+      "up",
+      "talk"
+    ]
+  },
+  {
+    "file": "characters/players/player-yellow-up-shout.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "yellow",
+      "up",
+      "shout"
+    ]
+  },
+  {
+    "file": "characters/players/player-yellow-up-anchored.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "yellow",
+      "up",
+      "anchored"
+    ]
+  },
+  {
+    "file": "characters/players/player-yellow-up-carrying.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "yellow",
+      "up",
+      "carrying"
+    ]
+  },
+  {
+    "file": "characters/players/player-yellow-up-grace.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "yellow",
+      "up",
+      "grace"
+    ]
+  },
+  {
+    "file": "characters/players/player-yellow-up-stunned.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "yellow",
+      "up",
+      "stunned"
+    ]
+  },
+  {
+    "file": "characters/players/player-yellow-up-thrown.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "yellow",
+      "up",
+      "thrown"
+    ]
+  },
+  {
+    "file": "characters/players/player-yellow-right.png",
+    "kind": "player-direction",
+    "size": [
+      128,
+      128
+    ],
+    "tags": [
+      "yellow",
+      "right"
+    ]
+  },
+  {
+    "file": "characters/players/player-yellow-right-idle.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "yellow",
+      "right",
+      "idle"
+    ]
+  },
+  {
+    "file": "characters/players/player-yellow-right-silent.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "yellow",
+      "right",
+      "silent"
+    ]
+  },
+  {
+    "file": "characters/players/player-yellow-right-whisper.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "yellow",
+      "right",
+      "whisper"
+    ]
+  },
+  {
+    "file": "characters/players/player-yellow-right-talk.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "yellow",
+      "right",
+      "talk"
+    ]
+  },
+  {
+    "file": "characters/players/player-yellow-right-shout.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "yellow",
+      "right",
+      "shout"
+    ]
+  },
+  {
+    "file": "characters/players/player-yellow-right-anchored.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "yellow",
+      "right",
+      "anchored"
+    ]
+  },
+  {
+    "file": "characters/players/player-yellow-right-carrying.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "yellow",
+      "right",
+      "carrying"
+    ]
+  },
+  {
+    "file": "characters/players/player-yellow-right-grace.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "yellow",
+      "right",
+      "grace"
+    ]
+  },
+  {
+    "file": "characters/players/player-yellow-right-stunned.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "yellow",
+      "right",
+      "stunned"
+    ]
+  },
+  {
+    "file": "characters/players/player-yellow-right-thrown.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "yellow",
+      "right",
+      "thrown"
+    ]
+  },
+  {
+    "file": "characters/players/player-yellow-down.png",
+    "kind": "player-direction",
+    "size": [
+      128,
+      128
+    ],
+    "tags": [
+      "yellow",
+      "down"
+    ]
+  },
+  {
+    "file": "characters/players/player-yellow-down-idle.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "yellow",
+      "down",
+      "idle"
+    ]
+  },
+  {
+    "file": "characters/players/player-yellow-down-silent.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "yellow",
+      "down",
+      "silent"
+    ]
+  },
+  {
+    "file": "characters/players/player-yellow-down-whisper.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "yellow",
+      "down",
+      "whisper"
+    ]
+  },
+  {
+    "file": "characters/players/player-yellow-down-talk.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "yellow",
+      "down",
+      "talk"
+    ]
+  },
+  {
+    "file": "characters/players/player-yellow-down-shout.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "yellow",
+      "down",
+      "shout"
+    ]
+  },
+  {
+    "file": "characters/players/player-yellow-down-anchored.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "yellow",
+      "down",
+      "anchored"
+    ]
+  },
+  {
+    "file": "characters/players/player-yellow-down-carrying.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "yellow",
+      "down",
+      "carrying"
+    ]
+  },
+  {
+    "file": "characters/players/player-yellow-down-grace.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "yellow",
+      "down",
+      "grace"
+    ]
+  },
+  {
+    "file": "characters/players/player-yellow-down-stunned.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "yellow",
+      "down",
+      "stunned"
+    ]
+  },
+  {
+    "file": "characters/players/player-yellow-down-thrown.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "yellow",
+      "down",
+      "thrown"
+    ]
+  },
+  {
+    "file": "characters/players/player-yellow-left.png",
+    "kind": "player-direction",
+    "size": [
+      128,
+      128
+    ],
+    "tags": [
+      "yellow",
+      "left"
+    ]
+  },
+  {
+    "file": "characters/players/player-yellow-left-idle.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "yellow",
+      "left",
+      "idle"
+    ]
+  },
+  {
+    "file": "characters/players/player-yellow-left-silent.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "yellow",
+      "left",
+      "silent"
+    ]
+  },
+  {
+    "file": "characters/players/player-yellow-left-whisper.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "yellow",
+      "left",
+      "whisper"
+    ]
+  },
+  {
+    "file": "characters/players/player-yellow-left-talk.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "yellow",
+      "left",
+      "talk"
+    ]
+  },
+  {
+    "file": "characters/players/player-yellow-left-shout.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "yellow",
+      "left",
+      "shout"
+    ]
+  },
+  {
+    "file": "characters/players/player-yellow-left-anchored.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "yellow",
+      "left",
+      "anchored"
+    ]
+  },
+  {
+    "file": "characters/players/player-yellow-left-carrying.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "yellow",
+      "left",
+      "carrying"
+    ]
+  },
+  {
+    "file": "characters/players/player-yellow-left-grace.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "yellow",
+      "left",
+      "grace"
+    ]
+  },
+  {
+    "file": "characters/players/player-yellow-left-stunned.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "yellow",
+      "left",
+      "stunned"
+    ]
+  },
+  {
+    "file": "characters/players/player-yellow-left-thrown.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "yellow",
+      "left",
+      "thrown"
+    ]
+  },
+  {
+    "file": "characters/players/player-coral-up.png",
+    "kind": "player-direction",
+    "size": [
+      128,
+      128
+    ],
+    "tags": [
+      "coral",
+      "up"
+    ]
+  },
+  {
+    "file": "characters/players/player-coral-up-idle.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "coral",
+      "up",
+      "idle"
+    ]
+  },
+  {
+    "file": "characters/players/player-coral-up-silent.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "coral",
+      "up",
+      "silent"
+    ]
+  },
+  {
+    "file": "characters/players/player-coral-up-whisper.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "coral",
+      "up",
+      "whisper"
+    ]
+  },
+  {
+    "file": "characters/players/player-coral-up-talk.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "coral",
+      "up",
+      "talk"
+    ]
+  },
+  {
+    "file": "characters/players/player-coral-up-shout.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "coral",
+      "up",
+      "shout"
+    ]
+  },
+  {
+    "file": "characters/players/player-coral-up-anchored.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "coral",
+      "up",
+      "anchored"
+    ]
+  },
+  {
+    "file": "characters/players/player-coral-up-carrying.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "coral",
+      "up",
+      "carrying"
+    ]
+  },
+  {
+    "file": "characters/players/player-coral-up-grace.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "coral",
+      "up",
+      "grace"
+    ]
+  },
+  {
+    "file": "characters/players/player-coral-up-stunned.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "coral",
+      "up",
+      "stunned"
+    ]
+  },
+  {
+    "file": "characters/players/player-coral-up-thrown.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "coral",
+      "up",
+      "thrown"
+    ]
+  },
+  {
+    "file": "characters/players/player-coral-right.png",
+    "kind": "player-direction",
+    "size": [
+      128,
+      128
+    ],
+    "tags": [
+      "coral",
+      "right"
+    ]
+  },
+  {
+    "file": "characters/players/player-coral-right-idle.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "coral",
+      "right",
+      "idle"
+    ]
+  },
+  {
+    "file": "characters/players/player-coral-right-silent.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "coral",
+      "right",
+      "silent"
+    ]
+  },
+  {
+    "file": "characters/players/player-coral-right-whisper.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "coral",
+      "right",
+      "whisper"
+    ]
+  },
+  {
+    "file": "characters/players/player-coral-right-talk.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "coral",
+      "right",
+      "talk"
+    ]
+  },
+  {
+    "file": "characters/players/player-coral-right-shout.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "coral",
+      "right",
+      "shout"
+    ]
+  },
+  {
+    "file": "characters/players/player-coral-right-anchored.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "coral",
+      "right",
+      "anchored"
+    ]
+  },
+  {
+    "file": "characters/players/player-coral-right-carrying.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "coral",
+      "right",
+      "carrying"
+    ]
+  },
+  {
+    "file": "characters/players/player-coral-right-grace.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "coral",
+      "right",
+      "grace"
+    ]
+  },
+  {
+    "file": "characters/players/player-coral-right-stunned.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "coral",
+      "right",
+      "stunned"
+    ]
+  },
+  {
+    "file": "characters/players/player-coral-right-thrown.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "coral",
+      "right",
+      "thrown"
+    ]
+  },
+  {
+    "file": "characters/players/player-coral-down.png",
+    "kind": "player-direction",
+    "size": [
+      128,
+      128
+    ],
+    "tags": [
+      "coral",
+      "down"
+    ]
+  },
+  {
+    "file": "characters/players/player-coral-down-idle.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "coral",
+      "down",
+      "idle"
+    ]
+  },
+  {
+    "file": "characters/players/player-coral-down-silent.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "coral",
+      "down",
+      "silent"
+    ]
+  },
+  {
+    "file": "characters/players/player-coral-down-whisper.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "coral",
+      "down",
+      "whisper"
+    ]
+  },
+  {
+    "file": "characters/players/player-coral-down-talk.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "coral",
+      "down",
+      "talk"
+    ]
+  },
+  {
+    "file": "characters/players/player-coral-down-shout.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "coral",
+      "down",
+      "shout"
+    ]
+  },
+  {
+    "file": "characters/players/player-coral-down-anchored.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "coral",
+      "down",
+      "anchored"
+    ]
+  },
+  {
+    "file": "characters/players/player-coral-down-carrying.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "coral",
+      "down",
+      "carrying"
+    ]
+  },
+  {
+    "file": "characters/players/player-coral-down-grace.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "coral",
+      "down",
+      "grace"
+    ]
+  },
+  {
+    "file": "characters/players/player-coral-down-stunned.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "coral",
+      "down",
+      "stunned"
+    ]
+  },
+  {
+    "file": "characters/players/player-coral-down-thrown.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "coral",
+      "down",
+      "thrown"
+    ]
+  },
+  {
+    "file": "characters/players/player-coral-left.png",
+    "kind": "player-direction",
+    "size": [
+      128,
+      128
+    ],
+    "tags": [
+      "coral",
+      "left"
+    ]
+  },
+  {
+    "file": "characters/players/player-coral-left-idle.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "coral",
+      "left",
+      "idle"
+    ]
+  },
+  {
+    "file": "characters/players/player-coral-left-silent.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "coral",
+      "left",
+      "silent"
+    ]
+  },
+  {
+    "file": "characters/players/player-coral-left-whisper.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "coral",
+      "left",
+      "whisper"
+    ]
+  },
+  {
+    "file": "characters/players/player-coral-left-talk.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "coral",
+      "left",
+      "talk"
+    ]
+  },
+  {
+    "file": "characters/players/player-coral-left-shout.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "coral",
+      "left",
+      "shout"
+    ]
+  },
+  {
+    "file": "characters/players/player-coral-left-anchored.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "coral",
+      "left",
+      "anchored"
+    ]
+  },
+  {
+    "file": "characters/players/player-coral-left-carrying.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "coral",
+      "left",
+      "carrying"
+    ]
+  },
+  {
+    "file": "characters/players/player-coral-left-grace.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "coral",
+      "left",
+      "grace"
+    ]
+  },
+  {
+    "file": "characters/players/player-coral-left-stunned.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "coral",
+      "left",
+      "stunned"
+    ]
+  },
+  {
+    "file": "characters/players/player-coral-left-thrown.png",
+    "kind": "player-state",
+    "size": [
+      160,
+      160
+    ],
+    "tags": [
+      "coral",
+      "left",
+      "thrown"
+    ]
+  },
+  {
+    "file": "characters/bots/bot-cyan.png",
+    "kind": "bot",
+    "size": [
+      128,
+      128
+    ],
+    "tags": [
+      "cyan"
+    ]
+  },
+  {
+    "file": "characters/bots/bot-lime.png",
+    "kind": "bot",
+    "size": [
+      128,
+      128
+    ],
+    "tags": [
+      "lime"
+    ]
+  },
+  {
+    "file": "characters/bots/bot-yellow.png",
+    "kind": "bot",
+    "size": [
+      128,
+      128
+    ],
+    "tags": [
+      "yellow"
+    ]
+  },
+  {
+    "file": "characters/bots/bot-coral.png",
+    "kind": "bot",
+    "size": [
+      128,
+      128
+    ],
+    "tags": [
+      "coral"
+    ]
+  },
+  {
+    "file": "characters/librarian/miss-shhh-patrol.png",
+    "kind": "librarian-state",
+    "size": [
+      192,
+      192
+    ],
+    "tags": [
+      "patrol"
+    ]
+  },
+  {
+    "file": "characters/librarian/miss-shhh-investigate.png",
+    "kind": "librarian-state",
+    "size": [
+      192,
+      192
+    ],
+    "tags": [
+      "investigate"
+    ]
+  },
+  {
+    "file": "characters/librarian/miss-shhh-linger.png",
+    "kind": "librarian-state",
+    "size": [
+      192,
+      192
+    ],
+    "tags": [
+      "linger"
+    ]
+  },
+  {
+    "file": "characters/librarian/miss-shhh-arresting.png",
+    "kind": "librarian-state",
+    "size": [
+      192,
+      192
+    ],
+    "tags": [
+      "arresting"
+    ]
+  },
+  {
+    "file": "characters/librarian/miss-shhh-confused.png",
+    "kind": "librarian-state",
+    "size": [
+      192,
+      192
+    ],
+    "tags": [
+      "confused"
+    ]
+  },
+  {
+    "file": "characters/librarian/miss-shhh-shushing.png",
+    "kind": "librarian-state",
+    "size": [
+      192,
+      192
+    ],
+    "tags": [
+      "shushing"
+    ]
+  },
+  {
+    "file": "characters/librarian/miss-shhh-returning.png",
+    "kind": "librarian-state",
+    "size": [
+      192,
+      192
+    ],
+    "tags": [
+      "returning"
+    ]
+  },
+  {
+    "file": "characters/librarian/miss-shhh-idle.png",
+    "kind": "librarian-state",
+    "size": [
+      192,
+      192
+    ],
+    "tags": [
+      "idle"
+    ]
+  },
+  {
+    "file": "loot/book-01-idle.png",
+    "kind": "book",
+    "size": [
+      96,
+      96
+    ],
+    "tags": [
+      "idle"
+    ]
+  },
+  {
+    "file": "loot/book-01-held.png",
+    "kind": "book",
+    "size": [
+      96,
+      96
+    ],
+    "tags": [
+      "held"
+    ]
+  },
+  {
+    "file": "loot/book-01-loaded.png",
+    "kind": "book",
+    "size": [
+      96,
+      96
+    ],
+    "tags": [
+      "loaded"
+    ]
+  },
+  {
+    "file": "loot/book-01-dropped.png",
+    "kind": "book",
+    "size": [
+      96,
+      96
+    ],
+    "tags": [
+      "dropped"
+    ]
+  },
+  {
+    "file": "loot/book-02-idle.png",
+    "kind": "book",
+    "size": [
+      96,
+      96
+    ],
+    "tags": [
+      "idle"
+    ]
+  },
+  {
+    "file": "loot/book-02-held.png",
+    "kind": "book",
+    "size": [
+      96,
+      96
+    ],
+    "tags": [
+      "held"
+    ]
+  },
+  {
+    "file": "loot/book-02-loaded.png",
+    "kind": "book",
+    "size": [
+      96,
+      96
+    ],
+    "tags": [
+      "loaded"
+    ]
+  },
+  {
+    "file": "loot/book-02-dropped.png",
+    "kind": "book",
+    "size": [
+      96,
+      96
+    ],
+    "tags": [
+      "dropped"
+    ]
+  },
+  {
+    "file": "loot/book-03-idle.png",
+    "kind": "book",
+    "size": [
+      96,
+      96
+    ],
+    "tags": [
+      "idle"
+    ]
+  },
+  {
+    "file": "loot/book-03-held.png",
+    "kind": "book",
+    "size": [
+      96,
+      96
+    ],
+    "tags": [
+      "held"
+    ]
+  },
+  {
+    "file": "loot/book-03-loaded.png",
+    "kind": "book",
+    "size": [
+      96,
+      96
+    ],
+    "tags": [
+      "loaded"
+    ]
+  },
+  {
+    "file": "loot/book-03-dropped.png",
+    "kind": "book",
+    "size": [
+      96,
+      96
+    ],
+    "tags": [
+      "dropped"
+    ]
+  },
+  {
+    "file": "loot/book-04-idle.png",
+    "kind": "book",
+    "size": [
+      96,
+      96
+    ],
+    "tags": [
+      "idle"
+    ]
+  },
+  {
+    "file": "loot/book-04-held.png",
+    "kind": "book",
+    "size": [
+      96,
+      96
+    ],
+    "tags": [
+      "held"
+    ]
+  },
+  {
+    "file": "loot/book-04-loaded.png",
+    "kind": "book",
+    "size": [
+      96,
+      96
+    ],
+    "tags": [
+      "loaded"
+    ]
+  },
+  {
+    "file": "loot/book-04-dropped.png",
+    "kind": "book",
+    "size": [
+      96,
+      96
+    ],
+    "tags": [
+      "dropped"
+    ]
+  },
+  {
+    "file": "loot/book-05-idle.png",
+    "kind": "book",
+    "size": [
+      96,
+      96
+    ],
+    "tags": [
+      "idle"
+    ]
+  },
+  {
+    "file": "loot/book-05-held.png",
+    "kind": "book",
+    "size": [
+      96,
+      96
+    ],
+    "tags": [
+      "held"
+    ]
+  },
+  {
+    "file": "loot/book-05-loaded.png",
+    "kind": "book",
+    "size": [
+      96,
+      96
+    ],
+    "tags": [
+      "loaded"
+    ]
+  },
+  {
+    "file": "loot/book-05-dropped.png",
+    "kind": "book",
+    "size": [
+      96,
+      96
+    ],
+    "tags": [
+      "dropped"
+    ]
+  },
+  {
+    "file": "loot/book-06-idle.png",
+    "kind": "book",
+    "size": [
+      96,
+      96
+    ],
+    "tags": [
+      "idle"
+    ]
+  },
+  {
+    "file": "loot/book-06-held.png",
+    "kind": "book",
+    "size": [
+      96,
+      96
+    ],
+    "tags": [
+      "held"
+    ]
+  },
+  {
+    "file": "loot/book-06-loaded.png",
+    "kind": "book",
+    "size": [
+      96,
+      96
+    ],
+    "tags": [
+      "loaded"
+    ]
+  },
+  {
+    "file": "loot/book-06-dropped.png",
+    "kind": "book",
+    "size": [
+      96,
+      96
+    ],
+    "tags": [
+      "dropped"
+    ]
+  },
+  {
+    "file": "loot/golden-globe-idle.png",
+    "kind": "globe",
+    "size": [
+      144,
+      144
+    ],
+    "tags": [
+      "idle"
+    ]
+  },
+  {
+    "file": "loot/golden-globe-lift-ready.png",
+    "kind": "globe",
+    "size": [
+      144,
+      144
+    ],
+    "tags": [
+      "lift-ready"
+    ]
+  },
+  {
+    "file": "loot/golden-globe-carried.png",
+    "kind": "globe",
+    "size": [
+      144,
+      144
+    ],
+    "tags": [
+      "carried"
+    ]
+  },
+  {
+    "file": "loot/golden-globe-dropped.png",
+    "kind": "globe",
+    "size": [
+      144,
+      144
+    ],
+    "tags": [
+      "dropped"
+    ]
+  },
+  {
+    "file": "loot/golden-globe-loaded.png",
+    "kind": "globe",
+    "size": [
+      144,
+      144
+    ],
+    "tags": [
+      "loaded"
+    ]
+  },
+  {
+    "file": "loot/golden-globe-highlight.png",
+    "kind": "globe",
+    "size": [
+      144,
+      144
+    ],
+    "tags": [
+      "highlight"
+    ]
+  },
+  {
+    "file": "props/parrot-idle.png",
+    "kind": "parrot",
+    "size": [
+      128,
+      128
+    ],
+    "tags": [
+      "idle"
+    ]
+  },
+  {
+    "file": "props/parrot-listening.png",
+    "kind": "parrot",
+    "size": [
+      128,
+      128
+    ],
+    "tags": [
+      "listening"
+    ]
+  },
+  {
+    "file": "props/parrot-remembered.png",
+    "kind": "parrot",
+    "size": [
+      128,
+      128
+    ],
+    "tags": [
+      "remembered"
+    ]
+  },
+  {
+    "file": "props/parrot-squawk.png",
+    "kind": "parrot",
+    "size": [
+      128,
+      128
+    ],
+    "tags": [
+      "squawk"
+    ]
+  },
+  {
+    "file": "props/parrot-cooldown.png",
+    "kind": "parrot",
+    "size": [
+      128,
+      128
+    ],
+    "tags": [
+      "cooldown"
+    ]
+  },
+  {
+    "file": "props/bookshelf-normal.png",
+    "kind": "bookshelf",
+    "size": [
+      256,
+      96
+    ],
+    "tags": [
+      "normal"
+    ]
+  },
+  {
+    "file": "props/bookshelf-rare.png",
+    "kind": "bookshelf",
+    "size": [
+      256,
+      96
+    ],
+    "tags": [
+      "rare"
+    ]
+  },
+  {
+    "file": "props/bookshelf-window.png",
+    "kind": "bookshelf",
+    "size": [
+      256,
+      96
+    ],
+    "tags": [
+      "window"
+    ]
+  },
+  {
+    "file": "props/bookshelf-endcap.png",
+    "kind": "bookshelf",
+    "size": [
+      256,
+      96
+    ],
+    "tags": [
+      "endcap"
+    ]
+  },
+  {
+    "file": "props/bookshelf-shadow.png",
+    "kind": "bookshelf",
+    "size": [
+      256,
+      96
+    ],
+    "tags": [
+      "shadow"
+    ]
+  },
+  {
+    "file": "props/bookshelf-highlight.png",
+    "kind": "bookshelf",
+    "size": [
+      256,
+      96
+    ],
+    "tags": [
+      "highlight"
+    ]
+  },
+  {
+    "file": "props/domino-row-frame-0.png",
+    "kind": "domino-row",
+    "size": [
+      320,
+      128
+    ],
+    "tags": [
+      "0"
+    ]
+  },
+  {
+    "file": "props/domino-row-frame-1.png",
+    "kind": "domino-row",
+    "size": [
+      320,
+      128
+    ],
+    "tags": [
+      "1"
+    ]
+  },
+  {
+    "file": "props/domino-row-frame-2.png",
+    "kind": "domino-row",
+    "size": [
+      320,
+      128
+    ],
+    "tags": [
+      "2"
+    ]
+  },
+  {
+    "file": "props/domino-row-frame-3.png",
+    "kind": "domino-row",
+    "size": [
+      320,
+      128
+    ],
+    "tags": [
+      "3"
+    ]
+  },
+  {
+    "file": "props/domino-row-frame-4.png",
+    "kind": "domino-row",
+    "size": [
+      320,
+      128
+    ],
+    "tags": [
+      "4"
+    ]
+  },
+  {
+    "file": "props/domino-row-frame-5.png",
+    "kind": "domino-row",
+    "size": [
+      320,
+      128
+    ],
+    "tags": [
+      "5"
+    ]
+  },
+  {
+    "file": "props/domino-row-frame-6.png",
+    "kind": "domino-row",
+    "size": [
+      320,
+      128
+    ],
+    "tags": [
+      "6"
+    ]
+  },
+  {
+    "file": "props/reading-table.png",
+    "kind": "prop",
+    "size": [
+      192,
+      96
+    ],
+    "tags": [
+      "reading-table"
+    ]
+  },
+  {
+    "file": "props/chair.png",
+    "kind": "prop",
+    "size": [
+      80,
+      80
+    ],
+    "tags": [
+      "chair"
+    ]
+  },
+  {
+    "file": "props/desk-lamp.png",
+    "kind": "prop",
+    "size": [
+      80,
+      80
+    ],
+    "tags": [
+      "desk-lamp"
+    ]
+  },
+  {
+    "file": "props/book-cart.png",
+    "kind": "prop",
+    "size": [
+      128,
+      96
+    ],
+    "tags": [
+      "book-cart"
+    ]
+  },
+  {
+    "file": "props/truck-top.png",
+    "kind": "prop",
+    "size": [
+      192,
+      128
+    ],
+    "tags": [
+      "truck-top"
+    ]
+  },
+  {
+    "file": "props/window-bank.png",
+    "kind": "prop",
+    "size": [
+      192,
+      80
+    ],
+    "tags": [
+      "window-bank"
+    ]
+  },
+  {
+    "file": "props/door-arch.png",
+    "kind": "prop",
+    "size": [
+      128,
+      128
+    ],
+    "tags": [
+      "door-arch"
+    ]
+  },
+  {
+    "file": "props/drop-shadow.png",
+    "kind": "prop",
+    "size": [
+      128,
+      64
+    ],
+    "tags": [
+      "drop-shadow"
+    ]
+  },
+  {
+    "file": "map/floors/floor-00.png",
+    "kind": "floor-tile",
+    "size": [
+      128,
+      128
+    ],
+    "tags": [
+      "0"
+    ]
+  },
+  {
+    "file": "map/floors/floor-01.png",
+    "kind": "floor-tile",
+    "size": [
+      128,
+      128
+    ],
+    "tags": [
+      "1"
+    ]
+  },
+  {
+    "file": "map/floors/floor-02.png",
+    "kind": "floor-tile",
+    "size": [
+      128,
+      128
+    ],
+    "tags": [
+      "2"
+    ]
+  },
+  {
+    "file": "map/floors/floor-03.png",
+    "kind": "floor-tile",
+    "size": [
+      128,
+      128
+    ],
+    "tags": [
+      "3"
+    ]
+  },
+  {
+    "file": "map/floors/floor-04.png",
+    "kind": "floor-tile",
+    "size": [
+      128,
+      128
+    ],
+    "tags": [
+      "4"
+    ]
+  },
+  {
+    "file": "map/floors/floor-05.png",
+    "kind": "floor-tile",
+    "size": [
+      128,
+      128
+    ],
+    "tags": [
+      "5"
+    ]
+  },
+  {
+    "file": "map/floors/floor-06.png",
+    "kind": "floor-tile",
+    "size": [
+      128,
+      128
+    ],
+    "tags": [
+      "6"
+    ]
+  },
+  {
+    "file": "map/floors/floor-07.png",
+    "kind": "floor-tile",
+    "size": [
+      128,
+      128
+    ],
+    "tags": [
+      "7"
+    ]
+  },
+  {
+    "file": "map/floors/floor-08.png",
+    "kind": "floor-tile",
+    "size": [
+      128,
+      128
+    ],
+    "tags": [
+      "8"
+    ]
+  },
+  {
+    "file": "map/floors/floor-09.png",
+    "kind": "floor-tile",
+    "size": [
+      128,
+      128
+    ],
+    "tags": [
+      "9"
+    ]
+  },
+  {
+    "file": "map/floors/floor-10.png",
+    "kind": "floor-tile",
+    "size": [
+      128,
+      128
+    ],
+    "tags": [
+      "10"
+    ]
+  },
+  {
+    "file": "map/floors/floor-11.png",
+    "kind": "floor-tile",
+    "size": [
+      128,
+      128
+    ],
+    "tags": [
+      "11"
+    ]
+  },
+  {
+    "file": "map/walls/wall-00.png",
+    "kind": "wall-tile",
+    "size": [
+      128,
+      128
+    ],
+    "tags": [
+      "0"
+    ]
+  },
+  {
+    "file": "map/walls/wall-01.png",
+    "kind": "wall-tile",
+    "size": [
+      128,
+      128
+    ],
+    "tags": [
+      "1"
+    ]
+  },
+  {
+    "file": "map/walls/wall-02.png",
+    "kind": "wall-tile",
+    "size": [
+      128,
+      128
+    ],
+    "tags": [
+      "2"
+    ]
+  },
+  {
+    "file": "map/walls/wall-03.png",
+    "kind": "wall-tile",
+    "size": [
+      128,
+      128
+    ],
+    "tags": [
+      "3"
+    ]
+  },
+  {
+    "file": "map/walls/wall-04.png",
+    "kind": "wall-tile",
+    "size": [
+      128,
+      128
+    ],
+    "tags": [
+      "4"
+    ]
+  },
+  {
+    "file": "map/walls/wall-05.png",
+    "kind": "wall-tile",
+    "size": [
+      128,
+      128
+    ],
+    "tags": [
+      "5"
+    ]
+  },
+  {
+    "file": "map/walls/wall-06.png",
+    "kind": "wall-tile",
+    "size": [
+      128,
+      128
+    ],
+    "tags": [
+      "6"
+    ]
+  },
+  {
+    "file": "map/walls/wall-07.png",
+    "kind": "wall-tile",
+    "size": [
+      128,
+      128
+    ],
+    "tags": [
+      "7"
+    ]
+  },
+  {
+    "file": "map/zones/zone-entrance.png",
+    "kind": "zone-marker",
+    "size": [
+      192,
+      128
+    ],
+    "tags": [
+      "entrance"
+    ]
+  },
+  {
+    "file": "map/zones/zone-exit.png",
+    "kind": "zone-marker",
+    "size": [
+      192,
+      128
+    ],
+    "tags": [
+      "exit"
+    ]
+  },
+  {
+    "file": "map/zones/zone-respawn.png",
+    "kind": "zone-marker",
+    "size": [
+      192,
+      128
+    ],
+    "tags": [
+      "respawn"
+    ]
+  },
+  {
+    "file": "map/zones/zone-rare-vault.png",
+    "kind": "zone-marker",
+    "size": [
+      192,
+      128
+    ],
+    "tags": [
+      "rare-vault"
+    ]
+  },
+  {
+    "file": "map/zones/zone-parrot-radius.png",
+    "kind": "zone-marker",
+    "size": [
+      192,
+      128
+    ],
+    "tags": [
+      "parrot-radius"
+    ]
+  },
+  {
+    "file": "map/zones/zone-lift-radius.png",
+    "kind": "zone-marker",
+    "size": [
+      192,
+      128
+    ],
+    "tags": [
+      "lift-radius"
+    ]
+  },
+  {
+    "file": "map/zones/zone-arrest-radius.png",
+    "kind": "zone-marker",
+    "size": [
+      192,
+      128
+    ],
+    "tags": [
+      "arrest-radius"
+    ]
+  },
+  {
+    "file": "map/zones/zone-patrol-node.png",
+    "kind": "zone-marker",
+    "size": [
+      192,
+      128
+    ],
+    "tags": [
+      "patrol-node"
+    ]
+  },
+  {
+    "file": "vfx/noise/noise-whisper-frame-0.png",
+    "kind": "noise-ring",
+    "size": [
+      320,
+      320
+    ],
+    "tags": [
+      "whisper",
+      "0"
+    ]
+  },
+  {
+    "file": "vfx/noise/noise-whisper-frame-1.png",
+    "kind": "noise-ring",
+    "size": [
+      320,
+      320
+    ],
+    "tags": [
+      "whisper",
+      "1"
+    ]
+  },
+  {
+    "file": "vfx/noise/noise-whisper-frame-2.png",
+    "kind": "noise-ring",
+    "size": [
+      320,
+      320
+    ],
+    "tags": [
+      "whisper",
+      "2"
+    ]
+  },
+  {
+    "file": "vfx/noise/noise-whisper-frame-3.png",
+    "kind": "noise-ring",
+    "size": [
+      320,
+      320
+    ],
+    "tags": [
+      "whisper",
+      "3"
+    ]
+  },
+  {
+    "file": "vfx/noise/noise-whisper-frame-4.png",
+    "kind": "noise-ring",
+    "size": [
+      320,
+      320
+    ],
+    "tags": [
+      "whisper",
+      "4"
+    ]
+  },
+  {
+    "file": "vfx/noise/noise-whisper-frame-5.png",
+    "kind": "noise-ring",
+    "size": [
+      320,
+      320
+    ],
+    "tags": [
+      "whisper",
+      "5"
+    ]
+  },
+  {
+    "file": "vfx/noise/noise-talk-frame-0.png",
+    "kind": "noise-ring",
+    "size": [
+      320,
+      320
+    ],
+    "tags": [
+      "talk",
+      "0"
+    ]
+  },
+  {
+    "file": "vfx/noise/noise-talk-frame-1.png",
+    "kind": "noise-ring",
+    "size": [
+      320,
+      320
+    ],
+    "tags": [
+      "talk",
+      "1"
+    ]
+  },
+  {
+    "file": "vfx/noise/noise-talk-frame-2.png",
+    "kind": "noise-ring",
+    "size": [
+      320,
+      320
+    ],
+    "tags": [
+      "talk",
+      "2"
+    ]
+  },
+  {
+    "file": "vfx/noise/noise-talk-frame-3.png",
+    "kind": "noise-ring",
+    "size": [
+      320,
+      320
+    ],
+    "tags": [
+      "talk",
+      "3"
+    ]
+  },
+  {
+    "file": "vfx/noise/noise-talk-frame-4.png",
+    "kind": "noise-ring",
+    "size": [
+      320,
+      320
+    ],
+    "tags": [
+      "talk",
+      "4"
+    ]
+  },
+  {
+    "file": "vfx/noise/noise-talk-frame-5.png",
+    "kind": "noise-ring",
+    "size": [
+      320,
+      320
+    ],
+    "tags": [
+      "talk",
+      "5"
+    ]
+  },
+  {
+    "file": "vfx/noise/noise-shout-frame-0.png",
+    "kind": "noise-ring",
+    "size": [
+      448,
+      448
+    ],
+    "tags": [
+      "shout",
+      "0"
+    ]
+  },
+  {
+    "file": "vfx/noise/noise-shout-frame-1.png",
+    "kind": "noise-ring",
+    "size": [
+      448,
+      448
+    ],
+    "tags": [
+      "shout",
+      "1"
+    ]
+  },
+  {
+    "file": "vfx/noise/noise-shout-frame-2.png",
+    "kind": "noise-ring",
+    "size": [
+      448,
+      448
+    ],
+    "tags": [
+      "shout",
+      "2"
+    ]
+  },
+  {
+    "file": "vfx/noise/noise-shout-frame-3.png",
+    "kind": "noise-ring",
+    "size": [
+      448,
+      448
+    ],
+    "tags": [
+      "shout",
+      "3"
+    ]
+  },
+  {
+    "file": "vfx/noise/noise-shout-frame-4.png",
+    "kind": "noise-ring",
+    "size": [
+      448,
+      448
+    ],
+    "tags": [
+      "shout",
+      "4"
+    ]
+  },
+  {
+    "file": "vfx/noise/noise-shout-frame-5.png",
+    "kind": "noise-ring",
+    "size": [
+      448,
+      448
+    ],
+    "tags": [
+      "shout",
+      "5"
+    ]
+  },
+  {
+    "file": "vfx/noise/noise-event-frame-0.png",
+    "kind": "noise-ring",
+    "size": [
+      320,
+      320
+    ],
+    "tags": [
+      "event",
+      "0"
+    ]
+  },
+  {
+    "file": "vfx/noise/noise-event-frame-1.png",
+    "kind": "noise-ring",
+    "size": [
+      320,
+      320
+    ],
+    "tags": [
+      "event",
+      "1"
+    ]
+  },
+  {
+    "file": "vfx/noise/noise-event-frame-2.png",
+    "kind": "noise-ring",
+    "size": [
+      320,
+      320
+    ],
+    "tags": [
+      "event",
+      "2"
+    ]
+  },
+  {
+    "file": "vfx/noise/noise-event-frame-3.png",
+    "kind": "noise-ring",
+    "size": [
+      320,
+      320
+    ],
+    "tags": [
+      "event",
+      "3"
+    ]
+  },
+  {
+    "file": "vfx/noise/noise-event-frame-4.png",
+    "kind": "noise-ring",
+    "size": [
+      320,
+      320
+    ],
+    "tags": [
+      "event",
+      "4"
+    ]
+  },
+  {
+    "file": "vfx/noise/noise-event-frame-5.png",
+    "kind": "noise-ring",
+    "size": [
+      320,
+      320
+    ],
+    "tags": [
+      "event",
+      "5"
+    ]
+  },
+  {
+    "file": "vfx/impact/collision-small-frame-0.png",
+    "kind": "impact-vfx",
+    "size": [
+      192,
+      192
+    ],
+    "tags": [
+      "collision-small",
+      "0"
+    ]
+  },
+  {
+    "file": "vfx/impact/collision-small-frame-1.png",
+    "kind": "impact-vfx",
+    "size": [
+      192,
+      192
+    ],
+    "tags": [
+      "collision-small",
+      "1"
+    ]
+  },
+  {
+    "file": "vfx/impact/collision-small-frame-2.png",
+    "kind": "impact-vfx",
+    "size": [
+      192,
+      192
+    ],
+    "tags": [
+      "collision-small",
+      "2"
+    ]
+  },
+  {
+    "file": "vfx/impact/collision-small-frame-3.png",
+    "kind": "impact-vfx",
+    "size": [
+      192,
+      192
+    ],
+    "tags": [
+      "collision-small",
+      "3"
+    ]
+  },
+  {
+    "file": "vfx/impact/collision-big-frame-0.png",
+    "kind": "impact-vfx",
+    "size": [
+      192,
+      192
+    ],
+    "tags": [
+      "collision-big",
+      "0"
+    ]
+  },
+  {
+    "file": "vfx/impact/collision-big-frame-1.png",
+    "kind": "impact-vfx",
+    "size": [
+      192,
+      192
+    ],
+    "tags": [
+      "collision-big",
+      "1"
+    ]
+  },
+  {
+    "file": "vfx/impact/collision-big-frame-2.png",
+    "kind": "impact-vfx",
+    "size": [
+      192,
+      192
+    ],
+    "tags": [
+      "collision-big",
+      "2"
+    ]
+  },
+  {
+    "file": "vfx/impact/collision-big-frame-3.png",
+    "kind": "impact-vfx",
+    "size": [
+      192,
+      192
+    ],
+    "tags": [
+      "collision-big",
+      "3"
+    ]
+  },
+  {
+    "file": "vfx/impact/drop-crash-frame-0.png",
+    "kind": "impact-vfx",
+    "size": [
+      192,
+      192
+    ],
+    "tags": [
+      "drop-crash",
+      "0"
+    ]
+  },
+  {
+    "file": "vfx/impact/drop-crash-frame-1.png",
+    "kind": "impact-vfx",
+    "size": [
+      192,
+      192
+    ],
+    "tags": [
+      "drop-crash",
+      "1"
+    ]
+  },
+  {
+    "file": "vfx/impact/drop-crash-frame-2.png",
+    "kind": "impact-vfx",
+    "size": [
+      192,
+      192
+    ],
+    "tags": [
+      "drop-crash",
+      "2"
+    ]
+  },
+  {
+    "file": "vfx/impact/drop-crash-frame-3.png",
+    "kind": "impact-vfx",
+    "size": [
+      192,
+      192
+    ],
+    "tags": [
+      "drop-crash",
+      "3"
+    ]
+  },
+  {
+    "file": "vfx/impact/squawk-frame-0.png",
+    "kind": "impact-vfx",
+    "size": [
+      192,
+      192
+    ],
+    "tags": [
+      "squawk",
+      "0"
+    ]
+  },
+  {
+    "file": "vfx/impact/squawk-frame-1.png",
+    "kind": "impact-vfx",
+    "size": [
+      192,
+      192
+    ],
+    "tags": [
+      "squawk",
+      "1"
+    ]
+  },
+  {
+    "file": "vfx/impact/squawk-frame-2.png",
+    "kind": "impact-vfx",
+    "size": [
+      192,
+      192
+    ],
+    "tags": [
+      "squawk",
+      "2"
+    ]
+  },
+  {
+    "file": "vfx/impact/squawk-frame-3.png",
+    "kind": "impact-vfx",
+    "size": [
+      192,
+      192
+    ],
+    "tags": [
+      "squawk",
+      "3"
+    ]
+  },
+  {
+    "file": "vfx/impact/dash-frame-0.png",
+    "kind": "impact-vfx",
+    "size": [
+      192,
+      192
+    ],
+    "tags": [
+      "dash",
+      "0"
+    ]
+  },
+  {
+    "file": "vfx/impact/dash-frame-1.png",
+    "kind": "impact-vfx",
+    "size": [
+      192,
+      192
+    ],
+    "tags": [
+      "dash",
+      "1"
+    ]
+  },
+  {
+    "file": "vfx/impact/dash-frame-2.png",
+    "kind": "impact-vfx",
+    "size": [
+      192,
+      192
+    ],
+    "tags": [
+      "dash",
+      "2"
+    ]
+  },
+  {
+    "file": "vfx/impact/dash-frame-3.png",
+    "kind": "impact-vfx",
+    "size": [
+      192,
+      192
+    ],
+    "tags": [
+      "dash",
+      "3"
+    ]
+  },
+  {
+    "file": "vfx/impact/respawn-frame-0.png",
+    "kind": "impact-vfx",
+    "size": [
+      192,
+      192
+    ],
+    "tags": [
+      "respawn",
+      "0"
+    ]
+  },
+  {
+    "file": "vfx/impact/respawn-frame-1.png",
+    "kind": "impact-vfx",
+    "size": [
+      192,
+      192
+    ],
+    "tags": [
+      "respawn",
+      "1"
+    ]
+  },
+  {
+    "file": "vfx/impact/respawn-frame-2.png",
+    "kind": "impact-vfx",
+    "size": [
+      192,
+      192
+    ],
+    "tags": [
+      "respawn",
+      "2"
+    ]
+  },
+  {
+    "file": "vfx/impact/respawn-frame-3.png",
+    "kind": "impact-vfx",
+    "size": [
+      192,
+      192
+    ],
+    "tags": [
+      "respawn",
+      "3"
+    ]
+  },
+  {
+    "file": "vfx/impact/spike-marker-frame-0.png",
+    "kind": "impact-vfx",
+    "size": [
+      192,
+      192
+    ],
+    "tags": [
+      "spike-marker",
+      "0"
+    ]
+  },
+  {
+    "file": "vfx/impact/spike-marker-frame-1.png",
+    "kind": "impact-vfx",
+    "size": [
+      192,
+      192
+    ],
+    "tags": [
+      "spike-marker",
+      "1"
+    ]
+  },
+  {
+    "file": "vfx/impact/spike-marker-frame-2.png",
+    "kind": "impact-vfx",
+    "size": [
+      192,
+      192
+    ],
+    "tags": [
+      "spike-marker",
+      "2"
+    ]
+  },
+  {
+    "file": "vfx/impact/spike-marker-frame-3.png",
+    "kind": "impact-vfx",
+    "size": [
+      192,
+      192
+    ],
+    "tags": [
+      "spike-marker",
+      "3"
+    ]
+  },
+  {
+    "file": "vfx/arrest/stamp-bannap-frame-0.png",
+    "kind": "arrest-stamp",
+    "size": [
+      512,
+      288
+    ],
+    "tags": [
+      "stamp-bannap",
+      "0"
+    ]
+  },
+  {
+    "file": "vfx/arrest/stamp-bannap-frame-1.png",
+    "kind": "arrest-stamp",
+    "size": [
+      512,
+      288
+    ],
+    "tags": [
+      "stamp-bannap",
+      "1"
+    ]
+  },
+  {
+    "file": "vfx/arrest/stamp-bannap-frame-2.png",
+    "kind": "arrest-stamp",
+    "size": [
+      512,
+      288
+    ],
+    "tags": [
+      "stamp-bannap",
+      "2"
+    ]
+  },
+  {
+    "file": "vfx/arrest/stamp-bannap-frame-3.png",
+    "kind": "arrest-stamp",
+    "size": [
+      512,
+      288
+    ],
+    "tags": [
+      "stamp-bannap",
+      "3"
+    ]
+  },
+  {
+    "file": "vfx/arrest/stamp-bannap-frame-4.png",
+    "kind": "arrest-stamp",
+    "size": [
+      512,
+      288
+    ],
+    "tags": [
+      "stamp-bannap",
+      "4"
+    ]
+  },
+  {
+    "file": "vfx/arrest/stamp-returned-frame-0.png",
+    "kind": "arrest-stamp",
+    "size": [
+      512,
+      288
+    ],
+    "tags": [
+      "stamp-returned",
+      "0"
+    ]
+  },
+  {
+    "file": "vfx/arrest/stamp-returned-frame-1.png",
+    "kind": "arrest-stamp",
+    "size": [
+      512,
+      288
+    ],
+    "tags": [
+      "stamp-returned",
+      "1"
+    ]
+  },
+  {
+    "file": "vfx/arrest/stamp-returned-frame-2.png",
+    "kind": "arrest-stamp",
+    "size": [
+      512,
+      288
+    ],
+    "tags": [
+      "stamp-returned",
+      "2"
+    ]
+  },
+  {
+    "file": "vfx/arrest/stamp-returned-frame-3.png",
+    "kind": "arrest-stamp",
+    "size": [
+      512,
+      288
+    ],
+    "tags": [
+      "stamp-returned",
+      "3"
+    ]
+  },
+  {
+    "file": "vfx/arrest/stamp-returned-frame-4.png",
+    "kind": "arrest-stamp",
+    "size": [
+      512,
+      288
+    ],
+    "tags": [
+      "stamp-returned",
+      "4"
+    ]
+  },
+  {
+    "file": "ui/icons/icon-mic.png",
+    "kind": "ui-icon",
+    "size": [
+      96,
+      96
+    ],
+    "tags": [
+      "mic"
+    ]
+  },
+  {
+    "file": "ui/icons/icon-privacy.png",
+    "kind": "ui-icon",
+    "size": [
+      96,
+      96
+    ],
+    "tags": [
+      "privacy"
+    ]
+  },
+  {
+    "file": "ui/icons/icon-anchor.png",
+    "kind": "ui-icon",
+    "size": [
+      96,
+      96
+    ],
+    "tags": [
+      "anchor"
+    ]
+  },
+  {
+    "file": "ui/icons/icon-dash.png",
+    "kind": "ui-icon",
+    "size": [
+      96,
+      96
+    ],
+    "tags": [
+      "dash"
+    ]
+  },
+  {
+    "file": "ui/icons/icon-shout.png",
+    "kind": "ui-icon",
+    "size": [
+      96,
+      96
+    ],
+    "tags": [
+      "shout"
+    ]
+  },
+  {
+    "file": "ui/icons/icon-whisper.png",
+    "kind": "ui-icon",
+    "size": [
+      96,
+      96
+    ],
+    "tags": [
+      "whisper"
+    ]
+  },
+  {
+    "file": "ui/icons/icon-talk.png",
+    "kind": "ui-icon",
+    "size": [
+      96,
+      96
+    ],
+    "tags": [
+      "talk"
+    ]
+  },
+  {
+    "file": "ui/icons/icon-bot.png",
+    "kind": "ui-icon",
+    "size": [
+      96,
+      96
+    ],
+    "tags": [
+      "bot"
+    ]
+  },
+  {
+    "file": "ui/icons/icon-timer.png",
+    "kind": "ui-icon",
+    "size": [
+      96,
+      96
+    ],
+    "tags": [
+      "timer"
+    ]
+  },
+  {
+    "file": "ui/icons/icon-score.png",
+    "kind": "ui-icon",
+    "size": [
+      96,
+      96
+    ],
+    "tags": [
+      "score"
+    ]
+  },
+  {
+    "file": "ui/icons/icon-restart.png",
+    "kind": "ui-icon",
+    "size": [
+      96,
+      96
+    ],
+    "tags": [
+      "restart"
+    ]
+  },
+  {
+    "file": "ui/icons/icon-settings.png",
+    "kind": "ui-icon",
+    "size": [
+      96,
+      96
+    ],
+    "tags": [
+      "settings"
+    ]
+  },
+  {
+    "file": "ui/icons/icon-headphones.png",
+    "kind": "ui-icon",
+    "size": [
+      96,
+      96
+    ],
+    "tags": [
+      "headphones"
+    ]
+  },
+  {
+    "file": "ui/icons/icon-survey.png",
+    "kind": "ui-icon",
+    "size": [
+      96,
+      96
+    ],
+    "tags": [
+      "survey"
+    ]
+  },
+  {
+    "file": "ui/icons/icon-truck.png",
+    "kind": "ui-icon",
+    "size": [
+      96,
+      96
+    ],
+    "tags": [
+      "truck"
+    ]
+  },
+  {
+    "file": "ui/icons/icon-book.png",
+    "kind": "ui-icon",
+    "size": [
+      96,
+      96
+    ],
+    "tags": [
+      "book"
+    ]
+  },
+  {
+    "file": "ui/icons/icon-globe.png",
+    "kind": "ui-icon",
+    "size": [
+      96,
+      96
+    ],
+    "tags": [
+      "globe"
+    ]
+  },
+  {
+    "file": "ui/icons/icon-parrot.png",
+    "kind": "ui-icon",
+    "size": [
+      96,
+      96
+    ],
+    "tags": [
+      "parrot"
+    ]
+  },
+  {
+    "file": "ui/icons/icon-stamp.png",
+    "kind": "ui-icon",
+    "size": [
+      96,
+      96
+    ],
+    "tags": [
+      "stamp"
+    ]
+  },
+  {
+    "file": "ui/components/button-primary.png",
+    "kind": "ui-component",
+    "size": [
+      240,
+      72
+    ],
+    "tags": [
+      "button-primary"
+    ]
+  },
+  {
+    "file": "ui/components/button-secondary.png",
+    "kind": "ui-component",
+    "size": [
+      240,
+      72
+    ],
+    "tags": [
+      "button-secondary"
+    ]
+  },
+  {
+    "file": "ui/components/panel-small.png",
+    "kind": "ui-component",
+    "size": [
+      360,
+      220
+    ],
+    "tags": [
+      "panel-small"
+    ]
+  },
+  {
+    "file": "ui/components/panel-large.png",
+    "kind": "ui-component",
+    "size": [
+      720,
+      420
+    ],
+    "tags": [
+      "panel-large"
+    ]
+  },
+  {
+    "file": "ui/components/debug-panel.png",
+    "kind": "ui-component",
+    "size": [
+      480,
+      640
+    ],
+    "tags": [
+      "debug-panel"
+    ]
+  },
+  {
+    "file": "ui/components/volume-meter-empty.png",
+    "kind": "ui-component",
+    "size": [
+      360,
+      56
+    ],
+    "tags": [
+      "volume-meter-empty"
+    ]
+  },
+  {
+    "file": "ui/components/volume-meter-whisper.png",
+    "kind": "ui-component",
+    "size": [
+      360,
+      56
+    ],
+    "tags": [
+      "volume-meter-whisper"
+    ]
+  },
+  {
+    "file": "ui/components/volume-meter-talk.png",
+    "kind": "ui-component",
+    "size": [
+      360,
+      56
+    ],
+    "tags": [
+      "volume-meter-talk"
+    ]
+  },
+  {
+    "file": "ui/components/volume-meter-shout.png",
+    "kind": "ui-component",
+    "size": [
+      360,
+      56
+    ],
+    "tags": [
+      "volume-meter-shout"
+    ]
+  },
+  {
+    "file": "ui/components/timer-bar.png",
+    "kind": "ui-component",
+    "size": [
+      420,
+      52
+    ],
+    "tags": [
+      "timer-bar"
+    ]
+  },
+  {
+    "file": "ui/components/score-card.png",
+    "kind": "ui-component",
+    "size": [
+      320,
+      160
+    ],
+    "tags": [
+      "score-card"
+    ]
+  },
+  {
+    "file": "ui/components/room-code-card.png",
+    "kind": "ui-component",
+    "size": [
+      300,
+      140
+    ],
+    "tags": [
+      "room-code-card"
+    ]
+  },
+  {
+    "file": "ui/components/survey-modal.png",
+    "kind": "ui-component",
+    "size": [
+      640,
+      420
+    ],
+    "tags": [
+      "survey-modal"
+    ]
+  },
+  {
+    "file": "ui/components/calibration-card.png",
+    "kind": "ui-component",
+    "size": [
+      640,
+      360
+    ],
+    "tags": [
+      "calibration-card"
+    ]
+  },
+  {
+    "file": "ui/components/toast.png",
+    "kind": "ui-component",
+    "size": [
+      420,
+      96
+    ],
+    "tags": [
+      "toast"
+    ]
+  },
+  {
+    "file": "screens/lobby-background.png",
+    "kind": "screen-bg",
+    "size": [
+      1280,
+      720
+    ],
+    "tags": [
+      "lobby-background"
+    ]
+  },
+  {
+    "file": "screens/calibration-quiet-background.png",
+    "kind": "screen-bg",
+    "size": [
+      1280,
+      720
+    ],
+    "tags": [
+      "calibration-quiet-background"
+    ]
+  },
+  {
+    "file": "screens/calibration-speak-background.png",
+    "kind": "screen-bg",
+    "size": [
+      1280,
+      720
+    ],
+    "tags": [
+      "calibration-speak-background"
+    ]
+  },
+  {
+    "file": "screens/game-over-summary-background.png",
+    "kind": "screen-bg",
+    "size": [
+      1280,
+      720
+    ],
+    "tags": [
+      "game-over-summary-background"
+    ]
+  },
+  {
+    "file": "screens/playtest-poster.png",
+    "kind": "screen-bg",
+    "size": [
+      1280,
+      720
+    ],
+    "tags": [
+      "playtest-poster"
+    ]
+  },
+  {
+    "file": "docs/style-guide.png",
+    "kind": "style-guide",
+    "size": [
+      1400,
+      1100
+    ],
+    "tags": []
+  },
+  {
+    "file": "docs/asset-contact-sheet.png",
+    "kind": "contact-sheet",
+    "size": [
+      1500,
+      5472
+    ],
+    "tags": []
+  }
+]

@@ -1,14 +1,6 @@
-// Unit tests: lift condition, hold timer, drop rule.
+// Unit tests: lift condition, hold timer, drop rule, carry fatigue threshold.
 import { describe, it, expect } from 'vitest';
-import {
-  liftersInZone,
-  stepLiftCharge,
-  stepCarryDrop,
-  carryCentroid,
-  liftPlayersForMode,
-  carrySpeedFactorForMode,
-  selectLiftCarriers,
-} from './lift';
+import { liftersInZone, stepLiftCharge, stepCarryDrop, carryCentroid, carryThreshold } from './lift';
 import { defaultConfig as cfg } from '../config';
 
 const globe = { x: 280, y: 230 };
@@ -44,43 +36,15 @@ describe('stepLiftCharge', () => {
     let charge = 0;
     let lifted = false;
     for (let i = 0; i < 20 && !lifted; i++) {
-      ({ charge, lifted } = stepLiftCharge(charge, cfg.lift.players, 1 / 30, cfg));
+      ({ charge, lifted } = stepLiftCharge(charge, 2, 1 / 30, cfg));
     }
     expect(lifted).toBe(true);
   });
   it('decays when the crew drops below the required count', () => {
-    let r = stepLiftCharge(0.4, cfg.lift.players, 1 / 30, cfg);
-    r = stepLiftCharge(r.charge, cfg.lift.players - 1, 0.2, cfg);
+    let r = stepLiftCharge(0.4, 2, 1 / 30, cfg);
+    r = stepLiftCharge(r.charge, 1, 0.2, cfg);
     expect(r.charge).toBeLessThan(0.4);
     expect(r.lifted).toBe(false);
-  });
-});
-
-describe('selectLiftCarriers', () => {
-  it('keeps extra shouters free by selecting only the required nearest players', () => {
-    const candidates = [mk('far', 0.9, 120), mk('near-b', 0.9, 20), mk('near-a', 0.9, -20)];
-    expect(selectLiftCarriers(candidates, globe, 2).map((candidate) => candidate.id)).toEqual(['near-a', 'near-b']);
-    expect(candidates).toHaveLength(3); // selection does not mutate the shared candidate list
-  });
-});
-
-describe('liftPlayersForMode', () => {
-  it('scales the four-player target without making smaller crews harder', () => {
-    expect([1, 2, 3, 4].map((count) => liftPlayersForMode(3, 'coop', count))).toEqual([1, 2, 2, 3]);
-    expect([2, 3, 4].map((count) => liftPlayersForMode(3, 'shift', count))).toEqual([1, 1, 2]);
-  });
-
-  it('preserves live tuning as the full-lobby difficulty target', () => {
-    expect(liftPlayersForMode(2, 'coop', 4)).toBe(2);
-    expect(liftPlayersForMode(4, 'coop', 4)).toBe(4);
-    expect(liftPlayersForMode(4, 'shift', 4)).toBe(3);
-  });
-
-  it('only grants the no-decoy carry relief to a two-player shift room', () => {
-    expect(carrySpeedFactorForMode(cfg, 'coop', 2)).toBe(cfg.lift.carrySpeedFactor);
-    expect(carrySpeedFactorForMode(cfg, 'shift', 2)).toBe(cfg.shift.duoCarrySpeedFactor);
-    expect(carrySpeedFactorForMode(cfg, 'shift', 3)).toBe(cfg.lift.carrySpeedFactor);
-    expect(carrySpeedFactorForMode(cfg, 'shift', 4)).toBe(cfg.lift.carrySpeedFactor);
   });
 });
 
@@ -112,5 +76,32 @@ describe('stepCarryDrop', () => {
 describe('carryCentroid', () => {
   it('averages carrier positions', () => {
     expect(carryCentroid([{ x: 0, y: 0 }, { x: 100, y: 200 }])).toEqual({ x: 50, y: 100 });
+  });
+});
+
+describe('carry fatigue', () => {
+  it('threshold starts at talk band and rises to fatigueMaxThreshold', () => {
+    expect(carryThreshold(0, cfg)).toBeCloseTo(cfg.band.talk, 5);
+    expect(carryThreshold(cfg.lift.fatigueSec / 2, cfg)).toBeCloseTo(
+      (cfg.band.talk + cfg.lift.fatigueMaxThreshold) / 2,
+      5,
+    );
+    expect(carryThreshold(cfg.lift.fatigueSec * 3, cfg)).toBeCloseTo(cfg.lift.fatigueMaxThreshold, 5);
+  });
+
+  it('a volume that was safe early in the carry drops the globe under late fatigue', () => {
+    const v = (cfg.band.talk + cfg.lift.fatigueMaxThreshold) / 2; // between the two thresholds
+    const carriers = [{ id: 'a', v, arrested: false }];
+    // fresh carry: safe
+    let r = { drop: false, culprit: null as string | null };
+    const freshMap = new Map<string, number>();
+    for (let i = 0; i < 60 && !r.drop; i++) r = stepCarryDrop(freshMap, carriers, 1 / 30, cfg, 0);
+    expect(r.drop).toBe(false);
+    // fully fatigued: same volume now fails
+    const tiredMap = new Map<string, number>();
+    r = { drop: false, culprit: null };
+    for (let i = 0; i < 60 && !r.drop; i++) r = stepCarryDrop(tiredMap, carriers, 1 / 30, cfg, cfg.lift.fatigueSec);
+    expect(r.drop).toBe(true);
+    expect(r.culprit).toBe('a');
   });
 });

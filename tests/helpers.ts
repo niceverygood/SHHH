@@ -28,6 +28,9 @@ export class TestClient {
         this.code = msg.code;
       }
     });
+    this.ws.on('close', (code, reason) => {
+      this.lastClose = { code, reason: reason.toString() };
+    });
   }
 
   open(): Promise<void> {
@@ -36,6 +39,29 @@ export class TestClient {
 
   send(msg: ClientMsg): void {
     this.ws.send(JSON.stringify(msg));
+  }
+
+  sendRaw(raw: string): void {
+    this.ws.send(raw);
+  }
+
+  waitClosed(timeoutMs = 2000): Promise<{ code: number; reason: string }> {
+    if (this.ws.readyState === WebSocket.CLOSED) return Promise.resolve({ code: this.lastClose?.code ?? 1005, reason: this.lastClose?.reason ?? '' });
+    return new Promise((resolve, reject) => {
+      const t = setTimeout(() => {
+        cleanup();
+        reject(new Error('waitClosed timeout'));
+      }, timeoutMs);
+      const onClose = (code: number, reason: Buffer) => {
+        cleanup();
+        resolve({ code, reason: reason.toString() });
+      };
+      const cleanup = () => {
+        clearTimeout(t);
+        this.ws.off('close', onClose);
+      };
+      this.ws.on('close', onClose);
+    });
   }
 
   // Wait until a message matching pred arrives (checks history first).
@@ -66,6 +92,8 @@ export class TestClient {
   close(): void {
     this.ws.close();
   }
+
+  private lastClose: { code: number; reason: string } | null = null;
 }
 
 export const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));

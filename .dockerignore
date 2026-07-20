@@ -1,8 +1,12 @@
-# Keep local dependencies, build output, telemetry, and repository metadata out of Docker contexts.
+# Keep local dependencies, build output, telemetry, and licensed assets out of Docker contexts.
 node_modules
+tmp
 client/dist
 server/dist
 server/data
+desktop
+asset
+client/public/models/synty
 .git
 .DS_Store
 *.log

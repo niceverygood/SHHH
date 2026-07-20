@@ -21,6 +21,7 @@ function tameLibrarianConfig() {
   const cfg = cloneConfig(defaultConfig);
   cfg.librarian.patrolSpeed = 0;
   cfg.librarian.investigateSpeed = 0;
+  cfg.librarian.chaseEnabled = false; // shouting bots must not trigger a chase either
   return cfg;
 }
 
@@ -60,6 +61,48 @@ describe('core loop', () => {
     a.close();
   });
 
+  it('E-throw: held book flies to a range-clamped landing spot and emits a throw noise', async () => {
+    const a = new TestClient(port);
+    await a.open();
+    a.send({ t: 'create', name: 'A' });
+    await a.waitFor((m) => m.t === 'joined');
+    a.send({ t: 'config', config: tameLibrarianConfig() });
+    a.send({ t: 'start' });
+    await a.waitFor((m) => m.t === 'started');
+
+    // pick up book #0
+    const b0 = bookSpawns[0];
+    const pump = setInterval(() => a.send({ t: 'state', x: b0.x, y: b0.y, vx: 0, vy: 0, v: 0 }), 40);
+    await a.waitFor(
+      (m) => m.t === 'snap' && m.players.some((p) => p.id === a.selfId && p.carrying === 'book'),
+      4000,
+    );
+    clearInterval(pump);
+
+    // throw far beyond range -> server clamps the landing distance
+    a.send({ t: 'throwBook', tx: b0.x + 5000, ty: b0.y });
+    const [noise, event] = await Promise.all([
+      a.waitFor((m) => m.t === 'noise' && m.kind === 'throw', 3000),
+      a.waitFor((m) => m.t === 'gevent' && m.kind === 'throw', 3000),
+    ]);
+    if (noise.t !== 'noise') throw new Error('unreachable');
+    if (event.t !== 'gevent' || event.kind !== 'throw') throw new Error('unreachable');
+    expect(event.playerId).toBe(a.selfId);
+    expect(noise.loudness).toBeCloseTo(defaultConfig.throwBook.loudness, 5);
+    expect(noise.x - b0.x).toBeLessThanOrEqual(defaultConfig.throwBook.range + 1);
+
+    const snap = (await a.waitFor(
+      (m) =>
+        m.t === 'snap' &&
+        m.books.some((b) => b.id === 0 && b.state === 'floor' && b.x > b0.x + 100) &&
+        m.players.every((p) => p.id !== a.selfId || p.carrying === null),
+      3000,
+    )) as Snapshot;
+    expect(snap.books.find((b) => b.id === 0)!.x).toBeCloseTo(b0.x + defaultConfig.throwBook.range, 0);
+
+    a.close();
+  });
+
   it('two bots forced to shout lift the globe, bank it, run ends, host restarts', async () => {
     const a = new TestClient(port);
     await a.open();
@@ -71,7 +114,7 @@ describe('core loop', () => {
 
     // fast bots so the test finishes quickly; librarian parked
     const cfg = tameLibrarianConfig();
-    cfg.move.maxSpeed = 800;
+    cfg.move.maxSpeed = 2200;
     a.send({ t: 'config', config: cfg });
     a.send({ t: 'start' });
     await a.waitFor((m) => m.t === 'started');
@@ -85,8 +128,7 @@ describe('core loop', () => {
         (m) => m.t === 'snap' && m.globe?.state === 'held',
         10000,
       )) as Snapshot;
-      expect(held.globe!.requiredPlayers).toBe(2);
-      expect(held.globe!.carriers.length).toBeGreaterThanOrEqual(held.globe!.requiredPlayers);
+      expect(held.globe!.carriers.length).toBeGreaterThanOrEqual(defaultConfig.lift.players);
 
       const ended = await a.waitFor((m) => m.t === 'ended', 12000);
       if (ended.t !== 'ended') throw new Error('unreachable');
