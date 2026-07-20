@@ -151,9 +151,10 @@ export class Hud {
     parent.appendChild(this.highlightEl);
 
     this.clipCueEl = document.createElement('div');
+    this.clipCueEl.dataset.hudRole = 'clip-cues';
     this.clipCueEl.style.cssText =
-      'position:absolute;top:244px;right:14px;width:260px;pointer-events:none;z-index:5;color:#f6efe5;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif;';
-    parent.appendChild(this.clipCueEl);
+      'width:100%;pointer-events:none;color:#f6efe5;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif;';
+    this.leftRailEl.appendChild(this.clipCueEl);
 
     this.vuEl = document.createElement('div');
     this.vuEl.dataset.hudRole = 'voice-party';

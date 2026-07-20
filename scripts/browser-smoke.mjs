@@ -32,12 +32,23 @@ if (!chrome) {
 
 const mapAssetAssertion = (mapId, minDecor) => `(() => {
   const assets = window.__r3d?.assetDebugState?.();
+  const rect = (selector) => {
+    const box = document.querySelector(selector)?.getBoundingClientRect();
+    return box ? { left: box.left, top: box.top, right: box.right, bottom: box.bottom, width: box.width, height: box.height } : null;
+  };
+  const overlaps = (a, b) => !!a && !!b && a.width > 0 && a.height > 0 && b.width > 0 && b.height > 0
+    && a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+  const clipCues = rect('[data-hud-role="clip-cues"]');
+  const objective = rect('[data-hud-role="objective"]');
   return {
     ok: assets?.mapId === '${mapId}'
       && assets?.mapDecorExpected >= ${minDecor}
       && assets?.mapDecorCount === assets?.mapDecorExpected
-      && assets?.truckModel === true,
+      && assets?.truckModel === true
+      && !overlaps(clipCues, objective),
     assets,
+    clipCues,
+    objective,
   };
 })()`;
 
